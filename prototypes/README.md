@@ -1,27 +1,16 @@
 # Semester Prototype Projects
 
-This directory contains the **two working prototype projects** that the team intends to build, demonstrate and submit for this semester.
+This directory contains two independent, frontend-only React applications for the current semester.
 
-These are not eight isolated HTML screen mockups. Each folder is an independent project with its own implementation, run instructions, assets and synthetic demo data.
+| Project | Directory | Users | Delivery |
+|---|---|---|---|
+| Mobile marketplace | mobile/ | Farmer and Buyer | Installable, mobile-first PWA |
+| Administrator | admin-web/ | Administrator | Responsive web application |
 
-## Prototype projects
+Both projects use synthetic seed data, local repositories and browser storage. They do not require or call a backend, API, database, external authentication provider or other service.
 
-| Project | Directory | Users | Delivery format | Status |
-|---|---|---|---|---|
-| Mobile marketplace prototype | [`mobile/`](mobile/README.md) | Farmer and Buyer | Mobile-first installable PWA | Planned — implementation not yet started |
-| Administrator prototype | [`admin-web/`](admin-web/README.md) | Administrator | Responsive browser-based web prototype | Planned — implementation not yet started |
+The two applications have independent browser storage. Changes made in one prototype do not synchronize to the other; their starting seed datasets are aligned for demonstration.
 
-## Semester boundary
+Seed data is initialized only once. Reloads preserve local demo changes. Each project has a reset utility. Never use real personal information or production credentials. Simulated sign-in is not a security control.
 
-- The two projects under this directory are the current semester's prototype deliverables.
-- They should be functional and demonstrable: navigation, forms, validation, state changes and the selected workflows should work with synthetic sample data.
-- They may use local mock repositories/browser storage for demonstration where a production backend is not part of the semester scope. Clearly label simulated behavior.
-- Do not use real accounts, phone numbers, personal data, live transactions or real payment flows.
-- Apply the approved business rules in the prototype behavior, even when the data is simulated.
-- Do not copy the prototype source into the root production workspaces as a substitute for next semester's implementation.
-
-## Production boundary
-
-The root directories `mobile/`, `web/`, `admin-web/` and `server/` are reserved for the production system implementation planned for the next semester. Their architecture and source-aligned technology choices remain documented separately.
-
-See [Semester Submission Plan](../docs/project/semester-submission.md).
+The root mobile/, web/, admin-web/ and server/ workspaces remain reserved for the production system planned for next semester.

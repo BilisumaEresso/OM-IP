@@ -1,79 +1,51 @@
 # OmishGo Mobile Marketplace Prototype
 
-**Semester deliverable:** Working, mobile-first Progressive Web App (PWA).  
+**Semester deliverable:** Mobile-first installable Progressive Web App (PWA).  
 **Actors:** Farmer and Buyer.  
-**Status:** Planned — project implementation has not yet started.
+**Status:** Frontend scaffold created; workflows will be implemented incrementally.
 
-This is the current-semester user-facing prototype. It demonstrates the mobile marketplace experience for Farmers and eligible Buyers. It is a separate project from the production React Native/Expo application in the root `mobile/` directory and the production user website in root `web/`.
+This is a separate React + Vite project for the current-semester demonstration. It is not the production React Native/Expo application in root mobile/, nor the production user website in root web/.
 
-## Prototype goals
+## Local-only architecture
 
-Build a simple but genuinely interactive PWA that the team can install or open on a phone and use to demonstrate the central Farmer and Buyer journeys.
+- React UI and client-side business logic.
+- Synthetic JavaScript seed data.
+- Local repositories and browser localStorage.
+- No server, database, API client, external authentication provider or network data dependency.
+- Demo sign-in selects a seeded Farmer or Buyer persona. It is not a security boundary.
+- Seed data is initialized only once; reloads preserve local changes.
+- Mobile and Admin prototypes have separate storage and do not synchronize.
 
-### Farmer demonstration flow
+## Included scaffold
 
-- Select Farmer experience and use a clearly identified demo account/entry flow.
-- View a simple Farmer home/dashboard.
-- Create, edit and close a produce listing using synthetic data.
-- Set available quantity and Farmer minimum quantity.
-- Review Buyer inquiries/order requests and respond.
-- View relevant message and market-price information where included.
+Vite + React entry point, role-specific route/layout boundaries, shared mobile UI, feature folders, seed data, local repositories, hooks, English/Amharic/Afaan Oromo resource files, PWA manifest generation and service-worker registration.
 
-### Buyer demonstration flow
+Initial translation resources are scaffolding and require competent-speaker review.
 
-- Select Buyer experience and use a clearly identified demo account/entry flow.
-- Browse and search available produce listings.
-- Filter by supported listing attributes.
-- Open listing details and review quantity/minimum/asking-price context.
-- Submit an order request and see its status.
-- Communicate with the Farmer through the demonstrated message flow.
+## Run locally
 
-## PWA expectations
+Requires Node.js 22.12 or newer.
 
-- Mobile-first responsive layout, especially for lower-end Android widths.
-- Web app manifest and service worker for installability and selected static/offline behavior.
-- Clear online/offline and local-demo-state indicators.
-- Use synthetic local demo data; do not connect to a production database or use real personal information.
-- Demonstrate local draft behavior separately from published/demo listings.
-- If browser storage is used, document its limits and how demo data can be reset.
-- Do not represent simulated messages, notifications, orders or prices as real marketplace activity.
+    npm install
+    npm run dev
 
-## Required business-rule demonstrations
+Build and preview:
 
-- Requested quantity must meet both the applicable product/platform minimum and Farmer minimum.
-- Requested quantity must not exceed available listing quantity.
-- No single universal bulk threshold.
+    npm run build
+    npm run preview
+
+Open the Vite URL in a mobile browser. Check installability and offline app-shell behavior on the target browser after its first successful load.
+
+## Demo rules
+
+- All people, listings, order requests, messages and prices are synthetic.
+- Quantity uses Kuntal.
 - An order request is not a completed sale.
-- Payment is not processed by the prototype or OmishGo.
-- Transport is shown as manually arranged by the parties.
-- Market-observed, asking and completed-order prices remain clearly separate.
-- Price context must not be fabricated; show insufficient-data states where appropriate.
-
-## Suggested project structure
-
-The final implementation structure is a team decision, but keep the prototype self-contained. A typical project may include:
-
-```text
-prototypes/mobile/
-├── public/              # PWA icons and manifest assets
-├── src/
-│   ├── app/             # Routes and application shell
-│   ├── features/        # Farmer, Buyer, listing, order, message, price
-│   ├── data/            # Synthetic demo data and local repositories
-│   ├── components/      # Shared UI components
-│   └── i18n/            # English, Amharic and Afaan Oromo resources
-├── package.json
-└── README.md
-```
-
-This is a suggested structure, not a requirement to create all directories before implementation.
-
-## Traceability
-
-FR-01–FR-18, NFR-01–NFR-12 and their related UC/BR mappings apply where relevant. Begin with the Farmer/Buyer journeys in UC-01, UC-03, UC-04, UC-05, UC-06 and UC-07.
+- The prototype does not process payment or assign transport.
+- Asking prices and market-observed prices remain distinct.
+- Storage belongs to this browser and origin; it is not shared with the Admin prototype or another device.
+- resetDemoData() restores the starting data.
 
 ## Production boundary
 
-Do not put this PWA prototype in root `mobile/` or root `web/`. The production React Native/Expo application and user-facing website are planned for the next semester.
-
-See [Semester Submission Plan](../../docs/project/semester-submission.md).
+Do not move this source into root mobile/ or web/. The planned production mobile app remains React Native + Expo.
