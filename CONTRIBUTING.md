@@ -12,26 +12,12 @@ This is a shared university project. Keep changes reviewable, tied to an approve
 
 ## Branches
 
-- `main` is the stable integration branch. The repository owner must enable GitHub branch protection for it; until verified, treat it as protected by team policy and never push directly.
-- Use these prefixes:
-  - `feat/<short-description>` — approved feature work.
-  - `fix/<short-description>` — defect fixes.
-  - `docs/<short-description>` — documentation.
-  - `proto/<short-description>` — HTML prototype work.
+- `main` is the protected integration branch; do not work directly on it.
+- `feat/<short-description>` — approved feature work.
+- `fix/<short-description>` — defect fixes.
+- `docs/<short-description>` — documentation.
+- `proto/<short-description>` — HTML prototype work.
 - Keep branches focused. Do not force-push shared branches.
-
-## Required GitHub branch protection
-
-The branch-protection setting could not be applied or verified through the available repository integration. A repository admin must configure it in GitHub:
-
-1. Open **Settings → Branches → Add branch protection rule** (or the repository's Rulesets page).
-2. Branch name pattern: `main`.
-3. Require a pull request before merging.
-4. Require at least **1 approving review**.
-5. Require conversation resolution before merging.
-6. Block force pushes and branch deletion.
-7. Do not require status checks until the project has configured CI checks; add the checks later.
-8. Save the rule and verify it is active for `main`.
 
 ## Commits
 
