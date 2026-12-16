@@ -1,11 +1,12 @@
-# Mobile Client
+# Production Mobile Application
 
+**Purpose:** Farmer and Buyer native mobile application.  
 **Selected stack:** React Native with Expo.  
-**Actors:** Farmer and Buyer.
+**Status:** Production workspace reserved for the next semester.
 
-No mobile application code or dependency manifest is present yet.
+This is the root-level production mobile application workspace. The working mobile-first PWA prototype for the current semester is a separate project under [`prototypes/mobile/`](../prototypes/mobile/README.md).
 
-## Planned capabilities
+## Planned production responsibilities
 
 - Registration, login, profiles and account-status feedback.
 - Farmer listing create/view/update/close.
@@ -14,15 +15,17 @@ No mobile application code or dependency manifest is present yet.
 - Messaging and click-to-call fallback where included.
 - Notifications.
 - Market-price information and basic comparison where data are sufficient.
-- Manually entered transport details.
+- Manual transport details.
 - Selected offline drafts/cache with AsyncStorage.
 - English, Amharic and Afaan Oromo.
 
-## Constraints
+## Production constraints
 
 - Server-side authorization and quantity validation remain authoritative.
-- Order quantity must satisfy applicable platform and farmer minimums and not exceed availability.
+- Order quantity must satisfy applicable product/platform and Farmer minimums and not exceed availability.
 - An order request is not a completed sale.
 - An offline listing draft is not published until the server confirms it.
-- Use the UI guidelines: large touch targets, short text, numeric presentation, forest green farmer theme, trust blue buyer theme, navy pill tab bar, currency shown as amount ETB, and wrapping translated labels.
+- Use the UI guidelines: large touch targets, short text, numeric presentation, forest green Farmer theme, trust blue Buyer theme, navy pill tab bar, currency shown as amount ETB, and wrapping translated labels.
 - Design for lower-end Android and unreliable connectivity.
+
+No production application code or dependency manifest is initialized here yet. Do not place this semester's PWA prototype implementation in this directory.

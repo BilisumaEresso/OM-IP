@@ -1,55 +1,71 @@
 # High-Level Architecture
 
-**Status: DRAFT.** This is a logical architecture derived from the approved stack and scope. It is not a final deployment or module design.
+**Status: DRAFT.** This document separates the current semester's prototype projects from the planned production architecture. It does not fix final modules, API endpoints, database collections or deployment configuration.
 
-## Components
+## A. Current semester: prototype projects
+
+| Project | Directory | User | Format | Data approach |
+|---|---|---|---|---|
+| Mobile marketplace prototype | `prototypes/mobile/` | Farmer and Buyer | Mobile-first PWA | Synthetic local demo data; browser storage/demo API approach TBD |
+| Administrator prototype | `prototypes/admin-web/` | Administrator | Responsive browser-based web prototype | Synthetic local demo data; browser storage/demo API approach TBD |
+
+The prototypes should be independently runnable and demonstrable. They may simulate state transitions with synthetic records. Do not treat demo authentication or client-side validation as production security controls. Do not connect prototype code to production databases or credentials.
+
+## B. Next semester: production system
 
 | Component | Selected technology | Responsibility |
 |---|---|---|
-| Farmer and Buyer mobile client | React Native, Expo | Account access, listing management, marketplace search, messaging, order requests, price information and selected offline support |
-| Administrator web client | React | Account review and administration of authorized marketplace records |
-| REST API | Node.js, Express | Authentication, authorization, input validation, business rules and client-facing application services |
-| Database | MongoDB Atlas | Persistent application data; exact collections/schema remain TBD |
+| Native mobile client | React Native, Expo (`mobile/`) | Farmer and Buyer mobile application |
+| User website | React (`web/`) | Farmer and Buyer browser experience |
+| Administrator website | React (`admin-web/`) | Administrator account review and authorized oversight |
+| Shared REST API | Node.js, Express (`server/`) | Authentication, authorization, validation and application services |
+| Database | MongoDB Atlas | Persistent production records; exact collections/schema TBD |
 | Image service | Cloudinary | Listing image storage/delivery where enabled |
-| Local mobile storage | AsyncStorage | Selected drafts and cached information |
-| Localization resources | JSON files | English, Amharic and Afaan Oromo interface text |
+| Native offline storage | AsyncStorage | Selected mobile drafts/cache |
+| Localization resources | JSON files | English, Amharic and Afaan Oromo |
 
-## Logical view
+## Production logical view
 
 ```text
-Farmer / Buyer Mobile App ─┐
-                           ├── HTTPS / REST API ─── MongoDB Atlas
-Administrator Web App ─────┘            │
-                                        ├── Cloudinary (images)
-                                        └── Notification delivery (mechanism TBD)
+Farmer / Buyer Mobile App (mobile/) ─┐
+Farmer / Buyer User Website (web/) ──┼── HTTPS / REST API (server/)
+Administrator Website (admin-web/) ─┘              │
+                                          ┌─────────┴─────────┐
+                                          ▼                   ▼
+                                    MongoDB Atlas         Cloudinary
 
-Mobile AsyncStorage: selected drafts/cache only.
-Server confirmation is required before a local draft is treated as published or final.
+Current semester prototype projects are separate:
+prototypes/mobile/       → Mobile-first Farmer/Buyer PWA
+prototypes/admin-web/    → Administrator web prototype
 ```
 
-## Architectural constraints
+## Shared business constraints
 
+- Production clients use the shared API and approved business contracts.
 - JWT authentication, bcrypt password handling and role-based authorization.
 - Server-side authorization and business-rule validation are authoritative.
-- A client must not grant itself Administrator privileges.
-- Validate order quantities against both applicable minimums and current listing availability.
+- Requested quantity must satisfy the applicable product/platform minimum and Farmer minimum, and must not exceed availability.
 - Preserve order-request state separately from completed-sale status and off-platform payment.
-- Payment is direct between farmer and buyer; OmishGo does not process, hold or guarantee funds.
+- Payment is direct between Farmer and Buyer; OmishGo does not process, hold or guarantee funds.
 - Transport is arranged manually by the parties; no Driver role, assignment or live tracking in MVP.
-- Keep price types distinct and preserve provenance/context.
-- Optimize for lower-end Android devices and intermittent connectivity.
-- Local draft/cache state must be visibly distinguished from server-confirmed state.
+- Keep price types distinct and preserve available provenance/context.
+- Local drafts must be visibly distinguished from server-confirmed state.
 
-## Deployment direction
+## Prototype-specific constraints
 
-The selected tools are Render, Vercel and Expo tooling. Exact services, environments, URLs, deployment pipeline, monitoring, backups and operational owners are not yet specified. No deployment is claimed to exist.
+- Build functional demonstrations, not disconnected screen-only HTML mockups.
+- Use synthetic data and clear demo-mode messaging.
+- A prototype may simulate authentication, notification and workflow state; do not claim these are production-secure or connected to real services.
+- The mobile PWA should be installable on supported Android browsers and demonstrate selected offline behavior.
+- Do not place private or real user information in service-worker caches or browser storage.
 
 ## Decisions still required
 
-- Module boundaries and service responsibilities.
-- API contract and authentication/session details.
-- Persistence mapping and MongoDB indexes.
-- Notification transport/delivery behavior.
-- Offline synchronization and conflict-resolution rules.
-- Upload validation, size limits and ownership.
-- Hosting environments, backups, monitoring and recovery.
+- Framework/build tool for each prototype.
+- Whether prototypes use local browser repositories or a shared demonstration API.
+- PWA installability requirements for the admin prototype.
+- Production module boundaries, API contracts and authentication/session details.
+- MongoDB collections, indexes and persistence mapping.
+- Notification delivery mechanism.
+- Production offline synchronization and conflict-resolution policy.
+- Hosting environments, backup, monitoring and recovery.

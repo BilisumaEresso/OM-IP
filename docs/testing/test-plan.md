@@ -1,66 +1,55 @@
-# MVP Test Plan
+# Prototype and MVP Test Plan
 
-**Status: planned. There is no application implementation or executable test suite in this documentation scaffold.**
+**Status: planned.** This repository documentation does not claim that application prototypes, production code or an executable test suite are complete.
 
-## Objectives
+## Testing objectives
 
-Verify the functional and non-functional requirements; validate role access, quantity rules, order status, price-type integrity, direct payment/manual transport boundaries, offline behavior, language layout and lower-end Android compatibility.
+For this semester, verify the two working prototype projects and their demonstrable flows. Production-level API, security and integration testing will be expanded when the root production workspaces are implemented.
 
-## Planned test levels
+## Test targets
 
-| Level | Focus | Status |
+| Target | Directory | Main focus |
 |---|---|---|
-| Unit | Quantity eligibility, state transitions, price types, role checks and localization helpers | Planned |
-| Integration | Mobile/web clients with REST API, MongoDB, Cloudinary and notifications | Planned |
-| System | End-to-end Farmer, Buyer and Administrator workflows | Planned |
-| Security | Authentication, authorization, input validation, upload restrictions and data exposure | Planned |
-| Usability | Touch targets, labels, numeric clarity, translations and usability walkthroughs | Planned |
-| Offline | Draft/cache, synchronization, retries and server confirmation | Planned |
-| Acceptance | Review against source requirements with advisor/team and intended users where available | Planned |
+| Mobile PWA prototype | `prototypes/mobile/` | Farmer/Buyer flows, responsive behavior, PWA installation, local demo state and selected offline behavior |
+| Administrator prototype | `prototypes/admin-web/` | Admin demo session, account review, listing/order oversight and state feedback |
+| Production clients/backend | Root `mobile/`, `web/`, `admin-web/`, `server/` | Next-semester production test scope; not implemented in this scaffold |
 
-## Core scenarios
+## Semester prototype test scenarios
 
 | Test ID | Scenario | Expected result |
 |---|---|---|
-| T-01 | Farmer/Buyer account registration and login | Account is created/authenticated with the appropriate role and status |
-| T-02 | Pending account tries restricted marketplace action | Access is denied until approval where required |
-| T-03 | Authorized Administrator reviews account | Only authorized admin action changes approval state |
-| T-04 | Farmer creates a valid listing online | Server validates and returns saved/published state |
-| T-05 | Farmer creates listing while offline | Local draft is visibly pending and not shown as published |
-| T-06 | Offline draft synchronizes successfully | Listing is marked published only after server confirmation |
-| T-07 | Buyer browses, searches and filters | Matching available listings or clear no-results response |
-| T-08 | Quantity is below platform/product minimum | Request is rejected with a clear validation message |
-| T-09 | Quantity is below farmer minimum | Request is rejected with a clear validation message |
-| T-10 | Quantity exceeds availability | Request is rejected; listing cannot be oversold |
-| T-11 | Quantity satisfies all limits | Order request is created, not marked as completed sale |
-| T-12 | Farmer responds and parties agree terms | Current order status and agreed details are recorded |
-| T-13 | Market-observed/asking/completed-order prices viewed | Types remain distinct with provenance/context |
-| T-14 | Market data insufficient for comparison | UI explains limitation; no unsupported suggestion |
-| T-15 | Payment is discussed | UI makes direct payment boundary clear; no platform checkout |
-| T-16 | Transport details are recorded | Manual arrangement only; no driver assignment/live GPS |
-| T-17 | Messaging/click-to-call fallback used | Only authorized participants can access message context/contact action |
-| T-18 | Unauthorized role attempts protected action | Server rejects the action |
-| T-19 | Long Amharic/Afaan Oromo labels displayed | Text wraps without clipping or overflow |
-| T-20 | Core flow on lower-capability Android device | Supported flow remains usable within agreed acceptance criteria |
+| P-01 | Open mobile prototype on narrow phone viewport | Layout remains usable without horizontal overflow |
+| P-02 | Install mobile PWA on a supported Android browser | PWA installs and opens in configured display mode |
+| P-03 | Enter Farmer demo flow | Farmer-specific navigation and demo functions are available |
+| P-04 | Create/edit a demo listing | Required fields validate and synthetic listing state updates |
+| P-05 | Enter Buyer demo flow | Buyer-specific navigation and marketplace functions are available |
+| P-06 | Search/filter demo listings | Results respond to selected search/filter values |
+| P-07 | Submit quantity below platform/product minimum | Prototype shows clear validation and does not create the request |
+| P-08 | Submit quantity below Farmer minimum | Prototype shows clear validation and does not create the request |
+| P-09 | Submit quantity above available listing quantity | Prototype prevents the request |
+| P-10 | Submit valid order request | Demo request is created with a request status, not a completed-sale status |
+| P-11 | View price information | Observed, asking and completed-order price types remain distinct |
+| P-12 | Review pending accounts in admin prototype | Synthetic accounts and approve/reject demo actions work |
+| P-13 | Review listings/orders in admin prototype | Admin can inspect synthetic records and see status changes |
+| P-14 | Use mobile prototype offline | Only explicitly supported local demo behavior is available and clearly indicated |
+| P-15 | Reload or reset prototype data | Documented demo reset behavior works and returns to known synthetic seed data |
+| P-16 | View long Amharic/Afaan Oromo labels | Text wraps without clipping or overflow |
+| P-17 | Review payment and transport presentation | UI clearly states direct payment and manually arranged transport; no real processing/assignment is implied |
 
-## Boundary and negative tests
+## Production test scope for next semester
 
-- Requested quantity exactly equals platform minimum, farmer minimum and availability.
-- Quantity is below either minimum by the smallest allowed increment.
-- Requested quantity exceeds availability by the smallest allowed increment.
-- Listing availability changes between search and request submission.
-- Duplicate submission/retry after a network interruption.
-- Expired/invalid session and unauthorized role access.
-- Invalid, unsupported or oversized image upload.
-- Missing price provenance/context fields.
-- Attempts to compare incompatible products, units, locations, dates or price types.
-- Server failure while an offline draft is pending.
-- Synchronization retry must not create duplicate listings or orders.
+- Unit tests for server-side quantity rules, state transitions, price types and authorization.
+- Integration tests for mobile/web clients with the REST API, MongoDB, Cloudinary and notifications.
+- Role-based access and security tests on every protected API operation.
+- Offline synchronization, server-confirmed publication, retries and conflict behavior.
+- End-to-end Farmer, Buyer and Administrator workflows.
+- Lower-end Android compatibility and language/layout usability.
+- PWA-specific installability/cache checks for prototype and relevant web clients.
 
 ## Test data and evidence
 
-Use fictional accounts, listings, messages and price records. Never use actual contact information, interview participants, production records or credentials. Record test ID, build/commit, environment, synthetic-data reference, actual result, pass/fail, defect link and tester role. Redact tokens and personal information from evidence.
+Use fictional accounts, listings, messages and price records. Never use actual contact information, interview participants, production records or credentials. Record test ID, project/version/commit, environment, synthetic-data reference, actual result, pass/fail, defect link and tester role. Redact tokens and personal information.
 
 ## Entry/exit criteria
 
-Numeric performance thresholds, supported Android/browser matrix, capacity targets and acceptance sign-off responsibilities are TBD until NFR targets and project environment are confirmed. Do not invent benchmark numbers. Exit when required scenarios pass, failures are documented, critical defects are addressed or explicitly accepted, and the advisor/team review is recorded.
+Set the supported browser/device matrix, acceptance thresholds and test sign-off roles before evaluating the prototypes. Do not invent benchmark numbers. For semester submission, exit when the agreed demonstration scenarios pass, known limitations are documented, critical prototype defects are addressed or accepted, and the advisor/team review is recorded.
