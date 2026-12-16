@@ -7,53 +7,59 @@ Industrial Project I · School of Information Science · College of Natural and 
 | Project detail | Current position |
 |---|---|
 | Advisor | Lemlem H. |
-| Project stage | MVP development has recently begun |
 | Development method | Prototyping Model |
-| Institutional status | Student group project; no commissioned company, confirmed institutional partner, or confirmed pilot site |
-| Requirements-gathering contacts | Meki farmers' union and cooperatives agreed to participate; interviews have not yet been conducted. Koka is unconfirmed. |
-
-> **Documentation source status:** Chapter One, Chapter Two, and Chapter Three were not available in the files attached to this repository-setup request. This initial scaffold therefore uses only the facts and rules in the project brief. Requirement wording, the five roadmap phase names, WBS codes and allocations, and conceptual-class attributes remain marked **TBD** until copied and checked against the chapters. Do not infer them.
+| Stage | MVP development has only recently begun |
+| Institutional status | Student group project; not commissioned by a company |
+| Pilot status | No confirmed pilot or deployment site |
+| Requirements gathering | Meki farmers' union and cooperatives agreed to participate; the planned interviews have not yet been conducted. Koka is unconfirmed. |
 
 ## Purpose
 
-OmishGo is an academic MVP intended to connect farmers and eligible bulk buyers, provide basic market-price information, and support manual transport coordination. The current scope is deliberately limited to the three actors below.
+OmishGo is a planned mobile and web platform to support agricultural product trading, basic market-price information and transport coordination. The initial MVP connects farmers and eligible agricultural bulk buyers. It provides structured listings, buyer discovery, communication, order requests, market-price records and manual transport coordination.
 
-- **Farmer:** registers, creates produce listings, responds to buyers, and reviews order requests.
-- **Buyer:** registers, browses and filters listings, and submits order requests.
-- **Administrator:** approves accounts, oversees platform activity, and manages records within the MVP scope.
+## MVP actors
 
-## MVP boundaries
+| Actor | Role |
+|---|---|
+| Farmer | Creates and manages own produce listings, communicates with buyers and responds to order requests |
+| Buyer | Eligible agricultural buyer; searches listings and submits order requests |
+| Administrator | Reviews accounts and oversees authorized marketplace records |
 
-**Included:** registration and login; administrator account approval; farmer listings; buyer browsing, search and filters; order requests; messaging with click-to-call fallback; notifications; market-price records and basic comparison; manually entered transport details; administrator oversight; selected offline support; English, Amharic and Afaan Oromo.
+Supplier and Driver are not initial MVP roles. Individual consumers seeking small quantities are outside the target buyer group.
 
-**Excluded from the MVP:** integrated payments; supplier and driver roles; driver assignment; live GPS; ratings; full analytics or forecasting; and small-quantity consumer sales.
+## MVP scope
 
-### Operating rules
+**Included:** registration and login; user roles and account approval; farmer listings; buyer browse/search/filter; order requests and status; messaging with click-to-call fallback; notifications; market-price information and basic comparison when data are sufficient; manual transport details; administrator oversight; selected offline drafts/cache; English, Amharic and Afaan Oromo.
 
-- An order quantity must satisfy both the platform minimum and the farmer's minimum, and must not exceed the available quantity. There is no universal bulk threshold.
-- An order request is not a completed sale.
-- Buyer and farmer settle payment directly. OmishGo does not process, hold, or guarantee payments.
-- Farmers use the platform free. Buyers pay a service fee; its amount and collection method are **TBD**.
-- Transport is arranged manually by the parties.
-- Keep market-observed prices, asking prices, and completed-order prices as separate record types. Every price record retains its source, date, location, product, and unit.
-- An offline draft is not published until the server confirms publication.
+**Deferred:** supplier workflows; driver accounts and assignment; automated dispatch; live GPS; integrated/platform-managed payments; ratings; full analytics and predictive forecasting; small-quantity consumer sales.
+
+## Operating rules
+
+- Requested quantity must satisfy the applicable platform/product minimum and the farmer's minimum, and must not exceed the available listing quantity. There is no universal bulk threshold.
+- An order request is not a completed sale until the farmer responds and the parties agree on terms.
+- Payment is arranged and settled directly between farmer and buyer. OmishGo does not process, hold or guarantee payment.
+- Farmers use the platform free. Buyers pay a service fee; amount and collection method are TBD.
+- Transport is arranged manually by the parties. The MVP does not assign drivers or provide live tracking.
+- Distinguish market-observed prices, farmer listing/asking prices and successfully completed-order prices.
+- Capture product, price, price type, source, date, location/market and unit context. The chapters qualify some fields as available-dependent; see the source reconciliation note in [business rules](docs/requirements/business-rules.md).
+- Selected offline drafts and cached information may be stored locally. A draft is not published or final until the server confirms synchronization.
 
 ## Team
 
-| Member | Project responsibility |
-|---|---|
-| Bilisuma Ereso | Project Leader and Product Lead; coordination, requirements priority, mobile/frontend, web admin |
-| Abinu Mathewos | Technical and Backend Lead; API, database, architecture, integration |
-| Eyob Beneberu | UI/UX Designer; design, prototypes, usability |
-| Rabira Asfaw | Cybersecurity and Backend Developer; authentication, security, data protection |
-| Biniyam Mitiku | Documentation and Reporting Officer; reports, records, frontend support |
-| Alazar Dawit | Research and Requirements Coordination; interviews, stakeholder feedback, requirements |
+| Member | Role | Responsibility |
+|---|---|---|
+| Bilisuma Ereso | Project Leader and Product Lead | Coordination, product direction, requirements priority, mobile/frontend and web administration |
+| Abinu Mathewos | Technical and Backend Lead | Backend, REST API, technical decisions, database and integration |
+| Eyob Beneberu | UI/UX Designer | Interface design, prototypes, usability, accessibility and consistency |
+| Rabira Asfaw | Cybersecurity and Backend Developer | Backend support, authentication, application security and data protection |
+| Biniyam Mitiku | Documentation and Reporting Officer | Documentation, reports, meeting/progress records, coordination and frontend support |
+| Alazar Dawit | Research and Requirements Coordination Officer | Research preparation, planned interviews, stakeholder information, requirements and feedback coordination |
 
-GitHub usernames are not yet confirmed. See [CODEOWNERS](.github/CODEOWNERS); its example rules are intentionally commented out.
+GitHub usernames are not confirmed. Folder-owner rules in [.github/CODEOWNERS](.github/CODEOWNERS) are commented placeholders until verified usernames are supplied.
 
 ## Technology stack
 
-| Area | Selected technology |
+| Area | Technology |
 |---|---|
 | Farmer and buyer mobile app | React Native, Expo |
 | Administrator web app | React |
@@ -61,55 +67,48 @@ GitHub usernames are not yet confirmed. See [CODEOWNERS](.github/CODEOWNERS); it
 | Database | MongoDB Atlas |
 | Authentication | JWT, bcrypt, role-based access |
 | Images | Cloudinary |
-| Offline support | AsyncStorage for drafts and cache |
-| Internationalization | JSON translation files: English, Amharic, Afaan Oromo |
+| Offline | AsyncStorage for selected drafts and cached information |
+| Internationalization | JSON language resources: English, Amharic, Afaan Oromo |
 | Tools | Postman, Git, GitHub |
-| Deployment | Render, Vercel, Expo tooling |
-
-The repository currently contains project documentation and development-process scaffolding only. There is no application implementation or executable test suite yet.
+| Deployment tooling | Render, Vercel, Expo tooling |
 
 ## Repository structure
 
 ```text
 .
-├── .github/                 # Pull request and issue templates; CODEOWNERS
+├── .github/                 # CODEOWNERS, PR template, issue templates
 ├── docs/
-│   ├── chapters/            # Source .docx chapters (to be added)
-│   ├── design/              # Draft architecture, data model, API and UI guidance
+│   ├── chapters/            # Approved source .docx chapters
+│   ├── design/              # Draft architecture, conceptual model, API and UI guidance
 │   ├── project/             # Overview, scope, team, risks, WBS and roadmap
-│   ├── requirements/        # Functional, non-functional, rules, use cases, traceability
-│   ├── research/            # Interview and observation instruments; findings
+│   ├── requirements/        # FRs, NFRs, business rules, use cases and traceability
+│   ├── research/            # Interview guide, observation checklist and findings
 │   └── testing/             # MVP test plan
-├── mobile/                  # Mobile application planning; no app code yet
-├── prototypes/              # Prototype index and planned prototype folders
-├── server/                  # API planning and blank environment template
-└── web/                     # Administrator web planning; no app code yet
+├── mobile/                  # React Native / Expo client documentation
+├── prototypes/              # Planned self-contained HTML prototypes; not built yet
+├── server/                  # Node.js / Express API documentation and env template
+└── web/                     # React administrator client documentation
 ```
 
 ## Getting started
 
-This repository is currently a documentation-first scaffold. There are no dependency manifests or runnable application commands yet.
+This commit prepares the repository for team development. It does not contain application code, dependency manifests, runnable commands or completed prototypes.
 
 1. Clone the repository:
    ```bash
    git clone https://github.com/BilisumaEresso/OM-IP.git
    cd OM-IP
    ```
-2. Read [the documentation index](docs/README.md), [project scope](docs/project/scope.md), and [contribution rules](CONTRIBUTING.md).
-3. Read the three approved project chapters when they are added under `docs/chapters/`. Resolve any documentation placeholders against those sources before implementing requirements.
-4. Create a feature branch for each focused change. Do not commit directly to `main`.
+2. Read [docs/README.md](docs/README.md), [scope](docs/project/scope.md), [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) and [SECURITY.md](SECURITY.md).
+3. Keep the approved chapters in [docs/chapters/](docs/chapters/README.md). They are the academic source of truth.
+4. Create a focused branch using `feat/`, `fix/`, `docs/` or `proto/`. Do not work directly on `main`.
+5. Open a pull request and request at least one independent reviewer.
 
-## Key working agreements
+## Important project constraints
 
-- The three project chapters are authoritative when present. If sources disagree, record the conflict in a decision or issue; do not silently choose.
-- Keep application work within the approved MVP scope. Do not add integrated payments, driver assignment, live GPS, or excluded roles without an approved scope change.
-- Never commit secrets, real credentials, `.env` files, phone numbers, email addresses, interview participant identities, or production personal data.
-- Use synthetic sample data in prototypes and tests.
-- Treat API and data-model documents as drafts, not fixed endpoint or collection specifications.
-- Do not mark an offline listing as published before server confirmation.
-- Ensure long Amharic and Afaan Oromo labels wrap. Have translations reviewed by competent speakers.
-- Design for lower-end Android devices and limited connectivity.
-
-## Project documents
-
-Start at [docs/README.md](docs/README.md). Team workflow is in [CONTRIBUTING.md](CONTRIBUTING.md), AI-assistant constraints are in [AGENTS.md](AGENTS.md), and security handling is in [SECURITY.md](SECURITY.md).
+- Preserve source requirement IDs: FR-01–FR-18, NFR-01–NFR-12, BR-01–BR-16 and UC-01–UC-08.
+- Do not invent research findings, dates, partners, usernames, requirements or test results.
+- API and data-model documents are drafts; Chapter Three's conceptual classes do not prescribe MongoDB collections or REST endpoints.
+- Never commit secrets, real `.env` files, personal contact details or interview participant data.
+- Use synthetic data in tests and prototypes.
+- Design for lower-end Android devices and unreliable connectivity. Long Amharic and Afaan Oromo labels must wrap. Translation text requires competent-speaker review.

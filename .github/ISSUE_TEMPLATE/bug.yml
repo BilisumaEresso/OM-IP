@@ -1,0 +1,41 @@
+name: Bug report
+description: Report a reproducible issue in an implemented feature.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: Describe what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use synthetic test data only.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Device class, Android version, browser, app/build version or commit
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots
+      description: Redact credentials, phone numbers, email addresses and personal data. Never attach a production DB dump.
+  - type: input
+    id: requirements
+    attributes:
+      label: Related requirement IDs
+      placeholder: FR-xx, NFR-xx, BR-xx, UC-xx or TBD

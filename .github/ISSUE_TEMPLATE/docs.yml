@@ -1,0 +1,37 @@
+name: Documentation
+description: Request a documentation change or source reconciliation.
+title: "[Docs]: "
+labels:
+  - documentation
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: Requested change
+      description: Describe what is missing, incorrect or unclear.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source chapter and section/page
+      placeholder: Chapter Two, section 2.3.1
+  - type: input
+    id: ids
+    attributes:
+      label: Affected IDs
+      placeholder: FR-xx, NFR-xx, BR-xx, UC-xx
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: Conflicts and open decisions
+      description: Record conflicting source statements separately. Do not silently choose one.
+  - type: checkboxes
+    id: safeguards
+    attributes:
+      label: Documentation safeguards
+      options:
+        - label: No unsupported facts, findings, dates, partners or usernames are added.
+          required: true
+        - label: No personal data or secrets are included.
+          required: true

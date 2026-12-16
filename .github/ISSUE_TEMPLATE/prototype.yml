@@ -1,0 +1,52 @@
+name: HTML prototype
+description: Propose or track a self-contained HTML prototype.
+title: "[Prototype]: "
+labels:
+  - prototype
+body:
+  - type: input
+    id: folder
+    attributes:
+      label: Planned prototype folder
+      placeholder: prototypes/001-registration-login/
+    validations:
+      required: true
+  - type: dropdown
+    id: actor
+    attributes:
+      label: Target actor
+      options:
+        - Farmer
+        - Buyer
+        - Administrator
+        - Multiple actors
+    validations:
+      required: true
+  - type: textarea
+    id: flow
+    attributes:
+      label: Flow and screen states
+      description: Include validation, empty, loading, success, failure and offline states where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Synthetic sample data
+      description: Never use real people or contact details.
+  - type: input
+    id: requirements
+    attributes:
+      label: Requirement / use-case IDs
+      placeholder: FR-xx, UC-xx or TBD
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Prototype constraints
+      options:
+        - label: Self-contained HTML/CSS/JS; no production API or credentials.
+          required: true
+        - label: Synthetic sample data only.
+          required: true
+        - label: Clearly identified as a prototype, not an implemented feature.
+          required: true

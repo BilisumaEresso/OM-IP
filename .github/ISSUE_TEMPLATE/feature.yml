@@ -1,0 +1,52 @@
+name: Feature request
+description: Propose a change within the approved OmishGo MVP.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or user need
+      placeholder: As a Farmer, Buyer or Administrator...
+    validations:
+      required: true
+  - type: dropdown
+    id: actor
+    attributes:
+      label: Primary actor
+      options:
+        - Farmer
+        - Buyer
+        - Administrator
+        - Multiple actors
+    validations:
+      required: true
+  - type: input
+    id: traceability
+    attributes:
+      label: Original requirement IDs
+      description: Preserve original IDs, or enter TBD.
+      placeholder: FR-xx, NFR-xx, BR-xx, UC-xx
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outcome and acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope, dependencies and data impact
+      description: Identify affected clients/API/data/offline flows and flag anything outside MVP.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Project constraints
+      options:
+        - label: I checked the approved MVP scope.
+          required: true
+        - label: This does not introduce integrated payments or automated transport.
+          required: true
+        - label: Test/prototype data will be synthetic.
+          required: true

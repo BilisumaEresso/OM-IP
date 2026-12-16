@@ -1,0 +1,20 @@
+# Add the verified GitHub usernames for the six team members, then uncomment rules.
+# All entries are intentionally commented so placeholder names do not create invalid owners.
+#
+# /README.md                         @TBD-bilisuma
+# /CONTRIBUTING.md                   @TBD-bilisuma
+# /AGENTS.md                         @TBD-bilisuma
+# /docs/project/                     @TBD-bilisuma
+# /docs/requirements/                @TBD-alazar @TBD-bilisuma
+# /docs/research/                    @TBD-alazar
+# /docs/chapters/                    @TBD-biniyam
+# /docs/design/architecture.md       @TBD-abinu
+# /docs/design/data-model.md         @TBD-abinu
+# /docs/design/api.md                @TBD-abinu
+# /docs/design/ui-guidelines.md      @TBD-eyob
+# /docs/testing/                     @TBD-rabira
+# /prototypes/                       @TBD-eyob
+# /mobile/                           @TBD-bilisuma
+# /web/                              @TBD-bilisuma
+# /server/                           @TBD-abinu @TBD-rabira
+# /SECURITY.md                       @TBD-rabira
