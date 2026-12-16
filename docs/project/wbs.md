@@ -20,4 +20,14 @@ Copied from Chapter One, section 1.13, Table 1.14. Leads and supporting members 
 | 4.2 | Project reports and technical documentation | Biniyam Mitiku | Alazar Dawit; all members |
 | 4.3 | Final presentation and handover materials | Biniyam Mitiku | Bilisuma Ereso; all members |
 
-The project leader coordinates overall work. Supporting members contribute where tasks overlap or require integration.
+## Semester prototype mapping
+
+The original WBS labels and ownership above are preserved. For this semester's prototype deliverables:
+
+- WBS 2.1 covers interface design and consistency across `prototypes/mobile/` and `prototypes/admin-web/`.
+- WBS 3.3 covers the working Farmer/Buyer mobile PWA prototype in `prototypes/mobile/`.
+- WBS 3.4 covers the working Administrator web prototype in `prototypes/admin-web/`.
+- WBS 4.0 covers integration/refinement of both demonstration projects and their workflow checks.
+- WBS 4.1 covers user walkthrough coordination and prototype feedback where participants are available.
+
+The production mobile, user web, admin web and server code in the root application folders are planned for the next semester. This mapping does not rename or alter Chapter One's WBS packages.

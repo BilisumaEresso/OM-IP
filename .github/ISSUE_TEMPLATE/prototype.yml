@@ -1,20 +1,22 @@
-name: HTML prototype
-description: Propose or track a self-contained HTML prototype.
+name: Working prototype project
+description: Propose or track a functional semester prototype workflow.
 title: "[Prototype]: "
 labels:
   - prototype
 body:
-  - type: input
-    id: folder
+  - type: dropdown
+    id: project
     attributes:
-      label: Planned prototype folder
-      placeholder: prototypes/001-registration-login/
+      label: Prototype project
+      options:
+        - Mobile marketplace PWA (prototypes/mobile)
+        - Administrator web (prototypes/admin-web)
     validations:
       required: true
   - type: dropdown
     id: actor
     attributes:
-      label: Target actor
+      label: Primary actor
       options:
         - Farmer
         - Buyer
@@ -23,30 +25,39 @@ body:
     validations:
       required: true
   - type: textarea
-    id: flow
+    id: goal
     attributes:
-      label: Flow and screen states
-      description: Include validation, empty, loading, success, failure and offline states where relevant.
+      label: Demonstration goal
+      description: What should a user be able to do in this working prototype?
     validations:
       required: true
   - type: textarea
+    id: flow
+    attributes:
+      label: Interaction and states
+      description: Describe navigation, working actions, validation, success/error and offline behavior.
+    validations:
+      required: true
+  - type: input
+    id: traceability
+    attributes:
+      label: Original requirement / use-case IDs
+      placeholder: FR-xx, NFR-xx, BR-xx, UC-xx
+  - type: textarea
     id: data
     attributes:
-      label: Synthetic sample data
-      description: Never use real people or contact details.
-  - type: input
-    id: requirements
-    attributes:
-      label: Requirement / use-case IDs
-      placeholder: FR-xx, UC-xx or TBD
+      label: Synthetic demo data and simulation
+      description: Identify demo records and clearly describe anything simulated.
   - type: checkboxes
     id: constraints
     attributes:
       label: Prototype constraints
       options:
-        - label: Self-contained HTML/CSS/JS; no production API or credentials.
+        - label: This is a working interaction, not a static screen-only mockup.
           required: true
-        - label: Synthetic sample data only.
+        - label: Synthetic data only; no production credentials or personal information.
           required: true
-        - label: Clearly identified as a prototype, not an implemented feature.
+        - label: Simulated authentication/data/actions are clearly identified as demo behavior.
+          required: true
+        - label: Business rules and MVP scope are preserved.
           required: true

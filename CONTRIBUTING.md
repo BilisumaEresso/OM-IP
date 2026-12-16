@@ -1,47 +1,47 @@
 # Contributing
 
-This is a shared university project. Keep changes reviewable, tied to an approved requirement or decision, and within the MVP scope.
+OmishGo is a shared university software project. The current semester focuses on working prototypes; production applications are planned for the next semester. Keep the two stages separate.
 
 ## Before starting
 
-1. Read README.md, AGENTS.md and the relevant documents under docs/.
+1. Read README.md, AGENTS.md and relevant documents under docs/.
 2. Read Chapters One, Two and Three under docs/chapters/. They are the academic source of truth.
-3. Identify the original FR/NFR/BR/UC IDs. Do not create substitute IDs.
-4. Check open issues and pull requests for overlapping work.
-5. Raise a scope question before implementing an unapproved capability.
+3. Read [Semester Submission Plan](docs/project/semester-submission.md).
+4. Identify the original FR/NFR/BR/UC IDs. Do not create substitute IDs.
+5. Check open issues and pull requests to avoid overlapping work.
+
+## Where work belongs
+
+| Work | Directory | Stage |
+|---|---|---|
+| Farmer/Buyer mobile PWA prototype | `prototypes/mobile/` | Current semester |
+| Administrator web prototype | `prototypes/admin-web/` | Current semester |
+| Native Farmer/Buyer mobile app | `mobile/` | Next semester production |
+| Farmer/Buyer user website | `web/` | Next semester production |
+| Administrator web platform | `admin-web/` | Next semester production |
+| Shared REST API/backend | `server/` | Next semester production |
+
+Do not implement the semester prototype inside the root production folders.
 
 ## Branches
 
 - `main` is the stable integration branch. The repository owner must enable GitHub branch protection for it; until verified, treat it as protected by team policy and never push directly.
-- Use these prefixes:
-  - `feat/<short-description>` — approved feature work.
+- Use:
+  - `feat/<short-description>` — product functionality.
   - `fix/<short-description>` — defect fixes.
   - `docs/<short-description>` — documentation.
-  - `proto/<short-description>` — HTML prototype work.
+  - `proto/<short-description>` — working prototype project functionality or refinements.
 - Keep branches focused. Do not force-push shared branches.
-
-## Required GitHub branch protection
-
-The branch-protection setting could not be applied or verified through the available repository integration. A repository admin must configure it in GitHub:
-
-1. Open **Settings → Branches → Add branch protection rule** (or the repository's Rulesets page).
-2. Branch name pattern: `main`.
-3. Require a pull request before merging.
-4. Require at least **1 approving review**.
-5. Require conversation resolution before merging.
-6. Block force pushes and branch deletion.
-7. Do not require status checks until the project has configured CI checks; add the checks later.
-8. Save the rule and verify it is active for `main`.
 
 ## Commits
 
 Use a short imperative subject with a type prefix:
 
-- `feat: add buyer listing filters`
+- `feat: add farmer listing management`
 - `fix: validate order quantity against availability`
-- `docs: clarify price record types`
-- `proto: add listing details concept`
-- `chore: update repository guidance`
+- `docs: clarify semester prototype scope`
+- `proto: implement buyer listing search flow`
+- `chore: configure prototype workspace`
 
 Keep commits logically grouped. Do not include secrets, personal data, generated build output or unrelated formatting changes.
 
@@ -54,26 +54,28 @@ Keep commits logically grouped. Do not include secrets, personal data, generated
 - Address review comments or explain why a requested change is not appropriate.
 - Use a draft pull request when work is not ready for review.
 - Remove personal data and credentials from screenshots, logs and recordings.
+- Prototype PRs should include setup/run instructions and screenshots or a short demo recording where useful.
 
 ## Definition of done
 
-- [ ] Within approved scope and consistent with the source chapters.
-- [ ] Original requirement IDs are preserved.
-- [ ] Relevant documentation and traceability are updated.
-- [ ] Server-side validation checks requested quantity against platform minimum, farmer minimum and available quantity.
+- [ ] Change is in the correct stage/directory.
+- [ ] Within approved MVP scope and consistent with the source chapters.
+- [ ] Original requirement IDs are preserved and traceability is updated.
+- [ ] Prototype interactions are working, not just static screenshots, where prototype functionality is being added.
+- [ ] Synthetic sample data only; simulated behavior is clearly labeled.
+- [ ] Quantity validation covers applicable platform/product minimum, Farmer minimum and current availability.
 - [ ] An order request is not represented as a completed sale.
-- [ ] Market-observed, asking and completed-order prices remain distinct, with their source/date/location/product/unit context handled transparently.
-- [ ] An offline draft is not shown as published without server confirmation.
+- [ ] Market-observed, asking and completed-order prices remain distinct.
 - [ ] Payment wording does not imply platform processing, holding or guaranteeing funds.
-- [ ] Transport wording does not imply automated driver assignment or live tracking.
+- [ ] Transport wording does not imply automated Driver assignment or live tracking.
 - [ ] Long translated labels wrap; lower-end Android impact is considered.
-- [ ] Tests or manual checks and their actual results are recorded.
-- [ ] No secrets, real .env files, phone numbers, email addresses or interview participant data are included.
+- [ ] Tests or manual checks and actual results are recorded.
+- [ ] No secrets, real .env files, phone numbers, email addresses or interview participant data.
 - [ ] At least one independent review is complete.
 
 ## Documentation and prototypes
 
 - Cite the source chapter and section/page where available.
 - Use TBD rather than inventing facts or decisions.
-- Each future HTML prototype belongs at `prototypes/NNN-name/index.html`, is self-contained and uses synthetic sample data only.
-- A prototype is not production behavior or proof of implementation.
+- Each prototype project must document its own stack, setup, demo data, limitations and run instructions.
+- Do not describe prototype simulation as production behavior or proof of deployment.

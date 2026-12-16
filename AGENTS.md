@@ -2,62 +2,90 @@
 
 ## Project identity
 
-OmishGo is an Addis Ababa University Industrial Project I group project: **A Mobile and Web Platform for Agricultural Marketplace, Market Price Analysis, and Transport Coordination**. The development method is the Prototyping Model. The repository is a team development scaffold; do not assume an application feature is implemented merely because it appears in documentation.
+OmishGo is an Addis Ababa University Industrial Project I group project: **A Mobile and Web Platform for Agricultural Marketplace, Market Price Analysis, and Transport Coordination**. The development method is the Prototyping Model.
+
+## Critical project layout
+
+There are two delivery stages. Never mix their code or describe one as the other.
+
+### Current semester: working prototype projects
+
+- `prototypes/mobile/`: mobile-first Farmer/Buyer PWA prototype.
+- `prototypes/admin-web/`: responsive Administrator web prototype.
+
+These are independent, working demonstration projects. They are not static screenshot collections. Implement selected interactions, forms, validation and state changes so the project can be demonstrated. Synthetic local data may be used. Explicitly label simulated behavior.
+
+### Next semester: production application workspaces
+
+- `mobile/`: production Farmer/Buyer React Native + Expo application.
+- `web/`: production Farmer/Buyer user-facing React website.
+- `admin-web/`: production Administrator React web application.
+- `server/`: production Node.js/Express REST API and MongoDB Atlas backend.
+
+Do not place this semester's prototype code in the root production folders. Do not copy prototype code into production and assume it is production-ready.
 
 ## Source authority
 
-1. Chapters One, Two and Three in docs/chapters/ are authoritative.
-2. If this repository brief conflicts with a chapter, follow the chapter and report the conflict.
-3. If chapters conflict with one another, record the disagreement explicitly. Do not silently choose.
-4. Do not invent requirement wording, priorities, phase names, WBS codes or assignments, class attributes, endpoint names, collection names, partner commitments, findings, dates, usernames or test results.
+1. Chapters One, Two and Three are authoritative for academic scope, original technology selections, requirements and conceptual analysis.
+2. If repository guidance conflicts with a chapter, follow the chapter and report the discrepancy.
+3. If chapters conflict with each other, record the disagreement explicitly. Do not silently choose.
+4. The PWA is the delivery format of the current-semester mobile prototype; it does not replace the planned React Native/Expo production application.
 5. Preserve source IDs exactly: FR-01–FR-18, NFR-01–NFR-12, BR-01–BR-16 and UC-01–UC-08.
+6. Do not invent requirement wording, priorities, phase names, WBS codes/assignments, class attributes, endpoints, collections, partner commitments, findings, dates, usernames or test results.
 
 ## MVP actors and scope
 
 Actors: Farmer, Buyer (eligible agricultural bulk buyer) and Administrator.
 
-Included capabilities: registration/authentication; profiles and role management; account review/approval; farmer listings; buyer discovery/search/filtering; quantity validation; communication; order details/status; notifications; market-price information and basic comparison when data are sufficient; manual transport details; administration; three-language UI; selected offline drafts/cache.
+Included: registration/authentication; profiles and roles; account approval; Farmer listings; Buyer search/filter/details; quantity validation; communication; order request/status; notifications; market-price information and basic comparison where data are sufficient; manual transport details; Administrator oversight; three-language UI; selected offline support.
 
-Outside MVP: Supplier and Driver roles/workflows; integrated/platform-managed payments; automated driver assignment/dispatch; live GPS tracking; ratings; full analytics and predictive forecasting; small-quantity consumer sales.
+Outside MVP: Supplier and Driver roles/workflows; integrated/platform-managed payments; automated driver assignment/dispatch; live GPS; ratings; full analytics and predictive forecasting; small-quantity consumer sales.
 
 ## Non-negotiable business rules
 
-- Requested quantity must satisfy both the applicable platform/product minimum and the farmer-set minimum, and must not exceed available listing quantity. There is no universal bulk threshold.
-- An order request is not a completed sale until the farmer responds and the parties agree on terms.
-- Buyer and farmer arrange/settle payment directly. OmishGo does not process, hold or guarantee payment.
+- Requested quantity must satisfy both the applicable product/platform minimum and the Farmer-set minimum, and must not exceed available listing quantity. There is no universal bulk threshold.
+- An order request is not a completed sale until the Farmer responds and the parties agree on terms.
+- Buyer and Farmer arrange/settle payment directly. OmishGo does not process, hold or guarantee payment.
 - Farmers use the platform free. Buyers pay a service fee; amount and collection method are TBD.
-- Transport is manually coordinated by the parties; no driver assignment or live vehicle tracking in the MVP.
-- Distinguish market-observed prices, farmer listing/asking prices and successfully completed-order prices. Do not merge them into an undifferentiated value.
-- Retain source, date, location/market, product, unit and price-type context; source chapters qualify the availability of some fields. Do not manufacture missing provenance. See docs/requirements/business-rules.md.
-- Selected offline drafts/cache are allowed. A local draft is not published or final until server synchronization/confirmation.
+- Transport is manually coordinated by the parties; no Driver assignment or live vehicle tracking in the MVP.
+- Distinguish market-observed, Farmer listing/asking and successfully completed-order prices.
+- Preserve available source, date, location/market, product, unit and price-type context. Do not manufacture missing provenance.
+- A local draft is not published or final until server synchronization/confirmation in production. Prototype state must be clearly described as simulated.
 
-## Design and technology constraints
+## Prototype implementation guidance
 
-- Mobile: React Native with Expo. Admin web: React. API: Node.js, Express and REST. Database: MongoDB Atlas.
-- Auth: JWT, bcrypt and role-based access. Images: Cloudinary. Offline storage: AsyncStorage. i18n: JSON resources for English, Amharic and Afaan Oromo.
+- Build working, self-contained prototype projects under `prototypes/mobile/` and `prototypes/admin-web/`.
+- Keep each prototype independently runnable, with its own setup instructions and documented tooling.
+- Use synthetic data only. Never connect a prototype to production databases or credentials.
+- Demo authentication and client-side role selection are not production security controls.
+- Enforce business rules in the interaction flows so evaluators can observe expected behavior, while clearly noting that authoritative validation belongs in the production API.
+- The mobile prototype should be a responsive/installable PWA for supported Android browsers.
+- Define offline caching deliberately; do not put private or real user information in service-worker caches.
+- Do not build unrelated one-off static HTML screens instead of the working prototype projects.
+
+## Production design constraints
+
+- Mobile: React Native with Expo. User website: React. Admin web: React. API: Node.js/Express REST. Database: MongoDB Atlas.
+- Authentication: JWT, bcrypt and role-based access. Images: Cloudinary. Native offline storage: AsyncStorage.
+- Farmer surfaces use forest green; Buyer surfaces use trust blue; shared tab navigation uses dark navy floating pill tab bar.
 - Use large touch targets, limited text, meaningful icons and numeric presentation.
-- Farmer surfaces use forest green; buyer surfaces use trust blue; shared navigation uses a dark navy floating pill tab bar.
 - Currency is shown as `amount ETB`.
-- Long Amharic and Afaan Oromo labels must wrap; do not clip or overflow.
-- Translations require review by competent speakers. Never claim machine-generated translations are approved.
-- Optimize for lower-end Android devices and limited connectivity.
+- Long Amharic and Afaan Oromo labels must wrap. Translations require competent-speaker review.
+- Optimize production mobile flows for lower-end Android devices and limited connectivity.
 
 ## Security and privacy
 
 - Never commit API keys, tokens, credentials, private keys, production database exports or real .env files.
-- server/.env.example must contain variable names with blank values only.
+- `server/.env.example` must contain variable names with blank values only.
 - Do not add phone numbers, email addresses, interview-participant identities, recordings or production personal data to repository content, fixtures or screenshots.
 - Use synthetic, clearly fictional sample data.
-- Enforce permissions on the server, not only by hiding client controls.
 - Do not log passwords, tokens, private messages or unnecessary personal data.
 - Treat uploaded content as untrusted input.
 - Do not claim a security control, test or deployment exists unless implemented and verified.
 
 ## Working style
 
-- Make the smallest safe change that satisfies the task.
-- Inspect existing files before editing; avoid destructive rewrites and unrelated refactors.
-- Explain assumptions and unresolved decisions in the relevant document or pull request.
-- Do not add application code in a documentation-only task.
-- HTML prototypes are allowed only under prototypes/NNN-name/index.html and must be self-contained with synthetic data.
-- Distinguish planned, in progress, implemented, tested and deployed work accurately.
+- Inspect existing files before editing; make the smallest safe change.
+- Keep prototype code and production code in their respective directories.
+- Explain assumptions and unresolved decisions in relevant docs or pull requests.
+- Distinguish planned, in-progress, implemented, tested and deployed work accurately.

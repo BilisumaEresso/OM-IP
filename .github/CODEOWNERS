@@ -1,5 +1,5 @@
-# Add the verified GitHub usernames for the six team members, then uncomment rules.
-# All entries are intentionally commented so placeholder names do not create invalid owners.
+# Add verified GitHub usernames for the six team members, then uncomment rules.
+# All entries are intentionally commented until usernames are confirmed.
 #
 # /README.md                         @TBD-bilisuma
 # /CONTRIBUTING.md                   @TBD-bilisuma
@@ -13,8 +13,10 @@
 # /docs/design/api.md                @TBD-abinu
 # /docs/design/ui-guidelines.md      @TBD-eyob
 # /docs/testing/                     @TBD-rabira
-# /prototypes/                       @TBD-eyob
+# /prototypes/mobile/                @TBD-bilisuma @TBD-eyob
+# /prototypes/admin-web/             @TBD-bilisuma @TBD-eyob
 # /mobile/                           @TBD-bilisuma
 # /web/                              @TBD-bilisuma
+# /admin-web/                        @TBD-bilisuma
 # /server/                           @TBD-abinu @TBD-rabira
 # /SECURITY.md                       @TBD-rabira

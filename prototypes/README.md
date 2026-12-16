@@ -1,23 +1,27 @@
-# HTML Prototype Index
+# Semester Prototype Projects
 
-No HTML prototypes have been built. The following concepts are planned in this order. Each folder contains planning notes only; create an `index.html` only when the team is ready to design that prototype.
+This directory contains the **two working prototype projects** that the team intends to build, demonstrate and submit for this semester.
 
-| Order | Folder | Concept | Status |
-|---|---|---|---|
-| 001 | [001-registration-login](001-registration-login/README.md) | Registration / login | Planned — not built |
-| 002 | [002-account-approval](002-account-approval/README.md) | Account approval | Planned — not built |
-| 003 | [003-create-listing](003-create-listing/README.md) | Create listing | Planned — not built |
-| 004 | [004-search-listing-details](004-search-listing-details/README.md) | Search and listing details | Planned — not built |
-| 005 | [005-order-request](005-order-request/README.md) | Order request | Planned — not built |
-| 006 | [006-messaging](006-messaging/README.md) | Messaging | Planned — not built |
-| 007 | [007-price-information](007-price-information/README.md) | Price information | Planned — not built |
-| 008 | [008-admin-dashboard](008-admin-dashboard/README.md) | Admin dashboard | Planned — not built |
+These are not eight isolated HTML screen mockups. Each folder is an independent project with its own implementation, run instructions, assets and synthetic demo data.
 
-## Prototype rules
+## Prototype projects
 
-- Self-contained HTML/CSS/JS; no production API, credentials, build step or external service dependency.
-- Synthetic sample data only. Never use actual contact information or interview data.
-- Label the experience as a prototype, not a live/implemented feature.
-- Follow docs/design/ui-guidelines.md and the relevant FR/UC IDs.
-- Include loading, empty, validation, error, success and offline/pending states where relevant.
-- Do not build any of these prototypes as part of the initial repository setup.
+| Project | Directory | Users | Delivery format | Status |
+|---|---|---|---|---|
+| Mobile marketplace prototype | [`mobile/`](mobile/README.md) | Farmer and Buyer | Mobile-first installable PWA | Planned — implementation not yet started |
+| Administrator prototype | [`admin-web/`](admin-web/README.md) | Administrator | Responsive browser-based web prototype | Planned — implementation not yet started |
+
+## Semester boundary
+
+- The two projects under this directory are the current semester's prototype deliverables.
+- They should be functional and demonstrable: navigation, forms, validation, state changes and the selected workflows should work with synthetic sample data.
+- They may use local mock repositories/browser storage for demonstration where a production backend is not part of the semester scope. Clearly label simulated behavior.
+- Do not use real accounts, phone numbers, personal data, live transactions or real payment flows.
+- Apply the approved business rules in the prototype behavior, even when the data is simulated.
+- Do not copy the prototype source into the root production workspaces as a substitute for next semester's implementation.
+
+## Production boundary
+
+The root directories `mobile/`, `web/`, `admin-web/` and `server/` are reserved for the production system implementation planned for the next semester. Their architecture and source-aligned technology choices remain documented separately.
+
+See [Semester Submission Plan](../docs/project/semester-submission.md).

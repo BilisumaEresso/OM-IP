@@ -4,11 +4,20 @@
 
 ## Change type
 
-- [ ] Feature
+- [ ] Mobile prototype (`prototypes/mobile/`)
+- [ ] Admin prototype (`prototypes/admin-web/`)
+- [ ] Production mobile (`mobile/`)
+- [ ] Production user web (`web/`)
+- [ ] Production admin web (`admin-web/`)
+- [ ] Production backend (`server/`)
 - [ ] Bug fix
 - [ ] Documentation
-- [ ] HTML prototype
-- [ ] Maintenance / repository setup
+- [ ] Maintenance
+
+## Stage / workspace
+
+- [ ] Current-semester prototype
+- [ ] Next-semester production preparation/implementation
 
 ## Traceability
 
@@ -17,28 +26,30 @@
 
 ## Scope and behavior
 
-- [ ] Within the approved MVP scope
-- [ ] No unapproved actor or capability added
+- [ ] Within approved MVP scope
+- [ ] Correct directory/stage selected
 - [ ] Relevant business rules preserved
 - [ ] Documentation and traceability updated where needed
 
 ## Verification
 
-<!-- List exact commands, scenarios and actual results. Do not claim checks not run. -->
+<!-- List exact commands, scenarios and actual results. -->
 
 - [ ] Tests or manual checks completed
-- [ ] git diff --check completed
-- [ ] Lower-end Android / limited-connectivity impact considered where applicable
-- [ ] English, Amharic and Afaan Oromo layout impact considered where applicable
+- [ ] `git diff --check` completed
+- [ ] Mobile layout / lower-end Android impact checked where applicable
+- [ ] PWA install/offline behavior checked where applicable
+- [ ] Long Amharic/Afaan Oromo labels checked where applicable
+- [ ] Simulated prototype behavior is labeled clearly
 
 ## Security and data
 
 - [ ] No secrets or real .env files
-- [ ] No phone numbers, email addresses or participant personal data
-- [ ] Synthetic sample data only
-- [ ] Authorization and input-validation implications reviewed where applicable
+- [ ] No phone numbers, emails or participant personal data
+- [ ] Synthetic data only
+- [ ] Prototype does not connect to production credentials/data
 
-## Screenshots / notes
+## Screenshots / demo notes
 
 <!-- Redact credentials and personal data. -->
 
