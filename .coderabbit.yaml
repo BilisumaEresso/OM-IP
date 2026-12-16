@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "prototypes/mobile/**"
+      instructions: >
+        This is the current-semester Farmer and Buyer mobile-first PWA prototype,
+        not the production React Native application. It is intentionally frontend-only:
+        use synthetic demo data and browser storage; do not introduce backend, API,
+        database, production credentials, or real user data. Review mobile-first
+        usability, accessible touch targets, responsive behavior, role separation,
+        local persistence, PWA installation/offline behavior when implemented,
+        and consistency with the documented MVP requirements and business rules.
+        Simulated authentication and actions must not be represented as production security
+        or real marketplace transactions.
+    - path: "prototypes/admin-web/**"
+      instructions: >
+        This is the current-semester Administrator web prototype, not the production
+        admin platform. It is intentionally frontend-only and uses synthetic demo data
+        and browser storage. Review responsive administration workflows, account
+        approval/rejection states, listing oversight, order monitoring, market-price
+        record handling, validation, and clear demo-mode limitations. Do not introduce
+        backend, API, database, production credentials, or real personal data.
+    - path: "mobile/**"
+      instructions: >
+        This directory is reserved for the next-semester production React Native and
+        Expo Farmer/Buyer application. Review native mobile architecture, accessibility,
+        lower-end Android performance, offline behavior, secure authentication and
+        alignment with approved requirements. Do not confuse it with prototypes/mobile.
+    - path: "web/**"
+      instructions: >
+        This directory is the planned production Farmer/Buyer website. Review production
+        web behavior, accessibility, responsive design, authorization boundaries and
+        consistency with the approved MVP. Do not confuse it with the semester PWA.
+    - path: "admin-web/**"
+      instructions: >
+        This directory is the planned production Administrator web platform. Review
+        real authorization assumptions, auditability, account moderation, data integrity
+        and administrative access boundaries. Do not confuse it with prototypes/admin-web.
+    - path: "server/**"
+      instructions: >
+        This is the planned production Node.js and Express backend. Prioritize
+        authentication, authorization, input validation, rate limiting, data integrity,
+        secure configuration, error handling and tests. Preserve marketplace rules:
+        order requests are not completed sales; quantity must satisfy applicable
+        product/platform minimum, farmer minimum and available quantity; payment is
+        directly between parties; transport is manually arranged; and price types
+        must remain distinct.
+    - path: "docs/**"
+      instructions: >
+        Documentation must remain consistent with the academic source chapters and
+        approved project scope. Preserve original FR, NFR, BR and UC identifiers.
+        Do not invent research findings, partner commitments, implementation status,
+        requirements or decisions. Mark unresolved items as TBD and distinguish
+        semester prototype behavior from future production behavior.
+    - path: ".github/**"
+      instructions: >
+        Review workflow permissions using least privilege, safe pull_request triggers,
+        pinned or intentionally versioned actions, secret handling, and whether checks
+        can run on the current repository without assuming unimplemented applications.
+        Do not add required status checks until the corresponding workflow has run
+        successfully and the exact check names are known.
