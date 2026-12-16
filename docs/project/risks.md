@@ -14,6 +14,7 @@ The risks below are drawn from Chapter One and the current project context. Like
 | R-08 | Translation errors | Users misunderstand interface instructions | Competent-speaker review before release | Eyob Beneberu |
 | R-09 | Privacy breach or unauthorized access | Personal information exposed or misused | Authentication, role-based authorization, password hashing and access controls | Rabira Asfaw |
 | R-10 | Chapters or preliminary assumptions not reconciled | Requirements or design may be implemented incorrectly | Preserve source documents and raise conflicts/open decisions before implementation | Bilisuma Ereso |
+| R-11 | PWA delivery differs from Chapter One's React Native/Expo selection | Semester implementation may not align with the original academic implementation description | Obtain advisor confirmation; document the adaptation without changing source chapters silently | Bilisuma Ereso |
 
 ## Context risks requiring validation
 
@@ -22,5 +23,6 @@ The risks below are drawn from Chapter One and the current project context. Like
 - Buyer service-fee amount and collection method are undecided.
 - Price-record quality and coverage depend on identifiable sources and available data.
 - Lower-end device, connectivity and language conditions must be validated with intended users.
+- PWA installability and offline behavior vary by browser/device; verify the selected test matrix before demonstration.
 
 Review probability, impact, response status and residual risk as a team. Do not mark mitigations complete merely because they are documented.

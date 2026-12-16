@@ -1,47 +1,46 @@
 # Contributing
 
-This is a shared university project. Keep changes reviewable, tied to an approved requirement or decision, and within the MVP scope.
+This is a shared university software project. Build a coherent, working PWA product in small, reviewable increments. Tie changes to approved requirements and keep them within MVP scope.
 
 ## Before starting
 
 1. Read README.md, AGENTS.md and the relevant documents under docs/.
 2. Read Chapters One, Two and Three under docs/chapters/. They are the academic source of truth.
-3. Identify the original FR/NFR/BR/UC IDs. Do not create substitute IDs.
-4. Check open issues and pull requests for overlapping work.
-5. Raise a scope question before implementing an unapproved capability.
+3. Read the [Semester Submission Plan](docs/project/semester-submission.md) and confirm the agreed implementation mapping.
+4. Identify the original FR/NFR/BR/UC IDs. Do not create substitute IDs.
+5. Check open issues and pull requests for overlapping work.
+6. Raise a scope question before implementing an unapproved capability.
+
+## Workspace ownership
+
+| Workspace | Purpose | Lead direction |
+|---|---|---|
+| `web/` | Farmer and Buyer user-facing PWA | Bilisuma Ereso; Biniyam Mitiku supports frontend |
+| `admin-web/` | Administrator web workspace | Bilisuma Ereso; Biniyam Mitiku and Eyob Beneberu support |
+| `server/` | Shared API, database integration and backend | Abinu Mathewos; Rabira Asfaw supports backend/security |
+| `mobile/` | Future native-client reference; not the current submission | No current semester implementation planned |
+
+These are working ownership directions derived from the team roles and WBS. Keep CODEOWNERS inactive until actual GitHub usernames are verified.
 
 ## Branches
 
 - `main` is the stable integration branch. The repository owner must enable GitHub branch protection for it; until verified, treat it as protected by team policy and never push directly.
 - Use these prefixes:
-  - `feat/<short-description>` — approved feature work.
+  - `feat/<short-description>` — product features.
   - `fix/<short-description>` — defect fixes.
   - `docs/<short-description>` — documentation.
-  - `proto/<short-description>` — HTML prototype work.
+  - `proto/<short-description>` — end-to-end PWA prototype/workflow increments that demonstrate real connected behavior, not isolated HTML mockups.
 - Keep branches focused. Do not force-push shared branches.
-
-## Required GitHub branch protection
-
-The branch-protection setting could not be applied or verified through the available repository integration. A repository admin must configure it in GitHub:
-
-1. Open **Settings → Branches → Add branch protection rule** (or the repository's Rulesets page).
-2. Branch name pattern: `main`.
-3. Require a pull request before merging.
-4. Require at least **1 approving review**.
-5. Require conversation resolution before merging.
-6. Block force pushes and branch deletion.
-7. Do not require status checks until the project has configured CI checks; add the checks later.
-8. Save the rule and verify it is active for `main`.
 
 ## Commits
 
 Use a short imperative subject with a type prefix:
 
-- `feat: add buyer listing filters`
-- `fix: validate order quantity against availability`
-- `docs: clarify price record types`
-- `proto: add listing details concept`
-- `chore: update repository guidance`
+- `feat: add farmer listing workflow`
+- `fix: validate requested quantity against availability`
+- `docs: clarify PWA semester deliverable`
+- `proto: connect buyer search to listings API`
+- `chore: configure frontend workspace`
 
 Keep commits logically grouped. Do not include secrets, personal data, generated build output or unrelated formatting changes.
 
@@ -54,26 +53,29 @@ Keep commits logically grouped. Do not include secrets, personal data, generated
 - Address review comments or explain why a requested change is not appropriate.
 - Use a draft pull request when work is not ready for review.
 - Remove personal data and credentials from screenshots, logs and recordings.
+- For PWA changes, include mobile and desktop screenshots where useful and document tested browser/device behavior.
 
 ## Definition of done
 
-- [ ] Within approved scope and consistent with the source chapters.
-- [ ] Original requirement IDs are preserved.
-- [ ] Relevant documentation and traceability are updated.
-- [ ] Server-side validation checks requested quantity against platform minimum, farmer minimum and available quantity.
+- [ ] Within approved MVP scope and consistent with source chapters or documented advisor-approved adaptation.
+- [ ] Original requirement IDs are preserved and traceability is updated.
+- [ ] User-facing changes are in `web/`; Administrator-only changes are in `admin-web/`; shared rules live on the server.
+- [ ] Server-side authorization and validation protect all restricted actions.
+- [ ] Requested quantity meets platform/product minimum and Farmer minimum, and does not exceed availability.
 - [ ] An order request is not represented as a completed sale.
-- [ ] Market-observed, asking and completed-order prices remain distinct, with their source/date/location/product/unit context handled transparently.
+- [ ] Market-observed, asking and completed-order prices remain distinct.
 - [ ] An offline draft is not shown as published without server confirmation.
 - [ ] Payment wording does not imply platform processing, holding or guaranteeing funds.
 - [ ] Transport wording does not imply automated driver assignment or live tracking.
+- [ ] PWA installability, offline/cache behavior and HTTPS assumptions are tested/documented where applicable.
 - [ ] Long translated labels wrap; lower-end Android impact is considered.
-- [ ] Tests or manual checks and their actual results are recorded.
+- [ ] Tests or manual checks and actual results are recorded.
 - [ ] No secrets, real .env files, phone numbers, email addresses or interview participant data are included.
 - [ ] At least one independent review is complete.
 
-## Documentation and prototypes
+## Documentation and PWA work
 
 - Cite the source chapter and section/page where available.
 - Use TBD rather than inventing facts or decisions.
-- Each future HTML prototype belongs at `prototypes/NNN-name/index.html`, is self-contained and uses synthetic sample data only.
-- A prototype is not production behavior or proof of implementation.
+- Build functional PWA flows connected to the backend when product work is requested. Do not substitute a standalone HTML mockup for the project deliverable.
+- Do not describe planned, in-progress or untested behavior as implemented or verified.

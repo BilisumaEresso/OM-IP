@@ -1,20 +1,23 @@
-name: HTML prototype
-description: Propose or track a self-contained HTML prototype.
-title: "[Prototype]: "
+name: Working PWA workflow
+description: Propose or track an end-to-end working workflow in the OmishGo PWA submission.
+title: "[PWA]: "
 labels:
   - prototype
 body:
-  - type: input
-    id: folder
+  - type: dropdown
+    id: workspace
     attributes:
-      label: Planned prototype folder
-      placeholder: prototypes/001-registration-login/
+      label: Target workspace
+      options:
+        - User web PWA (Farmer / Buyer)
+        - Admin web (Administrator)
+        - Shared API / backend
     validations:
       required: true
   - type: dropdown
     id: actor
     attributes:
-      label: Target actor
+      label: Primary actor
       options:
         - Farmer
         - Buyer
@@ -23,30 +26,39 @@ body:
     validations:
       required: true
   - type: textarea
-    id: flow
+    id: problem
     attributes:
-      label: Flow and screen states
-      description: Include validation, empty, loading, success, failure and offline states where relevant.
+      label: User goal / problem
+      description: Describe the real workflow this increment should demonstrate.
     validations:
       required: true
   - type: textarea
-    id: data
+    id: flow
     attributes:
-      label: Synthetic sample data
-      description: Never use real people or contact details.
+      label: End-to-end behavior and states
+      description: Include validation, loading, empty, success, failure and offline states where relevant.
+    validations:
+      required: true
   - type: input
     id: requirements
     attributes:
-      label: Requirement / use-case IDs
-      placeholder: FR-xx, UC-xx or TBD
+      label: Original requirement / use-case IDs
+      placeholder: FR-xx, NFR-xx, BR-xx, UC-xx
+  - type: textarea
+    id: data
+    attributes:
+      label: Data and API dependencies
+      description: Identify required data, server validation and persistence. Use synthetic records only.
   - type: checkboxes
     id: constraints
     attributes:
-      label: Prototype constraints
+      label: Project constraints
       options:
-        - label: Self-contained HTML/CSS/JS; no production API or credentials.
+        - label: This is a working product workflow, not only a static screen mockup.
           required: true
-        - label: Synthetic sample data only.
+        - label: Server-side authorization and business rules are considered.
           required: true
-        - label: Clearly identified as a prototype, not an implemented feature.
+        - label: Synthetic sample data only; no real user or participant personal data.
+          required: true
+        - label: The change stays within the approved MVP or identifies the required scope decision.
           required: true

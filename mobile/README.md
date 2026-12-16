@@ -1,28 +1,16 @@
-# Mobile Client
+# Future Native Mobile Client
 
-**Selected stack:** React Native with Expo.  
-**Actors:** Farmer and Buyer.
+**Chapter One technology selection:** React Native with Expo.  
+**Semester submission direction:** PWA-based user web and administrator web; no separate native mobile application is planned for this submission.
 
-No mobile application code or dependency manifest is present yet.
+This directory is retained as a planning/reference location for a possible future native Android/iOS client. It is **not** the current Farmer/Buyer deliverable and contains no application source code.
 
-## Planned capabilities
+The semester's user-facing PWA is in [`web/`](../web/README.md). The Administrator workspace is in [`admin-web/`](../admin-web/README.md).
 
-- Registration, login, profiles and account-status feedback.
-- Farmer listing create/view/update/close.
-- Buyer search, filters and listing details.
-- Order requests, status and farmer response.
-- Messaging and click-to-call fallback where included.
-- Notifications.
-- Market-price information and basic comparison where data are sufficient.
-- Manually entered transport details.
-- Selected offline drafts/cache with AsyncStorage.
-- English, Amharic and Afaan Oromo.
+## Future native-client scope
 
-## Constraints
+If a native client is approved for a later phase, it should reuse the same actors, workflows, API contracts and business rules as the PWA. It must not create a separate or conflicting business model.
 
-- Server-side authorization and quantity validation remain authoritative.
-- Order quantity must satisfy applicable platform and farmer minimums and not exceed availability.
-- An order request is not a completed sale.
-- An offline listing draft is not published until the server confirms it.
-- Use the UI guidelines: large touch targets, short text, numeric presentation, forest green farmer theme, trust blue buyer theme, navy pill tab bar, currency shown as amount ETB, and wrapping translated labels.
-- Design for lower-end Android and unreliable connectivity.
+## Source and decision note
+
+Chapter One, section 1.9, selects React Native and Expo for the mobile application; the semester implementation direction now requests a PWA-only submission. This is a delivery-format adaptation, not a silent amendment to the academic chapter. See [Semester Submission Plan](../docs/project/semester-submission.md) and confirm advisor acceptance.
