@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">OmishGo — Agricultural marketplace and market coordination</title>
+  <desc id="desc">A forest-green banner with a sprout-inspired brand mark, the OmishGo name, and a simple visual connection between farmers, the marketplace, and eligible buyers.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#052E24"/>
+      <stop offset="0.55" stop-color="#0B3B2E"/>
+      <stop offset="1" stop-color="#102A43"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#BEF264"/>
+      <stop offset="1" stop-color="#4ADE80"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#86EFAC" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#86EFAC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M34 0H0V34" fill="none" stroke="#D1FAE5" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="28" fill="url(#grid)"/>
+  <circle cx="1020" cy="175" r="260" fill="url(#glow)"/>
+  <circle cx="1090" cy="42" r="170" fill="none" stroke="#A7F3D0" stroke-opacity=".08" stroke-width="1.5"/>
+  <circle cx="1090" cy="42" r="125" fill="none" stroke="#A7F3D0" stroke-opacity=".08" stroke-width="1.5"/>
+  <path d="M0 300C210 250 340 390 560 315S930 260 1200 330V360H0Z" fill="#05251F" opacity=".55"/>
+
+  <!-- Brand mark -->
+  <g transform="translate(72 72)">
+    <circle cx="66" cy="66" r="60" fill="#0B4B36" stroke="#86EFAC" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M66 105V58" fill="none" stroke="#D9F99D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M66 75C39 76 24 59 28 39C49 37 66 49 66 75Z" fill="url(#leaf)"/>
+    <path d="M66 62C67 39 83 24 104 28C106 49 90 64 66 62Z" fill="#86EFAC"/>
+    <path d="M66 89C47 90 37 80 38 65C54 64 66 74 66 89Z" fill="#4ADE80" opacity=".9"/>
+    <path d="M31 108H101" stroke="#D9F99D" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <text x="72" y="197" fill="#F0FDF4" font-family="Arial, Helvetica, sans-serif" font-size="67" font-weight="800" letter-spacing="3">OMISHGO</text>
+  <rect x="73" y="216" width="72" height="5" rx="2.5" fill="#A3E635"/>
+  <text x="72" y="256" fill="#D1FAE5" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" letter-spacing="1.6">AGRICULTURAL MARKETPLACE</text>
+  <text x="72" y="286" fill="#A7F3D0" font-family="Arial, Helvetica, sans-serif" font-size="15" letter-spacing="1.2">MARKET PRICE INFORMATION  ·  TRANSPORT COORDINATION</text>
+
+  <!-- Connected marketplace motif -->
+  <g transform="translate(715 64)">
+    <path d="M102 122H230M358 122H486" stroke="#A7F3D0" stroke-opacity=".55" stroke-width="3" stroke-dasharray="7 8" fill="none"/>
+    <path d="M219 114L231 122L219 130M475 114L487 122L475 130" stroke="#A7F3D0" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="0" y="74" width="150" height="100" rx="18" fill="#0B4B36" stroke="#86EFAC" stroke-opacity=".6" stroke-width="1.5"/>
+    <circle cx="75" cy="111" r="23" fill="#14532D"/>
+    <path d="M75 126V105M75 112C65 112 59 105 61 96C70 95 76 101 75 112ZM75 105C76 96 83 91 92 93C93 102 85 107 75 105Z" fill="#BEF264"/>
+    <text x="75" y="151" text-anchor="middle" fill="#ECFDF5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">FARMER</text>
+
+    <rect x="205" y="43" width="170" height="158" rx="22" fill="#F0FDF4" stroke="#BEF264" stroke-width="2"/>
+    <circle cx="290" cy="94" r="31" fill="#DCFCE7"/>
+    <path d="M271 92L290 77L309 92V111H271Z" fill="#166534"/>
+    <path d="M283 111V97H297V111" fill="#BEF264"/>
+    <path d="M290 77V66M290 68C282 69 278 64 279 58C286 57 290 61 290 68ZM290 66C291 59 296 56 302 58C302 64 297 68 290 66Z" fill="#65A30D"/>
+    <text x="290" y="145" text-anchor="middle" fill="#14532D" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800">OMISHGO</text>
+    <text x="290" y="166" text-anchor="middle" fill="#3F6212" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing=".8">MARKETPLACE</text>
+
+    <rect x="430" y="74" width="150" height="100" rx="18" fill="#172F4F" stroke="#93C5FD" stroke-opacity=".75" stroke-width="1.5"/>
+    <circle cx="505" cy="111" r="23" fill="#1E40AF"/>
+    <circle cx="497" cy="105" r="7" fill="#DBEAFE"/>
+    <circle cx="513" cy="105" r="7" fill="#DBEAFE"/>
+    <path d="M484 124C485 114 491 111 497 111C503 111 508 116 509 124M501 124C502 115 508 111 514 111C520 111 526 116 527 124" fill="none" stroke="#DBEAFE" stroke-width="4" stroke-linecap="round"/>
+    <text x="505" y="151" text-anchor="middle" fill="#EFF6FF" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700">BUYER</text>
+
+    <g opacity=".75" fill="none" stroke="#A3E635" stroke-width="2">
+      <path d="M42 220C110 195 158 195 218 221"/>
+      <path d="M362 221C420 195 469 195 536 220"/>
+      <path d="M65 236C127 213 165 215 212 236"/>
+      <path d="M368 236C416 215 455 213 518 236"/>
+    </g>
+    <g fill="#BEF264" opacity=".9">
+      <circle cx="42" cy="220" r="3"/><circle cx="218" cy="221" r="3"/>
+      <circle cx="362" cy="221" r="3"/><circle cx="536" cy="220" r="3"/>
+    </g>
+  </g>
+  <text x="1124" y="330" text-anchor="end" fill="#D1FAE5" fill-opacity=".65" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="1.4">AAU · INDUSTRIAL PROJECT I</text>
+</svg>
