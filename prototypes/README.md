@@ -1,6 +1,6 @@
 # Semester Prototype Projects
 
-This directory contains two independent, frontend-only React applications for the current semester.
+This directory contains two independent, frontend-only, English-only React applications for the current semester. Amharic and Afaan Oromo localization (`FR-17`, `NFR-02`) remain part of the next-semester production scope and are deferred from the semester prototypes.
 
 | Project | Directory | Users | Delivery |
 |---|---|---|---|

@@ -49,7 +49,8 @@ The mobile prototype should be usable in a phone browser and installable as a PW
 - Buyer browse/search/filter and listing details.
 - Order request validation and Farmer response/status.
 - Messaging and price information where prioritized.
-- English, Amharic and Afaan Oromo interface resources as practical for the prototype.
+- English-only interface for the current-semester prototypes (Amharic and Afaan Oromo localization under `FR-17`/`NFR-02` are explicitly deferred to next-semester production development, with copy structured cleanly for future localization).
+- Approved Figma design (`OmishGo---final`) as the visual baseline, using its white docked bottom navigation bar, `amount ETB` currency display (`11,400 ETB`), and `Kuntal (100 kg)` measurement convention.
 
 ### 2. Administrator web prototype
 
@@ -87,6 +88,7 @@ Whether the two prototypes share a small demonstration API or use independent lo
 - [ ] Payment is clearly outside the platform; no checkout, escrow or fund handling is simulated as a real service.
 - [ ] Transport is manually arranged; no Driver assignment or live GPS is presented.
 - [ ] Synthetic data only; demo mode is clearly disclosed.
+- [ ] English-only prototype copy verified (Amharic/Afaan Oromo deferred to next-semester production).
 - [ ] Main production folders remain separate from prototype projects.
 - [ ] The team records actual test results and prepares a repeatable demonstration.
 
@@ -96,11 +98,12 @@ This is a target checklist, not a claim that the prototype work has already been
 
 | Decision | Status |
 |---|---|
-| UI framework/build tool for the mobile PWA prototype | TBD |
-| UI framework/build tool for the Administrator prototype | TBD |
-| Local mock data and browser-storage approach | TBD |
-| Whether a small demo API will be shared between the two prototypes | TBD |
-| Whether Administrator prototype also needs PWA installation | TBD |
-| Prototype demo accounts and reset mechanism (synthetic only) | TBD |
-| Exact semester feature priorities and demonstration script | TBD |
+| UI framework/build tool for the mobile PWA prototype | Decided: React 19 + Vite 8 + Tailwind CSS v4 + React Router + Lucide + Vitest + `vite-plugin-pwa` |
+| UI framework/build tool for the Administrator prototype | Decided: React 19 + Vite 8 + Tailwind CSS v4 + React Router + Lucide + Vitest |
+| Local mock data and browser-storage approach | Decided: Independent origin-isolated `localStorage` repositories + aligned synthetic seed data + `resetDemoData()` |
+| Whether a small demo API will be shared between the two prototypes | Decided: No shared demo API; prototypes remain strictly frontend-only |
+| Whether Administrator prototype also needs PWA installation | No (desktop/tablet responsive web prototype) |
+| Prototype demo accounts and reset mechanism (synthetic only) | Decided: Pre-seeded synthetic Farmer, Buyer and Administrator demo personas + `resetDemoData()` |
+| Prototype language scope | Decided: English-only for both semester prototypes; Amharic and Afaan Oromo deferred to next-semester production |
+| Exact semester feature priorities and demonstration script | Milestone roadmap in progress |
 | Production app initialization plan for next semester | TBD |

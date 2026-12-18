@@ -26,7 +26,7 @@
 
 The complete project includes a Farmer/Buyer mobile application, a user-facing website, an Administrator web platform and a shared backend. The project follows the **Prototyping Model**.
 
-> **Current semester:** the team is preparing two working, demonstrable prototype projects: a mobile-first PWA for Farmers and Buyers, and an Administrator web prototype. These are the semester submission artifacts. They are separate from the production application workspaces at the repository root.
+> **Current semester:** the team is preparing two working, demonstrable prototype projects: an English-only mobile-first PWA for Farmers and Buyers, and an English-only Administrator web prototype. These are the semester submission artifacts. They are separate from the production application workspaces at the repository root. Amharic and Afaan Oromo localization (`FR-17`, `NFR-02`) remain in the approved MVP/production scope and are deferred to next semester.
 
 ## 🎓 Semester submission: working prototypes
 
@@ -116,13 +116,13 @@ Farmers use the platform free. Buyers pay a service fee; its amount and collecti
 
 ## 🎨 Product experience
 
-- Farmer experience: forest green.
-- Buyer experience: trust blue.
-- Shared navigation: dark navy floating pill tab bar.
-- Large touch targets, limited text, meaningful icons and clear numeric presentation.
-- Currency shown as `amount ETB`.
-- Long Amharic and Afaan Oromo labels must wrap rather than clip.
-- Translations require review by competent speakers.
+- Farmer experience: forest green (`#1B5E20`).
+- Buyer experience: trust blue (`#1565C0`).
+- Shared mobile navigation: white docked bottom tab bar (aligned with the approved Figma design baseline).
+- Large touch targets (`>= 44px`), limited text, meaningful icons and clear numeric presentation.
+- Currency shown as `amount ETB` (e.g., `11,400 ETB`); standardized unit `Kuntal (100 kg)`.
+- Current-semester prototypes are English-only; long Amharic and Afaan Oromo labels must wrap rather than clip when localization is introduced in next-semester production.
+- Translations require review by competent speakers before production release.
 - Design for lower-end Android devices and unreliable connectivity.
 
 See [UI guidelines](docs/design/ui-guidelines.md).
