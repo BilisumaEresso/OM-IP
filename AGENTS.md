@@ -60,6 +60,7 @@ Outside MVP: Supplier and Driver roles/workflows; integrated/platform-managed pa
 - Demo authentication and client-side role selection are not production security controls.
 - Enforce business rules in the interaction flows so evaluators can observe expected behavior, while clearly noting that authoritative validation belongs in the production API.
 - The mobile prototype should be a responsive/installable PWA for supported Android browsers.
+- Both current-semester prototypes (`prototypes/mobile/` and `prototypes/admin-web/`) use **English exclusively**. Amharic and Afaan Oromo localization (`FR-17`, `NFR-02`) remain part of the approved MVP scope and are deferred to next-semester production development; keep prototype copy cleanly structured so localization can be added later without restructuring.
 - Define offline caching deliberately; do not put private or real user information in service-worker caches.
 - Do not build unrelated one-off static HTML screens instead of the working prototype projects.
 
@@ -67,10 +68,10 @@ Outside MVP: Supplier and Driver roles/workflows; integrated/platform-managed pa
 
 - Mobile: React Native with Expo. User website: React. Admin web: React. API: Node.js/Express REST. Database: MongoDB Atlas.
 - Authentication: JWT, bcrypt and role-based access. Images: Cloudinary. Native offline storage: AsyncStorage.
-- Farmer surfaces use forest green; Buyer surfaces use trust blue; shared tab navigation uses dark navy floating pill tab bar.
+- Farmer surfaces use forest green (`#1B5E20`); Buyer surfaces use trust blue (`#1565C0`); shared mobile bottom navigation uses Figma's white docked bottom tab bar (`#FFFFFF`).
 - Use large touch targets, limited text, meaningful icons and numeric presentation.
-- Currency is shown as `amount ETB`.
-- Long Amharic and Afaan Oromo labels must wrap. Translations require competent-speaker review.
+- Currency is shown as `amount ETB` (e.g., `11,400 ETB`), and the standardized agricultural measurement unit is `Kuntal (100 kg)`.
+- In production (when Amharic and Afaan Oromo localization are implemented), long labels must wrap and translations require competent-speaker review.
 - Optimize production mobile flows for lower-end Android devices and limited connectivity.
 
 ## Security and privacy

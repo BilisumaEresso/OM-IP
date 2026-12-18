@@ -1,67 +1,52 @@
 # OmishGo Administrator Prototype
 
-**Semester deliverable:** Working responsive browser-based web prototype.  
-**Actor:** Administrator.  
-**Status:** Planned — project implementation has not yet started.
+- **Semester deliverable:** Working responsive browser-based web prototype — **English-only**.
+- **Actor:** Administrator.
+- **Status:** Foundation milestone (`M1`) implemented — tooling, design tokens, reusable UI primitives, responsive Admin shell, pure domain validators, aligned synthetic seed data, and unit/UI tests. Full oversight and CRUD workflows are scheduled for Milestone `M5`.
 
 This is the current-semester administrator demonstration project. It is separate from the production Administrator application in the root `admin-web/` directory.
 
-## Prototype goals
+## Language scope
 
-Build a simple but interactive admin workspace that demonstrates the core administrator responsibilities with synthetic data.
+- This semester prototype uses **English exclusively**.
+- Amharic and Afaan Oromo localization (`FR-17`, `NFR-02`) are deferred to next-semester production development.
 
-### Demonstration workflows
+## Stack & local-only architecture
 
-- Enter a clearly identified Administrator demo session.
-- View a dashboard summary using synthetic counts and records.
-- Browse pending Farmer/Buyer accounts.
-- Open an account summary and approve/reject a demo account.
-- Review and moderate synthetic produce listings.
-- View order requests and their statuses without treating requests as completed sales.
-- Browse market-price records while distinguishing market-observed, asking and completed-order price types.
-- Show an audit/activity history for demo actions where practical.
+- React 19 + Vite 8 + Tailwind CSS v4 + React Router + Lucide icons + Vitest.
+- Synthetic JavaScript seed data (`src/data/seed/`) aligned with `prototypes/mobile/`.
+- Local repositories and browser `localStorage` (`omishgo.prototype.admin.v1.*`).
+- No backend server, database, API client, or real authentication.
 
-## Interaction expectations
+## Run locally
 
-- Responsive browser UI suitable for laptop/desktop and tablet demonstration.
-- Clear navigation and status labels.
-- Working filters, detail views, confirmation dialogs and state changes for the selected demo workflows.
-- Visible demo-mode notice; no live account management.
-- Use synthetic data only. Never use real user records, phone numbers, emails, identity documents or production credentials.
-- Any simulated sign-in/authorization is only a demonstration and is not a security control.
+Requires Node.js 22.12 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Verify linting, tests, and production build:
+
+```bash
+npm run lint
+npm test
+npm run build
+npm run preview
+```
 
 ## Required business-rule demonstrations
 
-- Only the Administrator demo role sees the admin workspace in the prototype flow.
-- Order requests remain distinct from completed sales.
-- Price types remain distinct and available source/date/location/product/unit context is shown honestly.
-- The prototype must not process payments, store funds, guarantee payment or assign transport.
-- Supplier and Driver administration, live GPS, integrated payments and full analytics/forecasting are out of scope.
-
-## Suggested project structure
-
-The final implementation structure is a team decision. Keep this prototype independent from the production admin app:
-
-```text
-prototypes/admin-web/
-├── public/              # Static assets and optional PWA assets
-├── src/
-│   ├── app/             # Admin shell and routes
-│   ├── features/        # Accounts, listings, orders, price records
-│   ├── data/            # Synthetic demo data and local repositories
-│   └── components/      # Reusable admin UI
-├── package.json
-└── README.md
-```
-
-This is a suggested structure, not a requirement to pre-create empty folders.
-
-## Traceability
-
-Relevant source IDs include FR-03, FR-16, UC-02, UC-08, BR-03 and BR-15, with other requirements applied where the prototype exposes those records.
+- Only the Administrator demo role enters the admin workspace (`BR-15`).
+- Order requests remain distinct from completed sales (`BR-09`, read-only oversight).
+- Market-observed, listing (asking), and completed-order prices remain distinct (`BR-13`, `FR-13`), displayed as `amount ETB / Kuntal`.
+- Account rejection requires a review note (`FR-03`, `UC-02`).
+- The prototype does not process payments or assign drivers (`BR-11`, `BR-12`).
+- Supplier and Driver administration, live GPS, integrated payments, and full analytics/forecasting remain excluded.
 
 ## Production boundary
 
-Do not put this prototype source in root `admin-web/`. The production administrator application is planned for the next semester.
+Do not put this prototype source in root `admin-web/`. The production administrator application is planned for next semester.
 
 See [Semester Submission Plan](../../docs/project/semester-submission.md).

@@ -25,8 +25,8 @@ Source: Chapter Three, section 3.2.2, Table 3.2. IDs and statements are transcri
 
 - Farmers use the platform free of charge; buyers pay a service fee. Chapter One states that the amount and collection method are not yet determined.
 - Click-to-call is a communication fallback where included in the MVP.
-- Currency presentation in UI guidance is `amount ETB`.
-- UI color roles: farmer forest green, buyer trust blue, shared dark navy floating pill tab bar.
+- Currency presentation in UI guidance is `amount ETB` (e.g., `11,400 ETB`); standardized measurement unit is `Kuntal (100 kg)`.
+- UI color and navigation roles: farmer forest green (`#1B5E20`), buyer trust blue (`#1565C0`), white docked mobile bottom tab bar (aligned with the approved Figma visual baseline).
 
 ## Price provenance reconciliation note
 

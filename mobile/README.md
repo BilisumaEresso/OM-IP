@@ -25,7 +25,7 @@ This is the root-level production mobile application workspace. The working mobi
 - Order quantity must satisfy applicable product/platform and Farmer minimums and not exceed availability.
 - An order request is not a completed sale.
 - An offline listing draft is not published until the server confirms it.
-- Use the UI guidelines: large touch targets, short text, numeric presentation, forest green Farmer theme, trust blue Buyer theme, navy pill tab bar, currency shown as amount ETB, and wrapping translated labels.
+- Use the UI guidelines: large touch targets, short text, numeric presentation, forest green Farmer theme (`#1B5E20`), trust blue Buyer theme (`#1565C0`), white docked mobile bottom tab bar (aligned with the approved Figma design baseline), currency shown as `amount ETB`, standardized `Kuntal (100 kg)` unit, and wrapping translated labels.
 - Design for lower-end Android and unreliable connectivity.
 
 No production application code or dependency manifest is initialized here yet. Do not place this semester's PWA prototype implementation in this directory.

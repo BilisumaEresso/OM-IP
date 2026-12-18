@@ -1,0 +1,122 @@
+export const orders = [
+  {
+    id: "ORD-1048",
+    listingId: "listing-002",
+    buyerId: "demo-buyer-01",
+    buyerName: "Hanna Girma",
+    farmerId: "demo-farmer-01",
+    farmerName: "Abebe Tadesse",
+    product: "Red Onion",
+    requestedQuantity: 25,
+    unit: "Kuntal",
+    askingPriceETB: 4800,
+    proposedPriceETB: 4800,
+    agreedPriceETB: null,
+    status: "requested",
+    transport: {
+      pickupPoint: "Meki, East Shewa",
+      destination: "Adama Market",
+      preferredDate: "2026-12-18",
+      notes: "Please pack in 50 kg mesh bags if available."
+    },
+    createdAt: "2026-12-15",
+    updatedAt: "2026-12-15",
+    isDemo: true
+  },
+  {
+    id: "ORD-1052",
+    listingId: "listing-001",
+    buyerId: "demo-buyer-01",
+    buyerName: "Hanna Girma",
+    farmerId: "demo-farmer-01",
+    farmerName: "Abebe Tadesse",
+    product: "White Teff",
+    requestedQuantity: 15,
+    unit: "Kuntal",
+    askingPriceETB: 11400,
+    proposedPriceETB: 11400,
+    agreedPriceETB: null,
+    status: "requested",
+    transport: {
+      pickupPoint: "Meki, East Shewa",
+      destination: "Adama Market",
+      preferredDate: "2026-12-20",
+      notes: "Buyer will arrange private truck on confirmation."
+    },
+    createdAt: "2026-12-16",
+    updatedAt: "2026-12-16",
+    isDemo: true
+  },
+  {
+    id: "ORD-1042",
+    listingId: "listing-003",
+    buyerId: "demo-buyer-01",
+    buyerName: "Hanna Girma",
+    farmerId: "demo-farmer-02",
+    farmerName: "Bekele Gemechu",
+    product: "Haricot Bean",
+    requestedQuantity: 20,
+    unit: "Kuntal",
+    askingPriceETB: 5400,
+    proposedPriceETB: 5400,
+    agreedPriceETB: 5350,
+    status: "accepted",
+    transport: {
+      pickupPoint: "Ziway, East Shewa",
+      destination: "Hawassa",
+      preferredDate: "2026-12-19",
+      notes: "Pickup coordinated directly at Ziway store."
+    },
+    createdAt: "2026-12-14",
+    updatedAt: "2026-12-15",
+    isDemo: true
+  },
+  {
+    id: "ORD-1039",
+    listingId: "listing-001",
+    buyerId: "demo-buyer-02",
+    buyerName: "Dawit Bekele",
+    farmerId: "demo-farmer-01",
+    farmerName: "Abebe Tadesse",
+    product: "White Teff",
+    requestedQuantity: 15,
+    unit: "Kuntal",
+    askingPriceETB: 11400,
+    proposedPriceETB: 11100,
+    agreedPriceETB: null,
+    status: "changes_proposed",
+    transport: {
+      pickupPoint: "Bishoftu, East Shewa",
+      destination: "Addis Ababa",
+      preferredDate: "2026-12-20",
+      notes: "Farmer proposed 20 Dec 2026 pickup; waiting for buyer confirmation."
+    },
+    createdAt: "2026-12-13",
+    updatedAt: "2026-12-15",
+    isDemo: true
+  },
+  {
+    id: "ORD-1031",
+    listingId: "listing-004",
+    buyerId: "demo-buyer-02",
+    buyerName: "Dawit Bekele",
+    farmerId: "demo-farmer-03",
+    farmerName: "Tadesse Alemu",
+    product: "Red Teff",
+    requestedQuantity: 12,
+    unit: "Kuntal",
+    askingPriceETB: 10800,
+    proposedPriceETB: 10800,
+    agreedPriceETB: 10700,
+    status: "closed",
+    transport: {
+      pickupPoint: "Bishoftu, East Shewa",
+      destination: "Addis Ababa",
+      preferredDate: "2026-12-11",
+      notes: "Completed handover arranged directly between parties."
+    },
+    createdAt: "2026-12-10",
+    updatedAt: "2026-12-12",
+    isDemo: true
+  }
+];

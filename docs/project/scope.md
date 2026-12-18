@@ -64,7 +64,7 @@ Selected drafts and cached information may be stored locally. Any server-depende
 
 ## Geographic and language scope
 
-Meki is a confirmed requirements-gathering engagement location, not a confirmed pilot site. Koka is unconfirmed. Initial language scope: English, Amharic and Afaan Oromo.
+Meki is a confirmed requirements-gathering engagement location, not a confirmed pilot site. Koka is unconfirmed. Initial MVP language scope (`FR-17`, `NFR-02`) is English, Amharic and Afaan Oromo; **both current-semester prototypes are English-only**, with Amharic and Afaan Oromo localization deferred to next-semester production.
 
 ## Open scope decisions
 

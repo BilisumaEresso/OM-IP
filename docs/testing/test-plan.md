@@ -33,7 +33,7 @@ For this semester, verify the two working prototype projects and their demonstra
 | P-13 | Review listings/orders in admin prototype | Admin can inspect synthetic records and see status changes |
 | P-14 | Use mobile prototype offline | Only explicitly supported local demo behavior is available and clearly indicated |
 | P-15 | Reload or reset prototype data | Documented demo reset behavior works and returns to known synthetic seed data |
-| P-16 | View long Amharic/Afaan Oromo labels | Text wraps without clipping or overflow |
+| P-16 | View long Amharic/Afaan Oromo labels *(Deferred to next-semester production)* | Semester prototypes are English-only; multi-script wrapping/localization checks move to next-semester production (`FR-17`, `NFR-02`) |
 | P-17 | Review payment and transport presentation | UI clearly states direct payment and manually arranged transport; no real processing/assignment is implied |
 
 ## Production test scope for next semester

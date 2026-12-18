@@ -39,7 +39,7 @@
 - [ ] `git diff --check` completed
 - [ ] Mobile layout / lower-end Android impact checked where applicable
 - [ ] PWA install/offline behavior checked where applicable
-- [ ] Long Amharic/Afaan Oromo labels checked where applicable
+- [ ] Long Amharic/Afaan Oromo labels checked where applicable *(next-semester localization; current-semester prototypes are English-only)*
 - [ ] Simulated prototype behavior is labeled clearly
 
 ## Security and data
