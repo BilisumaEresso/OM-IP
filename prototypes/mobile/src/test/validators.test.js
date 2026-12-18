@@ -7,9 +7,12 @@ import {
   getPlatformMinimum,
   validateAccountReview,
   validateListingInput,
+  validateLoginInput,
   validateOrderQuantity,
   validateOrderRequest,
-  validatePriceRecord
+  validatePriceRecord,
+  validateProfileInput,
+  validateRegistrationInput
 } from "../lib/validators.js";
 
 describe("formatters", () => {
@@ -171,5 +174,41 @@ describe("listing, order transitions, price provenance, and account review", () 
     expect(validateAccountReview({ decision: "rejected", note: "" }).valid).toBe(false);
     expect(validateAccountReview({ decision: "rejected", note: "Missing bulk buyer evidence" }).valid).toBe(true);
     expect(validateAccountReview({ decision: "approved", note: "" }).valid).toBe(true);
+  });
+
+  it("validates registration, login, and profile inputs without admin self-assignment", () => {
+    const adminAttempt = validateRegistrationInput({
+      fullName: "Test User",
+      demoHandle: "DEMO-ADM-99",
+      location: "Meki, East Shewa",
+      role: ROLES.ADMIN,
+      password: "password123"
+    });
+    expect(adminAttempt.valid).toBe(false);
+    expect(adminAttempt.fieldErrors.role).toBeTruthy();
+
+    const buyerMissingOrg = validateRegistrationInput({
+      fullName: "Test Buyer",
+      demoHandle: "DEMO-BUY-99",
+      location: "Adama",
+      role: ROLES.BUYER,
+      organizationName: "",
+      password: "password123"
+    });
+    expect(buyerMissingOrg.valid).toBe(false);
+    expect(buyerMissingOrg.fieldErrors.organizationName).toBeTruthy();
+
+    const validFarmer = validateRegistrationInput({
+      fullName: "Lemma Bekele",
+      demoHandle: "DEMO-FRM-99",
+      location: "Meki, East Shewa",
+      role: ROLES.FARMER,
+      password: "password123"
+    });
+    expect(validFarmer.valid).toBe(true);
+
+    expect(validateLoginInput({ demoHandle: "", password: "" }).valid).toBe(false);
+    expect(validateLoginInput({ demoHandle: "DEMO-FRM-01", password: "demo-passcode" }).valid).toBe(true);
+    expect(validateProfileInput({ displayName: "A", location: "", role: ROLES.BUYER, organizationName: "" }).valid).toBe(false);
   });
 });

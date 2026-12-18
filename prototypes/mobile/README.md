@@ -2,7 +2,7 @@
 
 - **Semester deliverable:** Mobile-first installable Progressive Web App (PWA) — **English-only**.
 - **Actors:** Farmer and Eligible Buyer.
-- **Status:** Foundation milestone (`M1`) implemented — tooling, design tokens, reusable UI primitives, role-themed shell, pure domain validators, aligned synthetic seed data, unit/UI tests, and PWA build configuration. Screen-by-screen feature workflows will be built in Milestones `M2`–`M4`.
+- **Status:** Milestones `M1` (foundation) and `M2` (English-only onboarding, demo login, registration, pending approval status, role guards, profile & help) implemented and verified; Farmer (`M3`) and Buyer (`M4`) marketplace workflows are next.
 
 This is a separate React + Vite project for the current-semester demonstration. It is not the production React Native/Expo application in root `mobile/`, nor the production user website in root `web/`.
 
