@@ -278,3 +278,87 @@ export function validateAccountReview({ decision, note = "" }) {
     fieldErrors
   };
 }
+
+/**
+ * Validates demo account registration details without allowing Administrator self-assignment (FR-01, BR-02, BR-08).
+ */
+export function validateRegistrationInput({
+  fullName,
+  demoHandle,
+  location,
+  role,
+  organizationName = "",
+  password
+}) {
+  const fieldErrors = {};
+
+  if (String(fullName ?? "").trim().length < 2) {
+    fieldErrors.fullName = "Enter your full name (at least 2 characters).";
+  }
+  if (String(demoHandle ?? "").trim().length < 4) {
+    fieldErrors.demoHandle = "Enter a synthetic demo ID or phone handle (at least 4 characters).";
+  }
+  if (!String(location ?? "").trim()) {
+    fieldErrors.location = "Enter your region and woreda.";
+  }
+  if (role !== ROLES.FARMER && role !== ROLES.BUYER) {
+    fieldErrors.role = "Choose Farmer or Eligible Buyer.";
+  }
+  if (role === ROLES.BUYER && String(organizationName ?? "").trim().length < 2) {
+    fieldErrors.organizationName = "Enter your cooperative, wholesale business, or institutional buyer name.";
+  }
+  if (String(password ?? "").length < 8) {
+    fieldErrors.password = "Enter a demo password of at least 8 characters.";
+  }
+
+  return {
+    valid: Object.keys(fieldErrors).length === 0,
+    fieldErrors
+  };
+}
+
+/**
+ * Validates demo login credentials (FR-01, UC-01).
+ */
+export function validateLoginInput({ demoHandle, password }) {
+  const fieldErrors = {};
+
+  if (!String(demoHandle ?? "").trim()) {
+    fieldErrors.demoHandle = "Enter your demo ID or registered handle.";
+  }
+  if (!String(password ?? "").trim()) {
+    fieldErrors.password = "Enter your demo password.";
+  }
+
+  return {
+    valid: Object.keys(fieldErrors).length === 0,
+    fieldErrors
+  };
+}
+
+/**
+ * Validates profile update fields (FR-02, BR-08).
+ */
+export function validateProfileInput({
+  displayName,
+  location,
+  role,
+  organizationName = ""
+}) {
+  const fieldErrors = {};
+
+  if (String(displayName ?? "").trim().length < 2) {
+    fieldErrors.displayName = "Enter a display name of at least 2 characters.";
+  }
+  if (!String(location ?? "").trim()) {
+    fieldErrors.location = "Enter your location (region and woreda).";
+  }
+  if (role === ROLES.BUYER && String(organizationName ?? "").trim().length < 2) {
+    fieldErrors.organizationName = "Eligible Buyers must provide a business or organization name.";
+  }
+
+  return {
+    valid: Object.keys(fieldErrors).length === 0,
+    fieldErrors
+  };
+}

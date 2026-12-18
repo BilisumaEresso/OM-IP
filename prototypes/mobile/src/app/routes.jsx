@@ -1,6 +1,10 @@
 import { Navigate, Route, Routes } from "react-router";
 import Welcome from "../features/auth/pages/Welcome.jsx";
+import RoleSelect from "../features/auth/pages/RoleSelect.jsx";
 import Register from "../features/auth/pages/Register.jsx";
+import Login from "../features/auth/pages/Login.jsx";
+import PendingApprovalStatus from "../features/auth/pages/PendingApprovalStatus.jsx";
+import Help from "../features/auth/pages/Help.jsx";
 import FarmerLayout from "../components/layout/FarmerLayout.jsx";
 import BuyerLayout from "../components/layout/BuyerLayout.jsx";
 import ProtectedRoute from "./ProtectedRoute.jsx";
@@ -22,39 +26,49 @@ import MarketPrices from "../features/market-prices/pages/MarketPrices.jsx";
 import Notifications from "../features/notifications/pages/Notifications.jsx";
 
 export default function AppRoutes() {
-  return <Routes>
-    <Route path="/" element={<Welcome />} />
-    <Route path="/login" element={<Welcome />} />
-    <Route path="/register" element={<Register />} />
-    <Route element={<ProtectedRoute requiredRole="farmer" />}>
-      <Route path="/farmer" element={<FarmerLayout />}>
-        <Route index element={<FarmerDashboard />} />
-        <Route path="listings" element={<MyListings />} />
-        <Route path="listings/new" element={<CreateListing />} />
-        <Route path="listings/:listingId/edit" element={<EditListing />} />
-        <Route path="orders" element={<FarmerOrders />} />
-        <Route path="orders/:orderId" element={<OrderDetails />} />
-        <Route path="messages" element={<Conversations />} />
-        <Route path="messages/:conversationId" element={<ConversationDetails />} />
-        <Route path="market-prices" element={<MarketPrices />} />
-        <Route path="notifications" element={<Notifications />} />
-        <Route path="profile" element={<FarmerProfile />} />
+  return (
+    <Routes>
+      <Route path="/" element={<Welcome />} />
+      <Route path="/role-select" element={<RoleSelect />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/pending-approval" element={<PendingApprovalStatus />} />
+      <Route path="/help" element={<Help />} />
+
+      <Route element={<ProtectedRoute requiredRole="farmer" />}>
+        <Route path="/farmer" element={<FarmerLayout />}>
+          <Route index element={<FarmerDashboard />} />
+          <Route path="listings" element={<MyListings />} />
+          <Route path="listings/new" element={<CreateListing />} />
+          <Route path="listings/:listingId/edit" element={<EditListing />} />
+          <Route path="orders" element={<FarmerOrders />} />
+          <Route path="orders/:orderId" element={<OrderDetails />} />
+          <Route path="messages" element={<Conversations />} />
+          <Route path="messages/:conversationId" element={<ConversationDetails />} />
+          <Route path="market-prices" element={<MarketPrices />} />
+          <Route path="notifications" element={<Notifications />} />
+          <Route path="profile" element={<FarmerProfile />} />
+          <Route path="help" element={<Help embedded />} />
+        </Route>
       </Route>
-    </Route>
-    <Route element={<ProtectedRoute requiredRole="buyer" />}>
-      <Route path="/buyer" element={<BuyerLayout />}>
-        <Route index element={<BuyerDashboard />} />
-        <Route path="marketplace" element={<Marketplace />} />
-        <Route path="listings/:listingId" element={<ListingDetails />} />
-        <Route path="orders" element={<BuyerOrders />} />
-        <Route path="orders/:orderId" element={<OrderDetails />} />
-        <Route path="messages" element={<Conversations />} />
-        <Route path="messages/:conversationId" element={<ConversationDetails />} />
-        <Route path="market-prices" element={<MarketPrices />} />
-        <Route path="notifications" element={<Notifications />} />
-        <Route path="profile" element={<BuyerProfile />} />
+
+      <Route element={<ProtectedRoute requiredRole="buyer" />}>
+        <Route path="/buyer" element={<BuyerLayout />}>
+          <Route index element={<BuyerDashboard />} />
+          <Route path="marketplace" element={<Marketplace />} />
+          <Route path="listings/:listingId" element={<ListingDetails />} />
+          <Route path="orders" element={<BuyerOrders />} />
+          <Route path="orders/:orderId" element={<OrderDetails />} />
+          <Route path="messages" element={<Conversations />} />
+          <Route path="messages/:conversationId" element={<ConversationDetails />} />
+          <Route path="market-prices" element={<MarketPrices />} />
+          <Route path="notifications" element={<Notifications />} />
+          <Route path="profile" element={<BuyerProfile />} />
+          <Route path="help" element={<Help embedded />} />
+        </Route>
       </Route>
-    </Route>
-    <Route path="*" element={<Navigate to="/" replace />} />
-  </Routes>;
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
 }
