@@ -62,10 +62,10 @@ export default function MyListings() {
   }, [activeTab, myListings, query]);
 
   const tabs = [
-    { id: "all", label: `All (${counts.all})` },
-    { id: "available", label: `Available (${counts.available})` },
-    { id: "drafts", label: `Drafts (${counts.drafts})` },
-    { id: "closed", label: `Closed (${counts.closed})` }
+    { key: "all", label: "All", count: counts.all },
+    { key: "available", label: "Available", count: counts.available },
+    { key: "drafts", label: "Drafts", count: counts.drafts },
+    { key: "closed", label: "Closed", count: counts.closed }
   ];
 
   function handlePublish(listing) {
@@ -137,7 +137,7 @@ export default function MyListings() {
         placeholder="Search crop, grade, or location..."
       />
 
-      <Tabs items={tabs} activeId={activeTab} onChange={setActiveTab} />
+      <Tabs items={tabs} activeKey={activeTab} onChange={setActiveTab} />
 
       {activeTab === "drafts" || counts.drafts > 0 ? (
         <DisclosureBanner title="Draft status">
