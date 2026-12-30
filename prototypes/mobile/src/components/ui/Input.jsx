@@ -5,6 +5,7 @@ export default function Input({
   label,
   hint,
   error,
+  icon: Icon = null,
   className = "",
   ...props
 }) {
@@ -21,13 +22,22 @@ export default function Input({
           {label}
         </label>
       ) : null}
-      <input
-        id={inputId}
-        className={`ui-field__input ${error ? "ui-field__input--error" : ""}`.trim()}
-        aria-invalid={Boolean(error) || undefined}
-        aria-describedby={describedBy}
-        {...props}
-      />
+      <div className="relative flex items-center">
+        {Icon ? (
+          <Icon
+            size={18}
+            aria-hidden="true"
+            className="absolute left-3.5 text-on-surface-variant pointer-events-none"
+          />
+        ) : null}
+        <input
+          id={inputId}
+          className={`ui-field__input ${Icon ? "pl-10" : ""} ${error ? "ui-field__input--error" : ""}`.trim()}
+          aria-invalid={Boolean(error) || undefined}
+          aria-describedby={describedBy}
+          {...props}
+        />
+      </div>
       {hint ? (
         <span id={hintId} className="ui-field__hint">
           {hint}

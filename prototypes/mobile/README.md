@@ -2,7 +2,7 @@
 
 - **Semester deliverable:** Mobile-first installable Progressive Web App (PWA) — **English-only**.
 - **Actors:** Farmer and Eligible Buyer.
-- **Status:** Milestones `M1` (foundation) and `M2` (English-only onboarding, demo login, registration, pending approval status, role guards, profile & help) implemented and verified; Farmer (`M3`) and Buyer (`M4`) marketplace workflows are next.
+- **Status:** Foundation (`M1`), English-only auth/onboarding (`M2`), and Stitch-aligned layout shell & common UI component library (`AppShell`, role-colored sticky `AppHeader`, slide-over `NavigationDrawer`, centered-Home 5-tab `BottomNavigation`, `AuthLayout`, `Card`, `Chip`, `FilterChipBar`, `Tabs`, `SearchBar`, `Textarea`, `PriceTypeChip`, `StatTile`, `SectionHeader`, `DisclosureBanner`, `Toast`, `StatusBadge`) implemented and verified; Farmer (`M3`) and Buyer (`M4`) feature workflows build cleanly on top of these primitives.
 
 This is a separate React + Vite project for the current-semester demonstration. It is not the production React Native/Expo application in root `mobile/`, nor the production user website in root `web/`.
 
@@ -44,7 +44,7 @@ Open the Vite preview URL in a supported mobile browser to verify PWA installabi
 
 - All people, listings, order requests, messages, and prices are synthetic.
 - Agricultural quantity uses **Kuntal (100 kg)** and currency displays as **`amount ETB`** (e.g., `11,400 ETB`).
-- Navigation uses the white docked mobile bottom navigation matching the approved Figma visual baseline (`OmishGo---final`).
+- Navigation uses Stitch's mobile layout (`#1B5E20` Farmer / `#1565C0` Buyer rounded header, slide-over sidebar drawer, and white docked 5-tab bottom navigation with centered circular Home button), with out-of-scope Stitch screens/metrics excluded per `AGENTS.md`.
 - An order request is not a completed sale (`BR-09`).
 - Payment is arranged directly outside OmishGo (`BR-11`), and transport is manually coordinated (`BR-12`).
 - Market-observed, listing (asking), and completed-order prices remain distinct (`BR-13`).

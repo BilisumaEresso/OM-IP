@@ -4,6 +4,7 @@ export default function Button({
   fullWidth = false,
   loading = false,
   disabled = false,
+  icon: Icon = null,
   className = "",
   children,
   ...props
@@ -25,6 +26,7 @@ export default function Button({
       aria-busy={loading || undefined}
       {...props}
     >
+      {Icon && !loading ? <Icon size={18} aria-hidden="true" /> : null}
       {loading ? "Working..." : children}
     </button>
   );

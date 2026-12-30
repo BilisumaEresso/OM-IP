@@ -39,6 +39,7 @@ export default function AppRoutes() {
         <Route path="/farmer" element={<FarmerLayout />}>
           <Route index element={<FarmerDashboard />} />
           <Route path="listings" element={<MyListings />} />
+          <Route path="drafts" element={<MyListings />} />
           <Route path="listings/new" element={<CreateListing />} />
           <Route path="listings/:listingId/edit" element={<EditListing />} />
           <Route path="orders" element={<FarmerOrders />} />
