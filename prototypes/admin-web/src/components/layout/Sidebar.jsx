@@ -21,8 +21,9 @@ const NAV_LINKS = [
   { to: "/activity", label: "Activity log", Icon: Activity }
 ];
 
-export default function Sidebar({ open = false, onClose }) {
+export default function Sidebar({ open = false, onClose, hideActivity = false }) {
   const { session, signOut } = useAuth();
+  const visibleLinks = hideActivity ? NAV_LINKS.filter(({ label }) => label !== "Activity log") : NAV_LINKS;
 
   return (
     <>
@@ -44,7 +45,7 @@ export default function Sidebar({ open = false, onClose }) {
           </div>
 
           <nav className="admin-nav">
-            {NAV_LINKS.map(({ to, label, Icon, end }) => (
+            {visibleLinks.map(({ to, label, Icon, end }) => (
               <NavLink
                 key={to}
                 to={to}
