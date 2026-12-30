@@ -45,4 +45,35 @@
     padding-left: var(--space-4);
     padding-right: var(--space-4);
   }
+
+  .admin-main:has(.admin-dashboard-page) > .demo-banner,
+  .admin-main:has(.admin-account-review-page) > .demo-banner,
+  .admin-main:has(.admin-user-management-page) > .demo-banner,
+  .admin-main:has(.admin-listings-oversight-page) > .demo-banner,
+  .admin-main:has(.admin-orders-overview-page) > .demo-banner,
+  .admin-main:has(.admin-market-price-records-page) > .demo-banner { display: none; }
+  .admin-main:has(.admin-dashboard-page) > .admin-header,
+  .admin-main:has(.admin-account-review-page) > .admin-header,
+  .admin-main:has(.admin-user-management-page) > .admin-header,
+  .admin-main:has(.admin-listings-oversight-page) > .admin-header,
+  .admin-main:has(.admin-orders-overview-page) > .admin-header,
+  .admin-main:has(.admin-market-price-records-page) > .admin-header { justify-content: flex-start; }
+  .admin-main:has(.admin-dashboard-page) > .admin-header .admin-header__message,
+  .admin-main:has(.admin-dashboard-page) > .admin-header .admin-header__reset,
+  .admin-main:has(.admin-dashboard-page) > .admin-header .ui-badge,
+  .admin-main:has(.admin-account-review-page) > .admin-header .admin-header__message,
+  .admin-main:has(.admin-account-review-page) > .admin-header .admin-header__reset,
+  .admin-main:has(.admin-account-review-page) > .admin-header .ui-badge,
+  .admin-main:has(.admin-user-management-page) > .admin-header .admin-header__message,
+  .admin-main:has(.admin-user-management-page) > .admin-header .admin-header__reset,
+  .admin-main:has(.admin-user-management-page) > .admin-header .ui-badge,
+  .admin-main:has(.admin-listings-oversight-page) > .admin-header .admin-header__message,
+  .admin-main:has(.admin-listings-oversight-page) > .admin-header .admin-header__reset,
+  .admin-main:has(.admin-listings-oversight-page) > .admin-header .ui-badge,
+  .admin-main:has(.admin-orders-overview-page) > .admin-header .admin-header__message,
+  .admin-main:has(.admin-orders-overview-page) > .admin-header .admin-header__reset,
+  .admin-main:has(.admin-orders-overview-page) > .admin-header .ui-badge,
+  .admin-main:has(.admin-market-price-records-page) > .admin-header .admin-header__message,
+  .admin-main:has(.admin-market-price-records-page) > .admin-header .admin-header__reset,
+  .admin-main:has(.admin-market-price-records-page) > .admin-header .ui-badge { display: none; }
 }

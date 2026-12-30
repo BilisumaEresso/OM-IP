@@ -1,24 +1,13 @@
-import {
-  Activity,
-  ClipboardList,
-  LayoutDashboard,
-  LogOut,
-  Package,
-  TrendingUp,
-  UserCheck,
-  Users
-} from "lucide-react";
 import { NavLink } from "react-router";
 import { useAuth } from "../../hooks/useAuth.js";
 
 const NAV_LINKS = [
-  { to: "/dashboard", label: "Dashboard", Icon: LayoutDashboard },
-  { to: "/accounts/pending", label: "Account review", Icon: UserCheck },
-  { to: "/accounts", label: "User management", Icon: Users, end: true },
-  { to: "/listings", label: "Listings oversight", Icon: Package },
-  { to: "/orders", label: "Orders overview", Icon: ClipboardList },
-  { to: "/market-prices", label: "Market prices", Icon: TrendingUp },
-  { to: "/activity", label: "Activity log", Icon: Activity }
+  { to: "/dashboard", label: "Dashboard", icon: "dashboard" },
+  { to: "/accounts/pending", label: "Account review", icon: "how_to_reg" },
+  { to: "/accounts", label: "User management", icon: "group", end: true },
+  { to: "/listings", label: "Listings oversight", icon: "inventory_2" },
+  { to: "/orders", label: "Orders overview", icon: "receipt_long" },
+  { to: "/market-prices", label: "Market prices", icon: "monitoring" }
 ];
 
 export default function Sidebar({ open = false, onClose }) {
@@ -34,17 +23,14 @@ export default function Sidebar({ open = false, onClose }) {
       <aside className={`admin-sidebar ${open ? "admin-sidebar--open" : ""}`.trim()} aria-label="Administrator navigation">
         <div>
           <div className="admin-brand">
-            <img src="/logo.svg" alt="" width={36} height={36} />
             <div>
-              <strong style={{ display: "block", fontSize: "1rem", color: "var(--color-ink)" }}>OmishGo</strong>
-              <span style={{ fontSize: "var(--text-xs)", fontWeight: 600, color: "var(--color-farmer)" }}>
-                Admin panel
-              </span>
+              <strong>OmishGo</strong>
+              <span>Admin panel</span>
             </div>
           </div>
 
           <nav className="admin-nav">
-            {NAV_LINKS.map(({ to, label, Icon, end }) => (
+            {NAV_LINKS.map(({ to, label, icon, end }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -52,39 +38,25 @@ export default function Sidebar({ open = false, onClose }) {
                 onClick={onClose}
                 className={({ isActive }) => `admin-nav__link ${isActive ? "active" : ""}`.trim()}
               >
-                <Icon size={18} aria-hidden="true" />
+                <span className="material-symbols-outlined" aria-hidden="true">{icon}</span>
                 <span>{label}</span>
               </NavLink>
             ))}
           </nav>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "10px",
-            paddingTop: "14px",
-            borderTop: "1px solid var(--color-border)"
-          }}
-        >
-          <div>
-            <strong style={{ display: "block", fontSize: "var(--text-sm)", color: "var(--color-ink)" }}>
-              {session?.displayName ?? "Demo Admin"}
-            </strong>
-            <span style={{ fontSize: "var(--text-xs)", color: "var(--color-muted)" }}>
-              Administrator (Demo)
-            </span>
+        <div className="admin-sidebar__footer">
+          <div className="admin-sidebar__identity">
+            <strong>{session?.displayName ?? "Demo Admin"}</strong>
+            <span>Administrator</span>
           </div>
           <button
             type="button"
             onClick={signOut}
             aria-label="Sign out of demo admin session"
-            className="ui-button ui-button--ghost"
-            style={{ minWidth: "44px", padding: "8px" }}
+            className="admin-sidebar__logout"
           >
-            <LogOut size={18} aria-hidden="true" />
+            <span className="material-symbols-outlined" aria-hidden="true">logout</span>
           </button>
         </div>
       </aside>

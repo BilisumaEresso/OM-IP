@@ -11,7 +11,7 @@ export default function Header({ onMenuClick, onReset }) {
 
   return (
     <header className="admin-header">
-      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+      <div className="admin-header__meta">
         <button
           type="button"
           className="ui-button ui-button--outline admin-mobile-toggle"
@@ -22,12 +22,12 @@ export default function Header({ onMenuClick, onReset }) {
           <Menu size={18} aria-hidden="true" />
         </button>
         <Badge variant="warning">DEMO MODE</Badge>
-        <span style={{ fontSize: "var(--text-xs)", color: "var(--color-muted)" }}>
+        <span className="admin-header__message">
           Synthetic local admin data (English-only prototype)
         </span>
       </div>
 
-      <Button variant="secondary" onClick={handleReset}>
+      <Button className="admin-header__reset" variant="secondary" onClick={handleReset}>
         <RotateCcw size={15} aria-hidden="true" />
         <span>Reset demo data</span>
       </Button>
