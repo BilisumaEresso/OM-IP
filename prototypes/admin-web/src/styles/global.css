@@ -189,7 +189,9 @@ button {
 
 @media (min-width: 961px) {
   .admin-main:has(.admin-dashboard-page) > .admin-header,
-  .admin-main:has(.admin-dashboard-page) > .demo-banner { display: none; }
+  .admin-main:has(.admin-dashboard-page) > .demo-banner,
+  .admin-main:has(.admin-account-review-page) > .admin-header,
+  .admin-main:has(.admin-account-review-page) > .demo-banner { display: none; }
 }
 
 .admin-main {
