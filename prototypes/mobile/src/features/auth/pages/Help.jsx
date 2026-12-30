@@ -40,7 +40,11 @@ export default function Help({ embedded = false }) {
   const navigate = useNavigate();
 
   return (
-    <main className={embedded ? "page-container" : "auth-screen"} style={embedded ? undefined : { justifyContent: "flex-start" }}>
+    <div className={embedded ? undefined : "mobile-frame-canvas min-h-screen"}>
+      <main
+        className={embedded ? "page-container" : "auth-screen mobile-shell-frame"}
+        style={embedded ? undefined : { justifyContent: "flex-start" }}
+      >
       <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "18px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           {!embedded ? (
@@ -72,6 +76,7 @@ export default function Help({ embedded = false }) {
           </article>
         ))}
       </div>
-    </main>
+      </main>
+    </div>
   );
 }

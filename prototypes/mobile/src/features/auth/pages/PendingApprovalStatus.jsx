@@ -48,7 +48,8 @@ export default function PendingApprovalStatus() {
   };
 
   return (
-    <main className="auth-screen">
+    <div className="mobile-frame-canvas min-h-screen">
+      <main className="auth-screen mobile-shell-frame">
       <div>
         <AuthTopBar />
 
@@ -181,6 +182,7 @@ export default function PendingApprovalStatus() {
           <span>Log out</span>
         </Button>
       </div>
-    </main>
+      </main>
+    </div>
   );
 }

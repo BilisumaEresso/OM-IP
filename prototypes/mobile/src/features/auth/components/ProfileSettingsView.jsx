@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { startTransition, useState } from "react";
 import { Bell, CheckCircle2, HelpCircle, LogOut, RotateCcw, Wifi, WifiOff } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import PageContainer from "../../../components/layout/PageContainer.jsx";
@@ -44,8 +44,10 @@ export default function ProfileSettingsView() {
 
   const handleConfirmReset = () => {
     setConfirmResetOpen(false);
-    resetAllDemoData();
     navigate("/");
+    startTransition(() => {
+      resetAllDemoData();
+    });
   };
 
   return (
@@ -163,8 +165,10 @@ export default function ProfileSettingsView() {
           variant="secondary"
           fullWidth
           onClick={() => {
-            signOut();
             navigate("/");
+            startTransition(() => {
+              signOut();
+            });
           }}
         >
           <LogOut size={16} aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, Clock, FileEdit, Lock, XCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, Clock, CloudOff, FileEdit, Lock, XCircle } from "lucide-react";
 import Badge from "./Badge.jsx";
 import {
   ACCOUNT_STATUSES,
@@ -22,7 +22,9 @@ const STATUS_STYLE_MAP = {
   [ORDER_STATUSES.REQUESTED]: { variant: "warning", label: ORDER_STATUS_LABELS[ORDER_STATUSES.REQUESTED], Icon: Clock },
   [ORDER_STATUSES.ACCEPTED]: { variant: "success", label: ORDER_STATUS_LABELS[ORDER_STATUSES.ACCEPTED], Icon: CheckCircle2 },
   [ORDER_STATUSES.CHANGES_PROPOSED]: { variant: "info", label: ORDER_STATUS_LABELS[ORDER_STATUSES.CHANGES_PROPOSED], Icon: AlertCircle },
-  [ORDER_STATUSES.WITHDRAWN]: { variant: "neutral", label: ORDER_STATUS_LABELS[ORDER_STATUSES.WITHDRAWN], Icon: XCircle }
+  [ORDER_STATUSES.WITHDRAWN]: { variant: "neutral", label: ORDER_STATUS_LABELS[ORDER_STATUSES.WITHDRAWN], Icon: XCircle },
+
+  waiting_to_sync: { variant: "warning", label: "Waiting to sync", Icon: CloudOff }
 };
 
 export default function StatusBadge({ status, labelOverride = "" }) {

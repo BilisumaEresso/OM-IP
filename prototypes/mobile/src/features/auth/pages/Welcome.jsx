@@ -20,7 +20,8 @@ export default function Welcome() {
   };
 
   return (
-    <main className="auth-screen">
+    <div className="mobile-frame-canvas min-h-screen">
+      <main className="auth-screen mobile-shell-frame">
       <div>
         <div className="auth-topbar">
           <div className="auth-topbar__left">
@@ -122,6 +123,7 @@ export default function Welcome() {
           {DEMO_DISCLOSURES.DEMO_MODE} {DEMO_DISCLOSURES.DIRECT_PAYMENT}
         </p>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }
