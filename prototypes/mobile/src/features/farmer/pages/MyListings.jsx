@@ -1,13 +1,196 @@
-import MobileRoutePlaceholder from "../../../components/layout/MobileRoutePlaceholder.jsx";
+import { useMemo, useState } from "react";
+import { Plus } from "lucide-react";
+import { Link, useLocation } from "react-router";
+import {
+  Button,
+  ConfirmDialog,
+  DisclosureBanner,
+  EmptyState,
+  SearchBar,
+  Tabs,
+  Toast
+} from "../../../components/ui/index.js";
+import { listingRepository } from "../../../data/repositories/listing.repository.js";
+import { useAuth, useConnectivity } from "../../../hooks/useAuth.js";
+import { useListings } from "../../../hooks/useListings.js";
+import { DEMO_DISCLOSURES, LISTING_STATUSES } from "../../../lib/constants.js";
+import ListingCard from "../components/ListingCard.jsx";
 
 export default function MyListings() {
+  const location = useLocation();
+  const { session } = useAuth();
+  const { isOnline } = useConnectivity();
+  const { listings, refreshListings } = useListings();
+
+  const initialTab = location.pathname.endsWith("/drafts") ? "drafts" : "all";
+  const [activeTab, setActiveTab] = useState(initialTab);
+  const [query, setQuery] = useState("");
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const [toast, setToast] = useState("");
+
+  const farmerId = session?.userId;
+
+  const myListings = useMemo(
+    () =>
+      listings
+        .filter((item) => item.farmerId === farmerId)
+        .sort((a, b) => String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt))),
+    [farmerId, listings]
+  );
+
+  const counts = useMemo(() => {
+    const available = myListings.filter((item) => item.status === LISTING_STATUSES.AVAILABLE && !item.isLocalDraft).length;
+    const drafts = myListings.filter((item) => item.status === LISTING_STATUSES.DRAFT || item.isLocalDraft).length;
+    const closed = myListings.filter((item) => item.status === LISTING_STATUSES.CLOSED).length;
+    return { all: myListings.length, available, drafts, closed };
+  }, [myListings]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return myListings.filter((item) => {
+      const isDraft = item.status === LISTING_STATUSES.DRAFT || item.isLocalDraft;
+      if (activeTab === "available" && !(item.status === LISTING_STATUSES.AVAILABLE && !item.isLocalDraft)) return false;
+      if (activeTab === "drafts" && !isDraft) return false;
+      if (activeTab === "closed" && item.status !== LISTING_STATUSES.CLOSED) return false;
+      if (!q) return true;
+      return (
+        String(item.product || "").toLowerCase().includes(q) ||
+        String(item.location || "").toLowerCase().includes(q) ||
+        String(item.grade || "").toLowerCase().includes(q)
+      );
+    });
+  }, [activeTab, myListings, query]);
+
+  const tabs = [
+    { id: "all", label: `All (${counts.all})` },
+    { id: "available", label: `Available (${counts.available})` },
+    { id: "drafts", label: `Drafts (${counts.drafts})` },
+    { id: "closed", label: `Closed (${counts.closed})` }
+  ];
+
+  function handlePublish(listing) {
+    if (!isOnline) {
+      setToast("Cannot publish while offline. Reconnect to publish this draft.");
+      return;
+    }
+    listingRepository.update(listing.id, {
+      status: LISTING_STATUSES.AVAILABLE,
+      isLocalDraft: false,
+      syncStatus: "confirmed",
+      updatedAt: new Date().toISOString().slice(0, 10)
+    });
+    refreshListings();
+    setToast(`Published ${listing.product} (demo localStorage).`);
+  }
+
+  function handleToggleStatus(listing) {
+    const nextStatus =
+      listing.status === LISTING_STATUSES.CLOSED
+        ? LISTING_STATUSES.AVAILABLE
+        : LISTING_STATUSES.CLOSED;
+    listingRepository.update(listing.id, {
+      status: nextStatus,
+      isLocalDraft: false,
+      updatedAt: new Date().toISOString().slice(0, 10)
+    });
+    refreshListings();
+    setToast(
+      nextStatus === LISTING_STATUSES.CLOSED
+        ? `Closed ${listing.product}.`
+        : `Reopened ${listing.product}.`
+    );
+  }
+
+  function handleConfirmDelete() {
+    if (!pendingDelete) return;
+    listingRepository.remove(pendingDelete.id);
+    refreshListings();
+    setToast(`Deleted ${pendingDelete.product}.`);
+    setPendingDelete(null);
+  }
+
   return (
-    <MobileRoutePlaceholder
-      eyebrow="Farmer listings"
-      title="My Listings"
-      description="Manage published produce listings and offline drafts in Kuntal (100 kg)."
-      requirementIds="FR-04, FR-05, UC-03"
-      milestone="Milestone 3"
-    />
+    <div className="page-container grid gap-4">
+      <h1 className="sr-only">{activeTab === "drafts" ? "My Drafts" : "My Listings"}</h1>
+
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="m-0 text-[20px] font-bold text-on-surface">
+            {activeTab === "drafts" ? "My drafts" : "My listings"}
+          </h2>
+          <p className="m-0 text-[12px] text-on-surface-variant">
+            Manage published stock and offline drafts ({counts.all} total)
+          </p>
+        </div>
+        <Link to="/farmer/listings/new">
+          <Button variant="primary">
+            <Plus size={17} aria-hidden="true" />
+            <span>New</span>
+          </Button>
+        </Link>
+      </div>
+
+      <SearchBar
+        value={query}
+        onChange={setQuery}
+        onClear={() => setQuery("")}
+        placeholder="Search crop, grade, or location..."
+      />
+
+      <Tabs items={tabs} activeId={activeTab} onChange={setActiveTab} />
+
+      {activeTab === "drafts" || counts.drafts > 0 ? (
+        <DisclosureBanner title="Draft status">
+          {DEMO_DISCLOSURES.OFFLINE_DRAFT}
+        </DisclosureBanner>
+      ) : null}
+
+      {filtered.length === 0 ? (
+        <EmptyState
+          title="No listings match"
+          description={
+            query
+              ? "Try clearing your search filter."
+              : activeTab === "drafts"
+                ? "You have no local drafts waiting to sync."
+                : "Create your first bulk produce listing to get started."
+          }
+          action={
+            <Link to="/farmer/listings/new">
+              <Button variant="primary">Create listing</Button>
+            </Link>
+          }
+        />
+      ) : (
+        <div className="grid gap-3">
+          {filtered.map((listing) => (
+            <ListingCard
+              key={listing.id}
+              listing={listing}
+              onPublish={handlePublish}
+              onToggleStatus={handleToggleStatus}
+              onDeleteRequest={setPendingDelete}
+            />
+          ))}
+        </div>
+      )}
+
+      <ConfirmDialog
+        open={Boolean(pendingDelete)}
+        title="Delete listing?"
+        message={
+          pendingDelete
+            ? `Remove "${pendingDelete.product}" (${pendingDelete.availableQuantity} Kuntal) from your local demo listings?`
+            : ""
+        }
+        confirmLabel="Delete"
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
+
+      {toast ? (
+        <Toast message={toast} onClose={() => setToast("")} />
+      ) : null}
+    </div>
   );
 }
