@@ -36,9 +36,9 @@ describe("Farmer Listings CRUD & Drafts (PROTO-013)", () => {
   it("displays farmer listing tabs with accurate counts and opens drafts tab on /farmer/drafts", () => {
     renderFarmerRoutes("/farmer/drafts");
 
-    expect(screen.getByRole("tab", { name: "All (3)" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Available (2)" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Drafts (1)" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /All\s*\(3\)/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Available\s*\(2\)/ })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: /Drafts\s*\(1\)/ })).toBeInTheDocument();
     expect(screen.getByText("Maize")).toBeInTheDocument();
     expect(screen.getByText(/Local draft — not yet published/i)).toBeInTheDocument();
   });
@@ -51,7 +51,7 @@ describe("Farmer Listings CRUD & Drafts (PROTO-013)", () => {
     expect(updated.status).toBe("available");
     expect(updated.isLocalDraft).toBe(false);
 
-    fireEvent.click(screen.getByRole("tab", { name: "All (3)" }));
+    fireEvent.click(screen.getByRole("tab", { name: /All\s*\(3\)/ }));
     fireEvent.click(screen.getByRole("button", { name: "Delete Maize" }));
     fireEvent.click(screen.getByRole("button", { name: "Delete" }));
 
