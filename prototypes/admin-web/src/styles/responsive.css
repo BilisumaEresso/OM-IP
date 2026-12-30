@@ -45,4 +45,10 @@
     padding-left: var(--space-4);
     padding-right: var(--space-4);
   }
+
+  .admin-main:has(.admin-dashboard-page) > .demo-banner { display: none; }
+  .admin-main:has(.admin-dashboard-page) > .admin-header { justify-content: flex-start; }
+  .admin-main:has(.admin-dashboard-page) > .admin-header .admin-header__message,
+  .admin-main:has(.admin-dashboard-page) > .admin-header .admin-header__reset,
+  .admin-main:has(.admin-dashboard-page) > .admin-header .ui-badge { display: none; }
 }
