@@ -158,7 +158,7 @@ export default function BuyerDashboard() {
 
           <Link to="/buyer/orders" className="block h-full">
             <article className="h-full bg-error-container border border-border rounded-2xl p-3 flex flex-col justify-between gap-3">
-              <span className="w-9 h-9 rounded-full bg-status-rejected text-white flex items-center justify-center">
+              <span className="w-9 h-9 rounded-full bg-error text-white flex items-center justify-center">
                 <Package size={18} aria-hidden="true" />
               </span>
               <div className="grid gap-0.5">
