@@ -43,10 +43,25 @@ export default function BuyerOrders() {
   return (
     <div className="page-container grid gap-4">
       <div className="grid gap-1">
-        <h1 className="m-0 text-[20px] font-bold text-on-surface">My orders</h1>
-        <p className="m-0 text-[12px] text-on-surface-variant">
+        <h1 className="m-0 text-[22px] font-bold tracking-tight text-on-surface">My orders</h1>
+        <p className="m-0 text-[13px] text-on-surface-variant">
           Track submitted bulk requests and responses ({counts.all} total)
         </p>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2.5" aria-label="Order summary">
+        <div className="rounded-xl bg-surface-container-lowest p-3 shadow-xs border border-outline-variant/60">
+          <p className="m-0 text-[11px] font-medium text-on-surface-variant">Pending</p>
+          <p className="m-0 mt-0.5 text-[18px] font-bold text-status-pending">{counts.pending}</p>
+        </div>
+        <div className="rounded-xl bg-surface-container-lowest p-3 shadow-xs border border-outline-variant/60">
+          <p className="m-0 text-[11px] font-medium text-on-surface-variant">Accepted</p>
+          <p className="m-0 mt-0.5 text-[18px] font-bold text-status-accepted">{counts.accepted}</p>
+        </div>
+        <div className="rounded-xl bg-surface-container-lowest p-3 shadow-xs border border-outline-variant/60">
+          <p className="m-0 text-[11px] font-medium text-on-surface-variant">Closed</p>
+          <p className="m-0 mt-0.5 text-[18px] font-bold text-on-surface-variant">{counts.closed}</p>
+        </div>
       </div>
 
       <Tabs items={tabs} activeKey={activeTab} onChange={setActiveTab} />

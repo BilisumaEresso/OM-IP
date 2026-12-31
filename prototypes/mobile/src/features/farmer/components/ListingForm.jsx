@@ -152,12 +152,12 @@ export default function ListingForm({
         />
       </div>
 
-      <p className="m-0 -mt-2 text-[12px] text-on-surface-variant">
+      <div className="rounded-xl bg-farmer-container/60 border border-farmer-border px-3 py-2 text-[12px] text-farmer-text-deep leading-4">
         Platform minimum for <strong>{product}</strong>: <strong>{platformMinimum} {UNIT_LABEL}</strong>.
         {validationPreview.warning ? (
-          <span className="block text-status-pending mt-0.5">{validationPreview.warning}</span>
+          <span className="block text-status-pending font-medium mt-0.5">{validationPreview.warning}</span>
         ) : null}
-      </p>
+      </div>
 
       <Input
         label="Asking price (ETB / Kuntal)"
