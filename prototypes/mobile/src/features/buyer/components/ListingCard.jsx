@@ -1,10 +1,11 @@
-import { ChevronRight, MapPin } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Link } from "react-router";
-import { Card, StatusBadge } from "../../../components/ui/index.js";
+import { PriceTypeChip } from "../../../components/ui/index.js";
+import { PRICE_TYPES } from "../../../lib/constants.js";
 import { formatPricePerUnit, formatQuantity } from "../../../lib/formatters.js";
 
 /**
- * Buyer-facing bulk produce listing card linking to /buyer/listings/:listingId.
+ * Stitch-aligned Buyer marketplace listing card linking to /buyer/listings/:listingId.
  */
 export default function ListingCard({ listing }) {
   const effectiveMin = Math.max(
@@ -13,52 +14,38 @@ export default function ListingCard({ listing }) {
   );
 
   return (
-    <Link to={`/buyer/listings/${listing.id}`} className="block">
-      <Card as="article" interactive className="grid gap-2.5">
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0 grid gap-0.5">
-            <h3 className="m-0 text-[16px] font-semibold text-on-surface truncate">
-              {listing.product}
-            </h3>
-            <p className="m-0 flex flex-wrap items-center gap-1.5 text-[12px] text-on-surface-variant">
-              <span>{listing.grade || "Standard"}</span>
-              <span>·</span>
-              <span>{listing.farmerName}</span>
-            </p>
-          </div>
-          <StatusBadge status={listing.status} />
+    <Link
+      to={`/buyer/listings/${listing.id}`}
+      className="bg-surface border border-border hover:border-buyer-primary rounded-2xl p-4 shadow-sm flex flex-col gap-2.5 transition-colors"
+    >
+      <header className="flex items-start justify-between gap-2">
+        <div className="min-w-0 grid gap-0.5">
+          <h3 className="m-0 text-[16px] font-semibold text-buyer-text-deep truncate">
+            {listing.product}
+          </h3>
+          <p className="m-0 text-[13px] text-on-surface-variant truncate">
+            {listing.farmerName} • {listing.location}
+          </p>
         </div>
+        <PriceTypeChip priceType={PRICE_TYPES.ASKING} />
+      </header>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/70">
-          <div className="grid gap-0.5">
-            <span className="text-[11px] uppercase tracking-wide text-on-surface-variant">
-              Asking price
-            </span>
-            <strong className="text-[15px] text-buyer-text-deep tabular-nums">
-              {formatPricePerUnit(listing.askingPriceETB, listing.unit)}
-            </strong>
-          </div>
-          <div className="grid gap-0.5 text-right">
-            <span className="text-[11px] uppercase tracking-wide text-on-surface-variant">
-              Available
-            </span>
-            <strong className="text-[14px] text-on-surface tabular-nums">
-              {formatQuantity(listing.availableQuantity)}
-            </strong>
-          </div>
-        </div>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 pt-2.5 border-t border-border-subtle">
+        <span className="text-[18px] font-bold text-buyer-primary tabular-nums">
+          {formatPricePerUnit(listing.askingPriceETB, listing.unit)}
+        </span>
+        <span className="text-[13px] text-on-surface-variant tabular-nums">
+          {formatQuantity(listing.availableQuantity)} • Min {effectiveMin} q
+        </span>
+      </div>
 
-        <div className="flex items-center justify-between gap-2 text-[12px] text-on-surface-variant">
-          <span className="inline-flex items-center gap-1 min-w-0 truncate">
-            <MapPin size={13} aria-hidden="true" className="flex-shrink-0" />
-            <span className="truncate">{listing.location}</span>
-          </span>
-          <span className="inline-flex items-center gap-1 flex-shrink-0 font-medium text-buyer-text-deep">
-            <span>Min {effectiveMin} Kuntal</span>
-            <ChevronRight size={14} aria-hidden="true" />
-          </span>
-        </div>
-      </Card>
+      <footer className="flex items-center justify-between gap-2 text-[12px] text-on-surface-variant">
+        <span>Service fee: to be confirmed.</span>
+        <span className="inline-flex items-center gap-0.5 font-semibold text-buyer-primary flex-shrink-0">
+          <span>Details</span>
+          <ChevronRight size={14} aria-hidden="true" />
+        </span>
+      </footer>
     </Link>
   );
 }
