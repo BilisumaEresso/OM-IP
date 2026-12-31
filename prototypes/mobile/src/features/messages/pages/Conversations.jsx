@@ -53,8 +53,8 @@ export default function Conversations() {
   return (
     <div className="page-container grid gap-4">
       <div className="grid gap-1">
-        <h1 className="m-0 text-[20px] font-bold text-on-surface">Messages</h1>
-        <p className="m-0 text-[12px] text-on-surface-variant">
+        <h1 className="m-0 text-[22px] font-bold tracking-tight text-on-surface">Messages</h1>
+        <p className="m-0 text-[13px] text-on-surface-variant">
           Simulated farmer–buyer relay ({threads.length} conversation{threads.length === 1 ? "" : "s"})
         </p>
       </div>
@@ -71,40 +71,57 @@ export default function Conversations() {
         />
       ) : (
         <div className="grid gap-2.5">
-          {threads.map((thread) => (
-            <Link
-              key={thread.conversationId}
-              to={`${basePath}/${thread.conversationId}`}
-              className="block"
-            >
-              <Card as="article" interactive className="grid gap-1.5">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <h2 className="m-0 text-[15px] font-semibold text-on-surface truncate">
-                      {thread.counterpartyName}
-                    </h2>
-                    {thread.listingProduct ? (
-                      <p className="m-0 text-[12px] text-on-surface-variant truncate">
-                        Re: {thread.listingProduct}
-                      </p>
-                    ) : null}
+          {threads.map((thread) => {
+            const initial = thread.counterpartyName.trim().charAt(0).toUpperCase() || "?";
+            return (
+              <Link
+                key={thread.conversationId}
+                to={`${basePath}/${thread.conversationId}`}
+                className="block"
+              >
+                <Card
+                  as="article"
+                  interactive
+                  className="flex items-start gap-3 rounded-xl border border-outline-variant/60 p-3.5"
+                >
+                  <div
+                    className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-[15px] font-bold text-white ${
+                      isFarmer ? "bg-farmer-primary" : "bg-buyer-primary"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {initial}
                   </div>
-                  <div className="flex items-center gap-1.5 flex-shrink-0">
-                    {thread.unreadCount > 0 ? (
-                      <Badge tone="warning">{thread.unreadCount} unread</Badge>
-                    ) : null}
-                    <ChevronRight size={16} className="text-on-surface-variant" aria-hidden="true" />
+                  <div className="min-w-0 flex-1 grid gap-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <h2 className="m-0 text-[15px] font-semibold text-on-surface truncate">
+                          {thread.counterpartyName}
+                        </h2>
+                        {thread.listingProduct ? (
+                          <p className="m-0 text-[12px] text-on-surface-variant truncate">
+                            Re: {thread.listingProduct}
+                          </p>
+                        ) : null}
+                      </div>
+                      <div className="flex items-center gap-1.5 flex-shrink-0">
+                        {thread.unreadCount > 0 ? (
+                          <Badge tone="warning">{thread.unreadCount} unread</Badge>
+                        ) : null}
+                        <ChevronRight size={16} className="text-on-surface-variant" aria-hidden="true" />
+                      </div>
+                    </div>
+                    <p className="m-0 text-[13px] text-on-surface-variant truncate">
+                      {thread.latest.text}
+                    </p>
+                    <span className="text-[11px] text-on-surface-variant">
+                      {formatDate(thread.latest.sentAt)}
+                    </span>
                   </div>
-                </div>
-                <p className="m-0 text-[13px] text-on-surface-variant truncate">
-                  {thread.latest.text}
-                </p>
-                <span className="text-[11px] text-on-surface-variant">
-                  {formatDate(thread.latest.sentAt)}
-                </span>
-              </Card>
-            </Link>
-          ))}
+                </Card>
+              </Link>
+            );
+          })}
         </div>
       )}
     </div>
