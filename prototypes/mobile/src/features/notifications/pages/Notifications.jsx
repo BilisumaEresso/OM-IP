@@ -61,15 +61,15 @@ export default function Notifications() {
 
   return (
     <div className="page-container grid gap-4">
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex items-center justify-between gap-3">
         <div className="grid gap-1">
-          <h1 className="m-0 text-[20px] font-bold text-on-surface">Notifications</h1>
-          <p className="m-0 text-[12px] text-on-surface-variant">
+          <h1 className="m-0 text-[22px] font-bold tracking-tight text-on-surface">Notifications</h1>
+          <p className="m-0 text-[13px] text-on-surface-variant">
             {unreadCount} unread of {myNotifications.length} total
           </p>
         </div>
         {unreadCount > 0 ? (
-          <Button variant="outline" onClick={handleMarkAllRead}>
+          <Button variant="outline" onClick={handleMarkAllRead} className="flex-shrink-0">
             <CheckCheck size={16} aria-hidden="true" />
             <span>Mark all read</span>
           </Button>
