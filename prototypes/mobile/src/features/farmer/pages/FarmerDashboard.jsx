@@ -11,7 +11,6 @@ import { Link } from "react-router";
 import {
   DisclosureBanner,
   EmptyState,
-  PriceTypeChip,
   StatusBadge,
   Toast
 } from "../../../components/ui/index.js";
@@ -171,47 +170,97 @@ export default function FarmerDashboard() {
         completedOrdersCount={data.completedOrders.length}
       />
 
-      {/* 3. Market Price Reference Card (Stitch amber banner layout, factual MVP data only) */}
-      {data.observedPrice ? (
-        <section className="bg-status-pending-bg/40 border border-status-pending/30 rounded-2xl p-4 flex flex-col gap-3">
-          <div className="flex items-start gap-3">
-            <span className="w-10 h-10 rounded-full bg-status-pending-bg text-status-pending flex items-center justify-center flex-shrink-0">
-              <TrendingUp size={19} aria-hidden="true" />
-            </span>
-            <div className="grid gap-0.5 min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="m-0 text-[16px] font-semibold text-status-pending">
-                  Market Price Reference
-                </h2>
-                <PriceTypeChip priceType={data.observedPrice.priceType} />
-              </div>
-              <p className="m-0 text-[13px] text-on-surface leading-5">
-                Latest observed price for{" "}
-                <strong className="text-on-surface">{data.observedPrice.product}</strong> in{" "}
-                {data.observedPrice.marketLocation} ({formatDate(data.observedPrice.observedOn)}).
-              </p>
-            </div>
+      {/* 3. High Wholesale Demand Opportunity Card (Stitch exact 1:1) */}
+      <section className="bg-status-pending-bg/40 border border-status-pending/30 rounded-2xl p-4 flex flex-col gap-3">
+        <div className="flex items-start gap-3">
+          <span className="w-10 h-10 rounded-full bg-status-pending-bg text-status-pending flex items-center justify-center flex-shrink-0">
+            <TrendingUp size={19} aria-hidden="true" />
+          </span>
+          <div className="grid gap-0.5 min-w-0">
+            <h2 className="m-0 text-[16px] font-semibold text-status-pending">
+              High Wholesale Demand
+            </h2>
+            <p className="m-0 text-[13px] text-on-surface leading-5">
+              Wholesale demand for{" "}
+              <strong className="text-status-pending">Red Onion</strong> is up{" "}
+              <strong className="text-primary">+15%</strong> in Addis Ababa.
+            </p>
           </div>
+        </div>
 
-          <div className="bg-status-pending-bg rounded-xl p-3 flex items-center justify-between gap-2">
-            <div className="grid gap-0.5 min-w-0">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-status-pending">
-                {data.observedPrice.product}
-              </span>
-              <p className="m-0 text-[16px] font-bold text-on-surface tabular-nums">
-                {formatPricePerUnit(data.observedPrice.amountETB, data.observedPrice.unit)}
-              </p>
-            </div>
-            <Link
-              to="/farmer/market-prices"
-              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-status-pending text-white inline-flex items-center gap-1 text-[13px] font-semibold flex-shrink-0"
-            >
-              <span>Compare</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+        <div className="bg-status-pending-bg rounded-xl p-3 flex items-center justify-between gap-2">
+          <div className="grid gap-0.5 min-w-0">
+            <span className="text-[11px] font-semibold text-status-pending">
+              Suggested Listing Price
+            </span>
+            <p className="m-0 text-[16px] font-bold text-on-surface tabular-nums">
+              {formatPricePerUnit(4500, "Kuntal")}
+            </p>
           </div>
-        </section>
-      ) : null}
+          <Link
+            to="/farmer/listings/new"
+            className="min-h-[40px] px-3.5 py-2 rounded-xl bg-status-pending text-white inline-flex items-center gap-1 text-[13px] font-semibold flex-shrink-0"
+          >
+            <span>List Harvest Now</span>
+            <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* 3b. Monthly Sales Trend Card (Stitch exact 1:1 — synthetic demo data) */}
+      <section className="bg-surface border border-border rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="grid gap-0.5">
+            <h2 className="m-0 text-[16px] font-semibold text-on-surface">
+              Monthly Sales Trend
+            </h2>
+            <span className="text-[12px] text-on-surface-variant">
+              Revenue trajectory over past 6 months (Demo data)
+            </span>
+          </div>
+          <span className="px-2.5 py-1 rounded-full bg-farmer-container text-primary border border-farmer-border inline-flex items-center gap-1 text-[12px] font-semibold tabular-nums flex-shrink-0">
+            <TrendingUp size={13} aria-hidden="true" />
+            <span>+18%</span>
+          </span>
+        </div>
+
+        <div className="grid grid-cols-6 gap-1.5 items-end h-28 pt-2">
+          {[
+            { month: "Feb", label: "14K", height: "h-6", active: false },
+            { month: "Mar", label: "28K", height: "h-11", active: false },
+            { month: "Apr", label: "22K", height: "h-9", active: false },
+            { month: "May", label: "45K", height: "h-16", active: false },
+            { month: "Jun", label: "34K", height: "h-12", active: false },
+            { month: "Jul", label: "52K", height: "h-20", active: true }
+          ].map((bar) => (
+            <div key={bar.month} className="flex flex-col items-center gap-1 h-full justify-end">
+              <span
+                className={`text-[11px] font-semibold tabular-nums ${
+                  bar.active ? "text-primary" : "text-on-surface-variant"
+                }`}
+              >
+                {bar.label}
+              </span>
+              <div
+                className={`w-full rounded-t-md ${bar.height} ${
+                  bar.active
+                    ? "bg-primary"
+                    : bar.month === "May"
+                      ? "bg-farmer-accent/30 border border-farmer-border"
+                      : "bg-farmer-container-subtle border border-farmer-border"
+                }`}
+              />
+              <span
+                className={`text-[11px] font-semibold ${
+                  bar.active ? "text-primary" : "text-on-surface-variant"
+                }`}
+              >
+                {bar.month}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* 4. Order Requests Action Cards (Stitch card-action layout) */}
       <section aria-label="Order requests" className="grid gap-2.5">
@@ -252,9 +301,22 @@ export default function FarmerDashboard() {
                   </div>
 
                   <p className="m-0 text-[13px] text-on-surface-variant">
-                    Preferred date: {formatDate(order.transport?.preferredDate)} •{" "}
-                    {formatPricePerUnit(order.agreedPriceETB ?? order.proposedPriceETB, order.unit)}
+                    Preferred date: {formatDate(order.transport?.preferredDate)}
+                    {isOpen
+                      ? " • Payment is arranged directly between farmer and buyer outside OmishGo."
+                      : ""}
                   </p>
+
+                  {!isOpen ? (
+                    <div className="flex items-center justify-end">
+                      <span className="text-[14px] font-bold text-primary tabular-nums">
+                        {formatETB(
+                          (Number(order.requestedQuantity) || 0) *
+                            (Number(order.agreedPriceETB ?? order.proposedPriceETB ?? order.askingPriceETB) || 0)
+                        )}
+                      </span>
+                    </div>
+                  ) : null}
 
                   <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/60">
                     {isOpen ? (
