@@ -6,6 +6,7 @@ import {
   ShoppingCart,
   SlidersHorizontal,
   Tag,
+  TrendingUp,
   Users
 } from "lucide-react";
 import { Link, useNavigate } from "react-router";
@@ -150,6 +151,18 @@ export default function BuyerDashboard() {
         </svg>
       </section>
 
+      {/* 2b. Estimated Savings Banner (Stitch exact 1:1 — synthetic demo data) */}
+      <section className="bg-buyer-text-deep text-white rounded-2xl px-4 py-3.5 shadow-sm flex items-center justify-between gap-3">
+        <div className="grid gap-0.5 min-w-0">
+          <span className="text-[15px] font-semibold text-white">Estimated Savings</span>
+          <span className="text-[12px] text-blue-100">By buying directly from farmers (Demo)</span>
+        </div>
+        <div className="px-3 py-1.5 rounded-xl bg-on-surface border border-buyer-border/30 inline-flex items-center gap-1.5 text-accent flex-shrink-0">
+          <TrendingUp size={16} aria-hidden="true" />
+          <span className="text-[13px] font-bold tabular-nums">45,900 ETB</span>
+        </div>
+      </section>
+
       {/* 3. Market Overview — 3-Tile Pastel Grid (Stitch exact layout) */}
       <section aria-label="Market overview" className="grid gap-2.5">
         <h2 className="m-0 text-[18px] font-semibold text-on-surface">
@@ -223,6 +236,43 @@ export default function BuyerDashboard() {
           <Tag size={19} aria-hidden="true" />
         </span>
       </Link>
+
+      {/* 4b. My Spending 4-Month Chart Card (Stitch exact 1:1 — synthetic demo data) */}
+      <section className="bg-surface border border-border rounded-2xl p-4 shadow-sm flex flex-col gap-3">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="m-0 text-[18px] font-semibold text-on-surface">My Spending</h2>
+          <span className="text-[12px] text-on-surface-variant">Last 4 Months (Demo data)</span>
+        </div>
+
+        <div className="grid grid-cols-4 gap-3 items-end pt-2">
+          {[
+            { month: "Sep", height: "h-12", active: false },
+            { month: "Oct", height: "h-16", active: false },
+            { month: "Nov", height: "h-14", active: false },
+            { month: "Dec", height: "h-24", active: true, badge: "306k ETB" }
+          ].map((bar) => (
+            <div key={bar.month} className="flex flex-col items-center gap-1.5">
+              {bar.badge ? (
+                <span className="px-2 py-0.5 rounded-md bg-buyer-text-deep text-white text-[11px] font-semibold tabular-nums whitespace-nowrap">
+                  {bar.badge}
+                </span>
+              ) : null}
+              <div
+                className={`w-full rounded-t-lg ${bar.height} ${
+                  bar.active ? "bg-buyer-primary" : "bg-buyer-container"
+                }`}
+              />
+              <span
+                className={`text-[12px] font-semibold ${
+                  bar.active ? "text-buyer-primary" : "text-on-surface-variant"
+                }`}
+              >
+                {bar.month}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* 5. Available Bulk Listings Preview */}
       <section aria-label="Available bulk listings" className="grid gap-2.5">

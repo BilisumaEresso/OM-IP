@@ -36,7 +36,7 @@ describe("FarmerDashboard — Stitch Layout (PROTO-012)", () => {
     expect(screen.getByText("Accepted / Closed")).toBeInTheDocument();
   });
 
-  it("renders Market Price Reference, Active produce grid, Offline drafts, and FAB", () => {
+  it("renders High Wholesale Demand, Monthly Sales Trend, Active produce grid, Offline drafts, and FAB", () => {
     render(
       <AuthProvider>
         <MemoryRouter initialEntries={["/farmer"]}>
@@ -45,8 +45,13 @@ describe("FarmerDashboard — Stitch Layout (PROTO-012)", () => {
       </AuthProvider>
     );
 
-    expect(screen.getByText("Market Price Reference")).toBeInTheDocument();
-    expect(screen.getByText("Market-observed")).toBeInTheDocument();
+    expect(screen.getByText("High Wholesale Demand")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /List Harvest Now/i })).toHaveAttribute(
+      "href",
+      "/farmer/listings/new"
+    );
+    expect(screen.getByText("Monthly Sales Trend")).toBeInTheDocument();
+    expect(screen.getByText("52K")).toBeInTheDocument();
     expect(screen.getByText("Active produce")).toBeInTheDocument();
     expect(screen.getAllByText(/11,400 ETB \/ Kuntal/i).length).toBeGreaterThan(0);
     expect(screen.getByText("Offline drafts")).toBeInTheDocument();
@@ -55,9 +60,6 @@ describe("FarmerDashboard — Stitch Layout (PROTO-012)", () => {
       "href",
       "/farmer/listings/new"
     );
-    expect(
-      screen.getByText(/not a completed sale until the farmer responds/i)
-    ).toBeInTheDocument();
   });
 
   it("supports quick Accept on an open order request card", () => {

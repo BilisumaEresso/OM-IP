@@ -1,13 +1,12 @@
-import { ArrowLeft, Bell, Menu, Wifi, WifiOff } from "lucide-react";
+import { ArrowLeft, Bell, Menu } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router";
-import Badge from "../ui/Badge.jsx";
 import { ROLE_LABELS, ROLES } from "../../lib/constants.js";
-import { useConnectivity } from "../../hooks/useAuth.js";
 import { useLayout } from "../../hooks/useLayout.js";
 import { getRouteHeaderMeta } from "./layoutConfig.js";
 
 /**
- * Sticky role-colored header bar aligned with the Stitch mobile layout baseline.
+ * Clean sticky role-colored header matching Stitch (Menu/Back | Title | Bell).
+ * Demo/offline controls live inside the NavigationDrawer sidebar.
  */
 export default function AppHeader({
   role,
@@ -17,7 +16,6 @@ export default function AppHeader({
 }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { isOnline, simulatedOffline, setSimulatedOffline } = useConnectivity();
   const { headerOverride } = useLayout();
 
   const basePath = role === ROLES.BUYER ? "/buyer" : "/farmer";
@@ -60,39 +58,19 @@ export default function AppHeader({
       </div>
 
       <div className="header-actions">
-        <Badge variant="warning" className="text-[11px] min-h-[22px] px-2 py-0">
-          DEMO
-        </Badge>
-
         {headerOverride?.rightSlot ?? (
-          <>
-            <button
-              type="button"
-              className="header-icon-button"
-              aria-label={isOnline ? "Online mode — click to simulate offline" : "Offline mode — click to go online"}
-              title={isOnline ? "Online (tap to simulate offline)" : "Offline simulation active"}
-              onClick={() => setSimulatedOffline(!simulatedOffline)}
-            >
-              {isOnline ? (
-                <Wifi size={18} aria-hidden="true" />
-              ) : (
-                <WifiOff size={18} className="text-amber-300" aria-hidden="true" />
-              )}
-            </button>
-
-            <Link
-              to={`${basePath}/notifications`}
-              className="header-icon-button"
-              aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
-            >
-              <Bell size={18} aria-hidden="true" />
-              {unreadCount > 0 ? (
-                <span className="header-icon-button__count" aria-hidden="true">
-                  {unreadCount > 9 ? "9+" : unreadCount}
-                </span>
-              ) : null}
-            </Link>
-          </>
+          <Link
+            to={`${basePath}/notifications`}
+            className="header-icon-button"
+            aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
+          >
+            <Bell size={20} aria-hidden="true" />
+            {unreadCount > 0 ? (
+              <span className="header-icon-button__count" aria-hidden="true">
+                {unreadCount > 9 ? "9+" : unreadCount}
+              </span>
+            ) : null}
+          </Link>
         )}
       </div>
     </header>
