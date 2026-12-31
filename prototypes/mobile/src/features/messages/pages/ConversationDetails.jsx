@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { PhoneCall } from "lucide-react";
 import { Link, useParams } from "react-router";
-import { Button, Card, DisclosureBanner, EmptyState } from "../../../components/ui/index.js";
+import { Button, EmptyState } from "../../../components/ui/index.js";
 import { listingRepository } from "../../../data/repositories/listing.repository.js";
 import { messageRepository } from "../../../data/repositories/message.repository.js";
 import { notificationRepository } from "../../../data/repositories/notification.repository.js";
@@ -90,31 +90,47 @@ export default function ConversationDetails() {
   }
 
   return (
-    <div className="page-container grid gap-3">
+    <div className="page-container flex flex-col gap-3.5 pb-24">
       <h1 className="sr-only">Conversation Details</h1>
 
-      <Card as="section" variant={role === ROLES.FARMER ? "farmer" : "buyer"} className="flex items-center justify-between gap-2">
+      {/* Counterparty Header Summary (Stitch Chat) */}
+      <section className="bg-surface border border-border rounded-xl p-3.5 shadow-sm flex items-center justify-between gap-2">
         <div className="min-w-0 grid gap-0.5">
-          <h2 className="m-0 text-[16px] font-bold text-on-surface truncate">
+          <h2 className="m-0 text-[16px] font-semibold text-on-surface truncate">
             {counterparty?.displayName || (role === ROLES.FARMER ? "Eligible Buyer" : "Farmer")}
           </h2>
           {listing ? (
             <p className="m-0 text-[12px] text-on-surface-variant truncate">
-              {listing.product} · {listing.location}
+              {listing.product} • {listing.location}
             </p>
           ) : null}
         </div>
-        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-on-surface-variant bg-surface px-2.5 py-1 rounded-full border border-border flex-shrink-0">
-          <PhoneCall size={12} aria-hidden="true" />
-          <span>Phone fallback</span>
-        </span>
-      </Card>
+        <div className="flex items-center gap-1.5 flex-shrink-0">
+          <span
+            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+              role === ROLES.FARMER
+                ? "bg-buyer-container text-buyer-text-deep border-buyer-border"
+                : "bg-farmer-container text-farmer-text-deep border-farmer-border"
+            }`}
+          >
+            {role === ROLES.FARMER ? "Buyer" : "Farmer"}
+          </span>
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-on-surface-variant bg-surface-dim px-2 py-1 rounded-full border border-border">
+            <PhoneCall size={12} aria-hidden="true" />
+            <span>Phone fallback</span>
+          </span>
+        </div>
+      </section>
 
-      <DisclosureBanner title="Simulated relay · no escrow">
-        Demo messages are saved locally in this browser. Agree on payment and transport directly — no real calls or payments are sent from this prototype.
-      </DisclosureBanner>
+      {/* Subtle Direct Payment Notice (Stitch Chat) */}
+      <div className="rounded-xl bg-surface-dim border border-border px-3 py-2 text-center">
+        <p className="m-0 text-[12px] text-on-surface-variant">
+          Payment is arranged directly between farmer and buyer outside OmishGo.
+        </p>
+      </div>
 
-      <div className="grid gap-3 py-2" aria-label="Message thread">
+      {/* Thread Bubbles */}
+      <div className="flex flex-col gap-3 py-1" aria-label="Message thread">
         {messages.map((msg) => (
           <MessageBubble
             key={msg.id}
@@ -125,7 +141,7 @@ export default function ConversationDetails() {
         ))}
       </div>
 
-      <MessageInput onSend={handleSend} disabled={!isOnline} />
+      <MessageInput onSend={handleSend} disabled={!isOnline} role={role} />
     </div>
   );
 }
