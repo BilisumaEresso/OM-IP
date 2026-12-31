@@ -2,7 +2,7 @@
 
 - **Semester deliverable:** Mobile-first installable Progressive Web App (PWA) — **English-only**.
 - **Actors:** Farmer and Eligible Buyer.
-- **Status:** Foundation (`M1`), English-only auth/onboarding (`M2`), and Stitch-aligned layout shell & common UI component library (`AppShell`, role-colored sticky `AppHeader`, slide-over `NavigationDrawer`, centered-Home 5-tab `BottomNavigation`, `AuthLayout`, `Card`, `Chip`, `FilterChipBar`, `Tabs`, `SearchBar`, `Textarea`, `PriceTypeChip`, `StatTile`, `SectionHeader`, `DisclosureBanner`, `Toast`, `StatusBadge`) implemented and verified; Farmer (`M3`) and Buyer (`M4`) feature workflows build cleanly on top of these primitives.
+- **Status:** `M1` Foundation, `M2` English-only auth/onboarding, Stitch-aligned layout shell & UI component library, `M3` Farmer workflows (Dashboard, Listings CRUD & Drafts, Order Requests & Responses), `M4` Buyer workflows (Home, Marketplace search/filter, ListingDetails & quantity-validated Order Request, My Orders), and shared **Market Prices** (with distinct price types & comparison), **Messaging**, and **Notifications** are implemented and verified with automated Vitest tests (13 test files, 51 tests). Physical Android browser install verification remains a manual pre-demo check.
 
 This is a separate React + Vite project for the current-semester demonstration. It is not the production React Native/Expo application in root `mobile/`, nor the production user website in root `web/`.
 
