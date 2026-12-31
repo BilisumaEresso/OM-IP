@@ -358,16 +358,20 @@ export default function FarmerDashboard() {
         {DEMO_DISCLOSURES.DIRECT_PAYMENT} {DEMO_DISCLOSURES.MANUAL_TRANSPORT}
       </DisclosureBanner>
 
-      {/* 7. Floating Quick-Add Action Button (Stitch exact layout) */}
-      <div className="fixed bottom-24 left-0 right-0 z-30 max-w-md mx-auto px-4 flex justify-end pointer-events-none">
-        <Link
-          to="/farmer/listings/new"
-          aria-label="Create new listing"
-          className="pointer-events-auto w-14 h-14 rounded-full bg-primary hover:bg-primary-hover text-white shadow-lg flex items-center justify-center"
-        >
-          <Plus size={26} aria-hidden="true" />
-        </Link>
-      </div>
+      {/* 7. Floating Quick-Add Action Button (pinned to bottom-right of shell) */}
+      <Link
+        to="/farmer/listings/new"
+        aria-label="Create new listing"
+        className="fixed z-30 flex items-center justify-center rounded-full bg-primary hover:bg-primary-hover text-white shadow-lg transition-transform active:scale-95"
+        style={{
+          width: "56px",
+          height: "56px",
+          bottom: "92px",
+          right: "max(16px, calc((100vw - var(--shell-max-width, 430px)) / 2 + 16px))"
+        }}
+      >
+        <Plus size={26} strokeWidth={2.5} aria-hidden="true" />
+      </Link>
 
       {toast ? <Toast message={toast} onClose={() => setToast("")} /> : null}
     </div>
