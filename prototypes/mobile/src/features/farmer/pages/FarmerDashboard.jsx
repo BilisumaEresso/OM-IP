@@ -37,6 +37,17 @@ import FarmerStats from "../components/FarmerStats.jsx";
 const OPEN_ORDER_STATUSES = new Set(["requested", "changes_proposed"]);
 const AGREED_ORDER_STATUSES = new Set(["accepted", "closed"]);
 
+// Single source of truth for synthetic Farmer dashboard revenue & chart
+const MONTHLY_SALES_TREND = [
+  { month: "Feb", amountETB: 14000, label: "14K", height: "h-6", active: false },
+  { month: "Mar", amountETB: 28000, label: "28K", height: "h-11", active: false },
+  { month: "Apr", amountETB: 22000, label: "22K", height: "h-9", active: false },
+  { month: "May", amountETB: 45000, label: "45K", height: "h-16", active: false },
+  { month: "Jun", amountETB: 34000, label: "34K", height: "h-12", active: false },
+  { month: "Jul", amountETB: 52000, label: "52K", height: "h-20", active: true }
+];
+const DEMO_TOTAL_REVENUE_ETB = MONTHLY_SALES_TREND.reduce((sum, m) => sum + m.amountETB, 0);
+
 export default function FarmerDashboard() {
   const { session } = useAuth();
   const { listings } = useListings();
@@ -141,10 +152,10 @@ export default function FarmerDashboard() {
 
         <div className="grid gap-1">
           <span className="text-[13px] text-emerald-100">
-            Total Harvest Revenue
+            Total Harvest Revenue (Demo · 6 months)
           </span>
           <p className="m-0 text-[32px] font-bold leading-10 tracking-tight tabular-nums text-white">
-            {formatETB(data.totalRevenueETB)}
+            {formatETB(data.totalRevenueETB > 0 ? data.totalRevenueETB : DEMO_TOTAL_REVENUE_ETB)}
           </p>
         </div>
 
@@ -226,14 +237,7 @@ export default function FarmerDashboard() {
         </div>
 
         <div className="grid grid-cols-6 gap-1.5 items-end h-28 pt-2">
-          {[
-            { month: "Feb", label: "14K", height: "h-6", active: false },
-            { month: "Mar", label: "28K", height: "h-11", active: false },
-            { month: "Apr", label: "22K", height: "h-9", active: false },
-            { month: "May", label: "45K", height: "h-16", active: false },
-            { month: "Jun", label: "34K", height: "h-12", active: false },
-            { month: "Jul", label: "52K", height: "h-20", active: true }
-          ].map((bar) => (
+          {MONTHLY_SALES_TREND.map((bar) => (
             <div key={bar.month} className="flex flex-col items-center gap-1 h-full justify-end">
               <span
                 className={`text-[11px] font-semibold tabular-nums ${

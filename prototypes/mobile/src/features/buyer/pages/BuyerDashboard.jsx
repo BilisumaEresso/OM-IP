@@ -28,6 +28,15 @@ import ListingCard from "../components/ListingCard.jsx";
 const OPEN_ORDER_STATUSES = new Set(["requested", "changes_proposed", "accepted"]);
 const AGREED_ORDER_STATUSES = new Set(["accepted", "closed"]);
 
+// Single source of truth for synthetic Buyer dashboard spending & chart
+const MONTHLY_SPENDING = [
+  { month: "Sep", amountETB: 142000, height: "h-12", active: false },
+  { month: "Oct", amountETB: 198000, height: "h-16", active: false },
+  { month: "Nov", amountETB: 164000, height: "h-14", active: false },
+  { month: "Dec", amountETB: 306000, height: "h-24", active: true, badge: "306k ETB" }
+];
+const DEMO_TOTAL_SPENDING_ETB = MONTHLY_SPENDING.reduce((sum, m) => sum + m.amountETB, 0);
+
 export default function BuyerDashboard() {
   const navigate = useNavigate();
   const { session } = useAuth();
@@ -121,10 +130,10 @@ export default function BuyerDashboard() {
       >
         <div className="grid gap-1.5 min-w-0 flex-1">
           <span className="text-[13px] text-blue-100">
-            Total Spending
+            Total Spending (Demo · 4 months)
           </span>
           <p className="m-0 text-[28px] font-bold leading-9 text-white tabular-nums whitespace-nowrap">
-            {formatETB(data.totalSpendingETB)}
+            {formatETB(data.totalSpendingETB > 0 ? data.totalSpendingETB : DEMO_TOTAL_SPENDING_ETB)}
           </p>
           <span className="text-[12px] text-blue-100/90 tabular-nums">
             {data.openOrders.length} active order{data.openOrders.length === 1 ? "" : "s"}
@@ -240,12 +249,7 @@ export default function BuyerDashboard() {
         </div>
 
         <div className="grid grid-cols-4 gap-3 items-end pt-2">
-          {[
-            { month: "Sep", height: "h-12", active: false },
-            { month: "Oct", height: "h-16", active: false },
-            { month: "Nov", height: "h-14", active: false },
-            { month: "Dec", height: "h-24", active: true, badge: "306k ETB" }
-          ].map((bar) => (
+          {MONTHLY_SPENDING.map((bar) => (
             <div key={bar.month} className="flex flex-col items-center gap-1.5">
               {bar.badge ? (
                 <span className="px-2 py-0.5 rounded-md bg-buyer-text-deep text-white text-[11px] font-semibold tabular-nums whitespace-nowrap">
