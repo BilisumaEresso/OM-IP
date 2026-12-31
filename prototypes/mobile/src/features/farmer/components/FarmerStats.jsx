@@ -1,51 +1,60 @@
-import { ClipboardList, FileEdit, MessageSquare, Package } from "lucide-react";
-import { StatTile } from "../../../components/ui/index.js";
+import { CheckCheck, Clock } from "lucide-react";
+import { Link } from "react-router";
 
 /**
- * 2x2 KPI count grid for the Farmer Dashboard.
- * Displays counts and statuses only (no out-of-scope revenue or spend analytics).
+ * Stitch-aligned dual-tinted fulfillment summary cards for the Farmer Dashboard.
+ * Shows counts/statuses only (no out-of-scope revenue or spend analytics).
  */
 export default function FarmerStats({
-  activeListingsCount = 0,
-  totalAvailableKuntal = 0,
   pendingOrdersCount = 0,
-  unreadMessagesCount = 0,
-  draftListingsCount = 0
+  completedOrdersCount = 0
 }) {
   return (
-    <section aria-label="Farmer summary metrics" className="grid grid-cols-2 gap-3">
-      <StatTile
-        label="Active listings"
-        value={activeListingsCount}
-        sublabel={`${totalAvailableKuntal} Kuntal available`}
-        icon={Package}
-        tone="farmer"
-        to="/farmer/listings"
-      />
-      <StatTile
-        label="Order requests"
-        value={pendingOrdersCount}
-        sublabel="Pending review"
-        icon={ClipboardList}
-        tone={pendingOrdersCount > 0 ? "warning" : "neutral"}
-        to="/farmer/orders"
-      />
-      <StatTile
-        label="Unread messages"
-        value={unreadMessagesCount}
-        sublabel="Buyer inquiries"
-        icon={MessageSquare}
-        tone="neutral"
-        to="/farmer/messages"
-      />
-      <StatTile
-        label="Local drafts"
-        value={draftListingsCount}
-        sublabel="Waiting to sync"
-        icon={FileEdit}
-        tone={draftListingsCount > 0 ? "warning" : "neutral"}
-        to="/farmer/drafts"
-      />
+    <section
+      aria-label="Order fulfillment summary"
+      className="grid grid-cols-2 gap-2.5 items-stretch"
+    >
+      <Link to="/farmer/orders" className="block h-full">
+        <article className="h-full bg-farmer-container border border-farmer-border rounded-2xl p-4 flex flex-col justify-between gap-4 hover:opacity-95 transition-opacity">
+          <div className="flex items-center justify-between gap-2">
+            <span className="w-9 h-9 rounded-full bg-farmer-accent text-white flex items-center justify-center flex-shrink-0">
+              <Clock size={18} aria-hidden="true" />
+            </span>
+            <span className="text-[12px] font-semibold text-primary">
+              Fulfillment
+            </span>
+          </div>
+          <div className="grid gap-0.5">
+            <p className="m-0 text-[22px] font-bold leading-7 text-farmer-text-deep tabular-nums">
+              {pendingOrdersCount}
+            </p>
+            <span className="text-[13px] font-medium text-farmer-text-deep/80">
+              Pending requests
+            </span>
+          </div>
+        </article>
+      </Link>
+
+      <Link to="/farmer/orders" className="block h-full">
+        <article className="h-full bg-buyer-container border border-buyer-border rounded-2xl p-4 flex flex-col justify-between gap-4 hover:opacity-95 transition-opacity">
+          <div className="flex items-center justify-between gap-2">
+            <span className="w-9 h-9 rounded-full bg-buyer-primary text-white flex items-center justify-center flex-shrink-0">
+              <CheckCheck size={18} aria-hidden="true" />
+            </span>
+            <span className="text-[12px] font-semibold text-buyer-primary">
+              Agreed
+            </span>
+          </div>
+          <div className="grid gap-0.5">
+            <p className="m-0 text-[22px] font-bold leading-7 text-buyer-text-deep tabular-nums">
+              {completedOrdersCount}
+            </p>
+            <span className="text-[13px] font-medium text-on-surface-variant">
+              Accepted / Closed
+            </span>
+          </div>
+        </article>
+      </Link>
     </section>
   );
 }

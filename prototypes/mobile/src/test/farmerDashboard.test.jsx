@@ -1,19 +1,20 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it } from "vitest";
 import { AuthProvider } from "../app/providers.jsx";
 import { initializeDemoData } from "../data/initializeDemoData.js";
 import { authRepository } from "../data/repositories/auth.repository.js";
+import { orderRepository } from "../data/repositories/order.repository.js";
 import FarmerDashboard from "../features/farmer/pages/FarmerDashboard.jsx";
 
-describe("FarmerDashboard (PROTO-012)", () => {
+describe("FarmerDashboard — Stitch Layout (PROTO-012)", () => {
   beforeEach(() => {
     localStorage.clear();
     initializeDemoData({ forceReset: true });
     authRepository.signInByUserId("demo-farmer-01");
   });
 
-  it("renders greeting, KPI counts, and primary listing CTA for the active farmer", () => {
+  it("renders Stitch Producer Operations hero, fulfillment cards, and + List Harvest CTA", () => {
     render(
       <AuthProvider>
         <MemoryRouter initialEntries={["/farmer"]}>
@@ -22,24 +23,19 @@ describe("FarmerDashboard (PROTO-012)", () => {
       </AuthProvider>
     );
 
-    expect(screen.getByText(/Welcome, Abebe/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /New listing/i })).toHaveAttribute(
+    expect(screen.getByRole("heading", { name: "Farmer Dashboard" })).toBeInTheDocument();
+    expect(screen.getByText(/Producer Operations/i)).toBeInTheDocument();
+    expect(screen.getByText("105 Kuntal")).toBeInTheDocument();
+    expect(screen.getByText("2 published")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /\+ List Harvest/i })).toHaveAttribute(
       "href",
       "/farmer/listings/new"
     );
-
-    // KPI counts from synthetic seed data for demo-farmer-01:
-    // active listings: 2 (listing-001 White Teff, listing-002 Red Onion) = 105 Kuntal
-    // pending orders: 3 (ORD-1048, ORD-1052, ORD-1039)
-    // local drafts: 1 (listing-005 Maize)
-    // unread incoming messages: 0
-    expect(screen.getByText("105 Kuntal available")).toBeInTheDocument();
-    expect(screen.getByText("Active listings")).toBeInTheDocument();
-    expect(screen.getByText("Order requests")).toBeInTheDocument();
-    expect(screen.getByText("Local drafts")).toBeInTheDocument();
+    expect(screen.getByText("Pending requests")).toBeInTheDocument();
+    expect(screen.getByText("Accepted / Closed")).toBeInTheDocument();
   });
 
-  it("shows standardized Kuntal and ETB formatting plus MVP scope disclaimers", () => {
+  it("renders Market Price Reference, Active produce grid, Offline drafts, and FAB", () => {
     render(
       <AuthProvider>
         <MemoryRouter initialEntries={["/farmer"]}>
@@ -48,15 +44,22 @@ describe("FarmerDashboard (PROTO-012)", () => {
       </AuthProvider>
     );
 
+    expect(screen.getByText("Market Price Reference")).toBeInTheDocument();
+    expect(screen.getByText("Market-observed")).toBeInTheDocument();
+    expect(screen.getByText("Active produce")).toBeInTheDocument();
     expect(screen.getAllByText(/11,400 ETB \/ Kuntal/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/ORD-1052/)).toBeInTheDocument();
+    expect(screen.getByText("Offline drafts")).toBeInTheDocument();
+    expect(screen.getByText("Waiting to sync")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Create new listing" })).toHaveAttribute(
+      "href",
+      "/farmer/listings/new"
+    );
     expect(
-      screen.getByText(/not a completed sale until terms are agreed directly/i)
+      screen.getByText(/not a completed sale until the farmer responds/i)
     ).toBeInTheDocument();
-    expect(screen.getByText(/Demo & MVP boundary/i)).toBeInTheDocument();
   });
 
-  it("renders distinct market price type chips without conflating price types", () => {
+  it("supports quick Accept on an open order request card", () => {
     render(
       <AuthProvider>
         <MemoryRouter initialEntries={["/farmer"]}>
@@ -65,7 +68,10 @@ describe("FarmerDashboard (PROTO-012)", () => {
       </AuthProvider>
     );
 
-    expect(screen.getAllByText(/Market-observed/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Asking/i).length).toBeGreaterThan(0);
+    const acceptButtons = screen.getAllByRole("button", { name: "Accept" });
+    fireEvent.click(acceptButtons[0]);
+
+    expect(orderRepository.getById("ORD-1052").status).toBe("accepted");
+    expect(screen.getByText(/Accepted ORD-1052/i)).toBeInTheDocument();
   });
 });
