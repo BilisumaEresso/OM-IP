@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { CheckCircle2, Clock, HelpCircle, LogOut, RefreshCw, ShieldCheck, XCircle } from "lucide-react";
+import { CheckCircle2, HelpCircle, Hourglass, LogOut, RefreshCw, ShieldCheck, XCircle } from "lucide-react";
 import { Link, Navigate, useNavigate } from "react-router";
-import Badge from "../../../components/ui/Badge.jsx";
 import Button from "../../../components/ui/Button.jsx";
 import StatusBadge from "../../../components/ui/StatusBadge.jsx";
 import { useAuth } from "../../../hooks/useAuth.js";
@@ -47,45 +46,33 @@ export default function PendingApprovalStatus() {
     setFeedback("Simulated administrator rejection applied.");
   };
 
+  const iconWrapClass = isApproved
+    ? "bg-farmer-container text-primary"
+    : isRejected
+      ? "bg-error-container text-error"
+      : "bg-status-pending-bg text-status-pending";
+
   return (
     <div className="mobile-frame-canvas min-h-screen">
-      <main className="auth-screen mobile-shell-frame">
-      <div>
+      <main className="auth-screen mobile-shell-frame flex flex-col justify-between gap-5 bg-canvas-warm">
         <AuthTopBar />
 
-        <section style={{ display: "grid", gap: "16px", marginTop: "24px" }}>
-          <div style={{ display: "grid", justifyItems: "center", textAlign: "center", gap: "10px" }}>
-            <span
-              style={{
-                display: "grid",
-                placeItems: "center",
-                width: "56px",
-                height: "56px",
-                borderRadius: "16px",
-                background: isApproved
-                  ? "var(--color-farmer-soft-alt)"
-                  : isRejected
-                    ? "var(--color-danger-soft)"
-                    : "var(--color-warning-soft)",
-                color: isApproved
-                  ? "var(--color-farmer)"
-                  : isRejected
-                    ? "var(--color-danger)"
-                    : "var(--color-warning)"
-              }}
-            >
+        <div className="flex flex-col gap-4 my-auto">
+          {/* Centered Status Card (Stitch Pending Approval Status) */}
+          <section className="bg-surface border border-border rounded-2xl p-6 shadow-sm flex flex-col items-center text-center gap-3">
+            <div className={`w-16 h-16 rounded-full flex items-center justify-center ${iconWrapClass}`}>
               {isApproved ? (
-                <CheckCircle2 size={28} aria-hidden="true" />
+                <CheckCircle2 size={32} aria-hidden="true" />
               ) : isRejected ? (
-                <XCircle size={28} aria-hidden="true" />
+                <XCircle size={32} aria-hidden="true" />
               ) : (
-                <Clock size={28} aria-hidden="true" />
+                <Hourglass size={32} aria-hidden="true" />
               )}
-            </span>
+            </div>
 
             <StatusBadge status={session.status} />
 
-            <h1 style={{ margin: 0, fontSize: "var(--text-xl)", color: "var(--color-ink)" }}>
+            <h1 className="m-0 text-[22px] font-bold leading-7 text-on-surface">
               {isApproved
                 ? "Your account is approved"
                 : isRejected
@@ -93,31 +80,31 @@ export default function PendingApprovalStatus() {
                   : "Your account is under review"}
             </h1>
 
-            <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--color-muted)", lineHeight: 1.55 }}>
+            <p className="m-0 text-[14px] text-on-surface-variant leading-5">
               {isApproved
                 ? "Marketplace listings, search, messaging, and order workflows are unlocked for this demo account."
                 : isRejected
                   ? session.reviewNote || "An administrator rejected this demo registration."
                   : "An OmishGo administrator is reviewing your registration details. Marketplace listings, search, and messaging will unlock once your account is approved."}
             </p>
-          </div>
 
-          <div className="ui-card" style={{ display: "grid", gap: "6px" }}>
-            <span style={{ fontSize: "var(--text-xs)", fontWeight: 700, color: "var(--color-muted)" }}>
-              Account summary
-            </span>
-            <strong style={{ fontSize: "var(--text-base)", color: "var(--color-ink)" }}>
-              {session.displayName} • {ROLE_LABELS[session.role]}
-            </strong>
-            <span style={{ fontSize: "var(--text-sm)", color: "var(--color-muted)" }}>
-              {session.location} • Handle: {session.demoHandle}
-            </span>
-            {session.organizationName ? (
-              <span style={{ fontSize: "var(--text-xs)", color: "var(--color-muted)" }}>
-                Organization: {session.organizationName}
+            <div className="w-full rounded-xl bg-surface-dim border border-border p-3.5 text-left grid gap-0.5 mt-1">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-on-surface-variant">
+                Account summary
               </span>
-            ) : null}
-          </div>
+              <p className="m-0 text-[13px] font-semibold text-on-surface">
+                {session.displayName} • {ROLE_LABELS[session.role]}
+              </p>
+              <p className="m-0 text-[12px] text-on-surface-variant">
+                {session.location} • Handle: {session.demoHandle}
+              </p>
+              {session.organizationName ? (
+                <p className="m-0 text-[12px] text-on-surface-variant">
+                  Organization: {session.organizationName}
+                </p>
+              ) : null}
+            </div>
+          </section>
 
           {feedback ? (
             <div
@@ -128,8 +115,32 @@ export default function PendingApprovalStatus() {
             </div>
           ) : null}
 
+          <section className="rounded-xl bg-surface border border-border p-3.5 grid gap-2.5">
+            <div className="flex items-center gap-1.5 text-[13px] font-semibold text-on-surface">
+              <ShieldCheck size={16} className="text-primary" aria-hidden="true" />
+              <span>Demo evaluation controls (Simulated)</span>
+            </div>
+            <p className="m-0 text-[12px] text-on-surface-variant leading-4">
+              Mobile and Admin prototypes use separate browser storage. Simulate the administrator review outcome here.
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="primary" onClick={handleSimulateApprove}>
+                Simulate Approval
+              </Button>
+              <Button variant="danger" onClick={handleSimulateReject}>
+                Simulate Rejection
+              </Button>
+            </div>
+          </section>
+        </div>
+
+        <footer className="grid gap-2.5">
           {isApproved ? (
-            <Button variant={session.role === ROLES.BUYER ? "buyer" : "primary"} fullWidth onClick={() => navigate(dashboardPath)}>
+            <Button
+              variant={session.role === ROLES.BUYER ? "buyer" : "primary"}
+              fullWidth
+              onClick={() => navigate(dashboardPath)}
+            >
               Continue to {ROLE_LABELS[session.role]} Workspace
             </Button>
           ) : (
@@ -139,49 +150,26 @@ export default function PendingApprovalStatus() {
             </Button>
           )}
 
-          <section className="ui-card" style={{ display: "grid", gap: "10px", background: "var(--color-surface-subtle)" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
-              <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "var(--text-sm)", color: "var(--color-ink)" }}>
-                <ShieldCheck size={16} aria-hidden="true" />
-                <span>Demo evaluation controls</span>
-              </strong>
-              <Badge variant="warning">SIMULATED</Badge>
-            </div>
-            <p style={{ margin: 0, fontSize: "var(--text-xs)", color: "var(--color-muted)", lineHeight: 1.45 }}>
-              Mobile and Admin prototypes use separate browser storage. Use these demo buttons to simulate the
-              administrator review outcome inside this browser.
-            </p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
-              <Button variant="primary" onClick={handleSimulateApprove}>
-                Simulate Approval
+          <div className="grid grid-cols-2 gap-2.5">
+            <Link to="/help">
+              <Button variant="outline" fullWidth>
+                <HelpCircle size={16} aria-hidden="true" />
+                <span>Help</span>
               </Button>
-              <Button variant="danger" onClick={handleSimulateReject}>
-                Simulate Rejection
-              </Button>
-            </div>
-          </section>
-        </section>
-      </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginTop: "24px" }}>
-        <Link to="/help">
-          <Button variant="outline" fullWidth>
-            <HelpCircle size={16} aria-hidden="true" />
-            <span>Help</span>
-          </Button>
-        </Link>
-        <Button
-          variant="secondary"
-          fullWidth
-          onClick={() => {
-            signOut();
-            navigate("/");
-          }}
-        >
-          <LogOut size={16} aria-hidden="true" />
-          <span>Log out</span>
-        </Button>
-      </div>
+            </Link>
+            <Button
+              variant="outline"
+              fullWidth
+              onClick={() => {
+                signOut();
+                navigate("/");
+              }}
+            >
+              <LogOut size={16} aria-hidden="true" />
+              <span>Log out</span>
+            </Button>
+          </div>
+        </footer>
       </main>
     </div>
   );
