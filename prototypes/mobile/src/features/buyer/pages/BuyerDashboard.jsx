@@ -26,6 +26,7 @@ import { formatDate, formatETB, formatPricePerUnit } from "../../../lib/formatte
 import ListingCard from "../components/ListingCard.jsx";
 
 const OPEN_ORDER_STATUSES = new Set(["requested", "changes_proposed", "accepted"]);
+const AGREED_ORDER_STATUSES = new Set(["accepted", "closed"]);
 
 export default function BuyerDashboard() {
   const navigate = useNavigate();
@@ -53,15 +54,12 @@ export default function BuyerDashboard() {
         String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt))
       );
     const openOrders = myOrders.filter((item) => OPEN_ORDER_STATUSES.has(item.status));
-    const openOrdersValueETB = openOrders.reduce(
+    const completedOrders = myOrders.filter((item) => AGREED_ORDER_STATUSES.has(item.status));
+    const totalSpendingETB = completedOrders.reduce(
       (sum, item) =>
         sum +
         (Number(item.requestedQuantity) || 0) *
           (Number(item.agreedPriceETB ?? item.proposedPriceETB ?? item.askingPriceETB) || 0),
-      0
-    );
-    const availableMarketValueETB = publishedListings.reduce(
-      (sum, item) => sum + (Number(item.availableQuantity) || 0) * (Number(item.askingPriceETB) || 0),
       0
     );
 
@@ -75,8 +73,7 @@ export default function BuyerDashboard() {
       totalAvailableKuntal,
       uniqueFarmers,
       openOrders,
-      openOrdersValueETB,
-      availableMarketValueETB,
+      totalSpendingETB,
       recentPrices
     };
   }, [buyerId, listings, orders, prices]);
@@ -86,8 +83,6 @@ export default function BuyerDashboard() {
     const q = searchTerm.trim();
     navigate(q ? `/buyer/marketplace?q=${encodeURIComponent(q)}` : "/buyer/marketplace");
   }
-
-  const firstName = session?.displayName?.split(" ")[0] || "Buyer";
 
   return (
     <div className="page-container grid gap-4 pb-24">
@@ -126,13 +121,13 @@ export default function BuyerDashboard() {
       >
         <div className="grid gap-1.5 min-w-0 flex-1">
           <span className="text-[13px] text-blue-100">
-            Welcome, {firstName} · {data.openOrders.length > 0 ? "Active order value (est.)" : "Available produce value"}
+            Total Spending
           </span>
           <p className="m-0 text-[28px] font-bold leading-9 text-white tabular-nums whitespace-nowrap">
-            {formatETB(data.openOrders.length > 0 ? data.openOrdersValueETB : data.availableMarketValueETB)}
+            {formatETB(data.totalSpendingETB)}
           </p>
           <span className="text-[12px] text-blue-100/90 tabular-nums">
-            {data.totalAvailableKuntal} Kuntal available
+            {data.openOrders.length} active order{data.openOrders.length === 1 ? "" : "s"}
           </span>
           <Link
             to="/buyer/marketplace"

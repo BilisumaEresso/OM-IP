@@ -60,10 +60,6 @@ export default function FarmerDashboard() {
       (sum, item) => sum + (Number(item.availableQuantity) || 0),
       0
     );
-    const totalListedValueETB = activeListings.reduce(
-      (sum, item) => sum + (Number(item.availableQuantity) || 0) * (Number(item.askingPriceETB) || 0),
-      0
-    );
 
     const myOrders = orders
       .filter((item) => item.farmerId === farmerId)
@@ -72,6 +68,13 @@ export default function FarmerDashboard() {
       );
     const pendingOrders = myOrders.filter((item) => OPEN_ORDER_STATUSES.has(item.status));
     const completedOrders = myOrders.filter((item) => AGREED_ORDER_STATUSES.has(item.status));
+    const totalRevenueETB = completedOrders.reduce(
+      (sum, item) =>
+        sum +
+        (Number(item.requestedQuantity) || 0) *
+          (Number(item.agreedPriceETB ?? item.proposedPriceETB ?? item.askingPriceETB) || 0),
+      0
+    );
 
     const unreadMessagesCount = messages.filter(
       (item) => item.farmerId === farmerId && item.senderId !== farmerId && !item.readStatus
@@ -84,7 +87,7 @@ export default function FarmerDashboard() {
       activeListings,
       draftListings,
       totalAvailableKuntal,
-      totalListedValueETB,
+      totalRevenueETB,
       pendingOrders,
       completedOrders,
       recentOrders: myOrders.slice(0, 2),
@@ -113,8 +116,6 @@ export default function FarmerDashboard() {
     setToast(`Accepted ${order.id} (${order.product}).`);
   }
 
-  const firstName = session?.displayName?.split(" ")[0] || "Farmer";
-
   return (
     <div className="page-container grid gap-4 pb-28">
       <h1 className="sr-only">Farmer Dashboard</h1>
@@ -140,10 +141,10 @@ export default function FarmerDashboard() {
 
         <div className="grid gap-1">
           <span className="text-[13px] text-emerald-100">
-            Welcome, {firstName} · Listed stock value (asking)
+            Total Harvest Revenue
           </span>
           <p className="m-0 text-[32px] font-bold leading-10 tracking-tight tabular-nums text-white">
-            {formatETB(data.totalListedValueETB)}
+            {formatETB(data.totalRevenueETB)}
           </p>
         </div>
 
