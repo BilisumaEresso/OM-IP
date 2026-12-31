@@ -50,17 +50,17 @@ export default function NavigationDrawer({
           <div className="drawer-header">
             <div className="flex items-center gap-3 min-w-0">
               <div
-                className="w-11 h-11 rounded-full bg-surface flex items-center justify-center flex-shrink-0"
+                className="w-12 h-12 rounded-full bg-surface border-2 border-white/30 flex items-center justify-center flex-shrink-0"
                 style={{ color: "var(--color-role, var(--color-farmer))" }}
               >
-                <User size={22} aria-hidden="true" />
+                <User size={24} aria-hidden="true" />
               </div>
               <div className="grid gap-1 min-w-0">
-                <strong className="text-[15px] leading-tight text-white truncate">
+                <strong className="text-[16px] font-semibold leading-tight text-white truncate">
                   {session?.displayName ?? `Demo ${roleLabel}`}
                 </strong>
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-white text-[11px] font-semibold">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-white text-[11px] font-semibold">
                     <span
                       className="w-1.5 h-1.5 rounded-full"
                       style={{ background: isBuyer ? "#7dd3fc" : "#6ee7b7" }}
@@ -77,7 +77,7 @@ export default function NavigationDrawer({
 
             <button
               type="button"
-              className="header-icon-button"
+              className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 border-0 text-white flex items-center justify-center flex-shrink-0 cursor-pointer"
               aria-label="Close navigation menu"
               onClick={onClose}
             >
@@ -163,7 +163,7 @@ export default function NavigationDrawer({
         <div className="p-4 border-t border-border-subtle grid gap-2.5">
           <button
             type="button"
-            className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-error-container/50 hover:bg-error-container text-on-error-container font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+            className="w-full min-h-[44px] px-4 py-2 rounded-xl bg-error-container/40 hover:bg-error-container/60 text-error border border-error/20 font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
             onClick={() => {
               onClose?.();
               onSignOut?.();
@@ -173,7 +173,7 @@ export default function NavigationDrawer({
             <span>Sign Out</span>
           </button>
           <p className="m-0 text-center text-xs text-on-surface-variant font-medium">
-            Demo Prototype v1.0 • English-only
+            v1.0.0 • English-only
           </p>
         </div>
       </aside>
