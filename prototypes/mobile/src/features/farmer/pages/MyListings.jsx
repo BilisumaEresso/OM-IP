@@ -114,10 +114,17 @@ export default function MyListings() {
       <h1 className="sr-only">{activeTab === "drafts" ? "My Drafts" : "My Listings"}</h1>
 
       <div className="flex items-center justify-between gap-2">
-        <div className="min-w-0">
-          <h2 className="m-0 text-[20px] font-bold text-on-surface">
-            {activeTab === "drafts" ? "My drafts" : "My listings"}
-          </h2>
+        <div className="min-w-0 grid gap-0.5">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h2 className="m-0 text-[22px] font-bold tracking-tight text-on-surface">
+              {activeTab === "drafts" ? "My drafts" : "My listings"}
+            </h2>
+            {!isOnline ? (
+              <span className="px-2.5 py-0.5 rounded-full bg-status-pending-bg text-status-pending text-[11px] font-semibold">
+                Offline mode
+              </span>
+            ) : null}
+          </div>
           <p className="m-0 text-[12px] text-on-surface-variant">
             Manage published stock and offline drafts ({counts.all} total)
           </p>
