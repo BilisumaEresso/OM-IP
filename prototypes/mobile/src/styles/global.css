@@ -50,15 +50,6 @@
   --color-error-container: #ffdad6;
   --color-on-error-container: #93000a;
 
-  /* Spacing grid & page tokens */
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
-  --spacing-page-margin: 16px;
-  --spacing-section: 24px;
-
   /* Radii tokens */
   --radius-sm: 4px;
   --radius-md: 8px;

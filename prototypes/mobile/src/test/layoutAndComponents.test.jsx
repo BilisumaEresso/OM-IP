@@ -38,6 +38,7 @@ describe("Stitch layout shell (header, drawer, bottom tabs, role theming)", () =
   beforeEach(() => {
     window.localStorage.clear();
     initializeDemoData();
+    window.localStorage.setItem("omishgo_mobile_onboarding_seen", "true");
   });
 
   it("renders role-colored Farmer shell, unread notifications count, drawer navigation, offline toggle, and sign out", () => {

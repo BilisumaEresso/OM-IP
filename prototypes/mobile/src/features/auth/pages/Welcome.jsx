@@ -1,12 +1,48 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { HelpCircle, LogIn, RotateCcw, Store, Tractor, UserPlus } from "lucide-react";
 import Button from "../../../components/ui/Button.jsx";
 import { useAuth } from "../../../hooks/useAuth.js";
 import { DEMO_DISCLOSURES, ROLES } from "../../../lib/constants.js";
+import Onboarding from "./Onboarding.jsx";
+import Splash from "./Splash.jsx";
+
+export const ONBOARDING_STORAGE_KEY = "omishgo_mobile_onboarding_seen";
+
+function hasSeenOnboarding() {
+  try {
+    return window.localStorage.getItem(ONBOARDING_STORAGE_KEY) === "true";
+  } catch {
+    return true;
+  }
+}
+
+function markOnboardingSeen() {
+  try {
+    window.localStorage.setItem(ONBOARDING_STORAGE_KEY, "true");
+  } catch {
+    // ignore storage errors in restricted contexts
+  }
+}
 
 export default function Welcome() {
   const { signInAsRole, signInByUserId, resetAllDemoData } = useAuth();
   const navigate = useNavigate();
+
+  // First-time visitors flow: Splash -> 3-step Onboarding -> Welcome
+  const [stage, setStage] = useState(() => (hasSeenOnboarding() ? "welcome" : "splash"));
+
+  if (stage === "splash") {
+    return <Splash onContinue={() => setStage("onboarding")} />;
+  }
+
+  if (stage === "onboarding") {
+    const finishIntro = () => {
+      markOnboardingSeen();
+      setStage("welcome");
+    };
+    return <Onboarding onComplete={finishIntro} onSkip={finishIntro} />;
+  }
 
   const enterApprovedRole = (role) => {
     signInAsRole(role);
@@ -16,6 +52,10 @@ export default function Welcome() {
   const enterPendingSample = () => {
     signInByUserId("demo-farmer-pending");
     navigate("/pending-approval");
+  };
+
+  const handleReplayIntro = () => {
+    setStage("splash");
   };
 
   return (
@@ -31,7 +71,7 @@ export default function Welcome() {
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="grid gap-1">
+            <div className="flex flex-col items-center gap-1.5">
               <h1 className="m-0 text-[28px] font-bold tracking-tight text-farmer-text-deep">
                 OmishGo
               </h1>
@@ -120,6 +160,13 @@ export default function Welcome() {
           <p className="m-0 text-[11px] text-on-surface-variant text-center leading-4">
             {DEMO_DISCLOSURES.DEMO_MODE} {DEMO_DISCLOSURES.DIRECT_PAYMENT}
           </p>
+          <button
+            type="button"
+            onClick={handleReplayIntro}
+            className="mx-auto bg-transparent border-0 p-0 text-[12px] font-semibold text-primary hover:underline cursor-pointer"
+          >
+            Replay splash &amp; onboarding intro
+          </button>
         </footer>
       </main>
     </div>
