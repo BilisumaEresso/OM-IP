@@ -21,7 +21,7 @@ import { useAuth } from "../../../hooks/useAuth.js";
 import { useListings } from "../../../hooks/useListings.js";
 import { useOrders } from "../../../hooks/useOrders.js";
 import { DEMO_DISCLOSURES } from "../../../lib/constants.js";
-import { formatDate, formatPricePerUnit } from "../../../lib/formatters.js";
+import { formatDate, formatETB, formatPricePerUnit } from "../../../lib/formatters.js";
 import ListingCard from "../components/ListingCard.jsx";
 
 const OPEN_ORDER_STATUSES = new Set(["requested", "changes_proposed", "accepted"]);
@@ -52,6 +52,17 @@ export default function BuyerDashboard() {
         String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt))
       );
     const openOrders = myOrders.filter((item) => OPEN_ORDER_STATUSES.has(item.status));
+    const openOrdersValueETB = openOrders.reduce(
+      (sum, item) =>
+        sum +
+        (Number(item.requestedQuantity) || 0) *
+          (Number(item.agreedPriceETB ?? item.proposedPriceETB ?? item.askingPriceETB) || 0),
+      0
+    );
+    const availableMarketValueETB = publishedListings.reduce(
+      (sum, item) => sum + (Number(item.availableQuantity) || 0) * (Number(item.askingPriceETB) || 0),
+      0
+    );
 
     const recentPrices = [...prices]
       .sort((a, b) => String(b.observedOn).localeCompare(String(a.observedOn)))
@@ -63,6 +74,8 @@ export default function BuyerDashboard() {
       totalAvailableKuntal,
       uniqueFarmers,
       openOrders,
+      openOrdersValueETB,
+      availableMarketValueETB,
       recentPrices
     };
   }, [buyerId, listings, orders, prices]);
@@ -110,13 +123,16 @@ export default function BuyerDashboard() {
         aria-label="Bulk produce summary"
         className="bg-buyer-text-deep text-white rounded-2xl p-4 shadow-md flex items-center justify-between gap-3"
       >
-        <div className="grid gap-2 min-w-0 flex-1">
+        <div className="grid gap-1.5 min-w-0 flex-1">
           <span className="text-[13px] text-blue-100">
-            Welcome, {firstName} · Available bulk stock
+            Welcome, {firstName} · {data.openOrders.length > 0 ? "Active order value (est.)" : "Available produce value"}
           </span>
-          <p className="m-0 text-[28px] font-bold leading-9 text-white tabular-nums">
-            {data.totalAvailableKuntal} Kuntal available
+          <p className="m-0 text-[28px] font-bold leading-9 text-white tabular-nums whitespace-nowrap">
+            {formatETB(data.openOrders.length > 0 ? data.openOrdersValueETB : data.availableMarketValueETB)}
           </p>
+          <span className="text-[12px] text-blue-100/90 tabular-nums">
+            {data.totalAvailableKuntal} Kuntal available
+          </span>
           <Link
             to="/buyer/marketplace"
             className="inline-flex items-center gap-0.5 text-[14px] font-semibold text-white pt-0.5 hover:underline"

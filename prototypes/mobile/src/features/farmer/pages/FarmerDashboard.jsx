@@ -29,6 +29,7 @@ import {
 } from "../../../lib/constants.js";
 import {
   formatDate,
+  formatETB,
   formatPricePerUnit,
   formatQuantity
 } from "../../../lib/formatters.js";
@@ -60,6 +61,10 @@ export default function FarmerDashboard() {
       (sum, item) => sum + (Number(item.availableQuantity) || 0),
       0
     );
+    const totalListedValueETB = activeListings.reduce(
+      (sum, item) => sum + (Number(item.availableQuantity) || 0) * (Number(item.askingPriceETB) || 0),
+      0
+    );
 
     const myOrders = orders
       .filter((item) => item.farmerId === farmerId)
@@ -80,6 +85,7 @@ export default function FarmerDashboard() {
       activeListings,
       draftListings,
       totalAvailableKuntal,
+      totalListedValueETB,
       pendingOrders,
       completedOrders,
       recentOrders: myOrders.slice(0, 2),
@@ -135,18 +141,18 @@ export default function FarmerDashboard() {
 
         <div className="grid gap-1">
           <span className="text-[13px] text-emerald-100">
-            Welcome, {firstName} · Active stock listed
+            Welcome, {firstName} · Listed stock value (asking)
           </span>
           <p className="m-0 text-[32px] font-bold leading-10 tracking-tight tabular-nums text-white">
-            {data.totalAvailableKuntal} Kuntal
+            {formatETB(data.totalListedValueETB)}
           </p>
         </div>
 
         <div className="pt-3.5 border-t border-white/20 flex items-center justify-between gap-3">
           <div className="grid">
-            <span className="text-[12px] text-emerald-100">Active listings</span>
+            <span className="text-[12px] text-emerald-100">Active stock listed</span>
             <p className="m-0 text-[16px] font-semibold tabular-nums text-white">
-              {data.activeListings.length} published
+              {data.totalAvailableKuntal} Kuntal · {data.activeListings.length} listings
             </p>
           </div>
           <Link
