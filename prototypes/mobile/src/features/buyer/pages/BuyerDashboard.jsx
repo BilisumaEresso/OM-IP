@@ -26,7 +26,6 @@ import { formatDate, formatETB, formatPricePerUnit } from "../../../lib/formatte
 import ListingCard from "../components/ListingCard.jsx";
 
 const OPEN_ORDER_STATUSES = new Set(["requested", "changes_proposed", "accepted"]);
-const AGREED_ORDER_STATUSES = new Set(["accepted", "closed"]);
 
 // Single source of truth for synthetic Buyer dashboard spending & chart
 const MONTHLY_SPENDING = [
@@ -63,14 +62,6 @@ export default function BuyerDashboard() {
         String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt))
       );
     const openOrders = myOrders.filter((item) => OPEN_ORDER_STATUSES.has(item.status));
-    const completedOrders = myOrders.filter((item) => AGREED_ORDER_STATUSES.has(item.status));
-    const totalSpendingETB = completedOrders.reduce(
-      (sum, item) =>
-        sum +
-        (Number(item.requestedQuantity) || 0) *
-          (Number(item.agreedPriceETB ?? item.proposedPriceETB ?? item.askingPriceETB) || 0),
-      0
-    );
 
     const recentPrices = [...prices]
       .sort((a, b) => String(b.observedOn).localeCompare(String(a.observedOn)))
@@ -82,7 +73,6 @@ export default function BuyerDashboard() {
       totalAvailableKuntal,
       uniqueFarmers,
       openOrders,
-      totalSpendingETB,
       recentPrices
     };
   }, [buyerId, listings, orders, prices]);
@@ -133,7 +123,7 @@ export default function BuyerDashboard() {
             Total Spending (Demo · 4 months)
           </span>
           <p className="m-0 text-[28px] font-bold leading-9 text-white tabular-nums whitespace-nowrap">
-            {formatETB(data.totalSpendingETB > 0 ? data.totalSpendingETB : DEMO_TOTAL_SPENDING_ETB)}
+            {formatETB(DEMO_TOTAL_SPENDING_ETB)}
           </p>
           <span className="text-[12px] text-blue-100/90 tabular-nums">
             {data.openOrders.length} active order{data.openOrders.length === 1 ? "" : "s"}

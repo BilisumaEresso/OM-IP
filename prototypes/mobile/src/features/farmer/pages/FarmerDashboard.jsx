@@ -79,13 +79,6 @@ export default function FarmerDashboard() {
       );
     const pendingOrders = myOrders.filter((item) => OPEN_ORDER_STATUSES.has(item.status));
     const completedOrders = myOrders.filter((item) => AGREED_ORDER_STATUSES.has(item.status));
-    const totalRevenueETB = completedOrders.reduce(
-      (sum, item) =>
-        sum +
-        (Number(item.requestedQuantity) || 0) *
-          (Number(item.agreedPriceETB ?? item.proposedPriceETB ?? item.askingPriceETB) || 0),
-      0
-    );
 
     const unreadMessagesCount = messages.filter(
       (item) => item.farmerId === farmerId && item.senderId !== farmerId && !item.readStatus
@@ -98,7 +91,6 @@ export default function FarmerDashboard() {
       activeListings,
       draftListings,
       totalAvailableKuntal,
-      totalRevenueETB,
       pendingOrders,
       completedOrders,
       recentOrders: myOrders.slice(0, 2),
@@ -155,7 +147,7 @@ export default function FarmerDashboard() {
             Total Harvest Revenue (Demo · 6 months)
           </span>
           <p className="m-0 text-[32px] font-bold leading-10 tracking-tight tabular-nums text-white">
-            {formatETB(data.totalRevenueETB > 0 ? data.totalRevenueETB : DEMO_TOTAL_REVENUE_ETB)}
+            {formatETB(DEMO_TOTAL_REVENUE_ETB)}
           </p>
         </div>
 

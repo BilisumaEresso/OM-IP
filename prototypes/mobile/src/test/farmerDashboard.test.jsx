@@ -25,8 +25,8 @@ describe("FarmerDashboard — Stitch Layout (PROTO-012)", () => {
 
     expect(screen.getByRole("heading", { name: "Farmer Dashboard" })).toBeInTheDocument();
     expect(screen.getByText(/Producer Operations/i)).toBeInTheDocument();
-    // 45 * 11,400 + 60 * 4,800 = 513,000 + 288,000 = 801,000 ETB
-    expect(screen.getByText("801,000 ETB")).toBeInTheDocument();
+    // Matches MONTHLY_SALES_TREND sum: 14K + 28K + 22K + 45K + 34K + 52K = 195,000 ETB
+    expect(screen.getByText("195,000 ETB")).toBeInTheDocument();
     expect(screen.getByText(/105 Kuntal · 2 listings/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /\+ List Harvest/i })).toHaveAttribute(
       "href",
