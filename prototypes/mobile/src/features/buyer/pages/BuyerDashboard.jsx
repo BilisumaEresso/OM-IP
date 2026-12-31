@@ -1,42 +1,39 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
-  ArrowRight,
-  ClipboardList,
-  MessageSquare,
+  ChevronRight,
+  Package,
   Search,
-  ShoppingBasket,
-  TrendingUp
+  ShoppingCart,
+  SlidersHorizontal,
+  Tag,
+  Users
 } from "lucide-react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import {
-  Badge,
-  Button,
   Card,
   DisclosureBanner,
   EmptyState,
   PriceTypeChip,
-  SectionHeader,
-  StatTile,
-  StatusBadge
+  SectionHeader
 } from "../../../components/ui/index.js";
-import { messageRepository } from "../../../data/repositories/message.repository.js";
 import { priceRepository } from "../../../data/repositories/price.repository.js";
 import { useAuth } from "../../../hooks/useAuth.js";
 import { useListings } from "../../../hooks/useListings.js";
 import { useOrders } from "../../../hooks/useOrders.js";
-import { formatDate, formatPricePerUnit, formatQuantity } from "../../../lib/formatters.js";
+import { DEMO_DISCLOSURES } from "../../../lib/constants.js";
+import { formatDate, formatETB, formatPricePerUnit } from "../../../lib/formatters.js";
 import ListingCard from "../components/ListingCard.jsx";
 
 const OPEN_ORDER_STATUSES = new Set(["requested", "changes_proposed", "accepted"]);
 
 export default function BuyerDashboard() {
+  const navigate = useNavigate();
   const { session } = useAuth();
   const { listings } = useListings();
   const { orders } = useOrders();
+  const [searchTerm, setSearchTerm] = useState("");
 
-  const messages = useMemo(() => messageRepository.getAll(), []);
   const prices = useMemo(() => priceRepository.getAll(), []);
-
   const buyerId = session?.userId;
 
   const data = useMemo(() => {
@@ -47,113 +44,188 @@ export default function BuyerDashboard() {
       (sum, item) => sum + (Number(item.availableQuantity) || 0),
       0
     );
+    const uniqueFarmers = new Set(publishedListings.map((item) => item.farmerId)).size;
 
     const myOrders = orders
       .filter((item) => item.buyerId === buyerId)
-      .sort((a, b) => String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt)));
+      .sort((a, b) =>
+        String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt))
+      );
     const openOrders = myOrders.filter((item) => OPEN_ORDER_STATUSES.has(item.status));
-
-    const unreadMessagesCount = messages.filter(
-      (item) => item.buyerId === buyerId && item.senderId !== buyerId && !item.readStatus
-    ).length;
+    const openOrdersValueETB = openOrders.reduce(
+      (sum, item) =>
+        sum +
+        (Number(item.requestedQuantity) || 0) *
+          (Number(item.agreedPriceETB ?? item.proposedPriceETB ?? item.askingPriceETB) || 0),
+      0
+    );
+    const availableMarketValueETB = publishedListings.reduce(
+      (sum, item) => sum + (Number(item.availableQuantity) || 0) * (Number(item.askingPriceETB) || 0),
+      0
+    );
 
     const recentPrices = [...prices]
       .sort((a, b) => String(b.observedOn).localeCompare(String(a.observedOn)))
-      .slice(0, 3);
+      .slice(0, 2);
 
     return {
       publishedListings,
       featuredListings: publishedListings.slice(0, 3),
       totalAvailableKuntal,
-      myOrders,
+      uniqueFarmers,
       openOrders,
-      recentOrders: myOrders.slice(0, 2),
-      unreadMessagesCount,
+      openOrdersValueETB,
+      availableMarketValueETB,
       recentPrices
     };
-  }, [buyerId, listings, messages, orders, prices]);
+  }, [buyerId, listings, orders, prices]);
+
+  function handleSearchSubmit(event) {
+    event.preventDefault();
+    const q = searchTerm.trim();
+    navigate(q ? `/buyer/marketplace?q=${encodeURIComponent(q)}` : "/buyer/marketplace");
+  }
 
   const firstName = session?.displayName?.split(" ")[0] || "Buyer";
 
   return (
-    <div className="page-container grid gap-5">
+    <div className="page-container grid gap-4 pb-24">
       <h1 className="sr-only">Find Produce</h1>
 
-      {/* Trust-blue Greeting Card */}
-      <Card variant="buyer" className="grid gap-3.5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="grid gap-1 min-w-0">
-            <p className="m-0 text-[12px] font-semibold uppercase tracking-wide text-buyer-text-deep">
-              Eligible buyer workspace
-            </p>
-            <h2 className="m-0 text-[21px] font-bold leading-7 text-on-surface truncate">
-              Welcome, {firstName}
-            </h2>
-            {session?.organizationName || session?.location ? (
-              <p className="m-0 text-[13px] text-on-surface-variant truncate">
-                {[session.organizationName, session.location].filter(Boolean).join(" · ")}
-              </p>
-            ) : null}
-          </div>
-          <Badge tone={session?.status === "approved" ? "success" : "warning"}>
-            {session?.status === "approved" ? "Approved" : "Pending"}
-          </Badge>
-        </div>
-
-        <div className="flex flex-wrap gap-2.5">
-          <Link to="/buyer/marketplace" className="flex-1 min-w-[140px]">
-            <Button variant="primary" fullWidth>
-              <Search size={18} aria-hidden="true" />
-              <span>Browse produce</span>
-            </Button>
-          </Link>
-          <Link to="/buyer/market-prices" className="flex-1 min-w-[140px]">
-            <Button variant="outline" fullWidth>
-              <TrendingUp size={18} aria-hidden="true" />
-              <span>Market prices</span>
-            </Button>
-          </Link>
-        </div>
-      </Card>
-
-      {/* 2x2 KPI Count Grid */}
-      <section aria-label="Buyer summary metrics" className="grid grid-cols-2 gap-3">
-        <StatTile
-          label="Open listings"
-          value={data.publishedListings.length}
-          sublabel={`${data.totalAvailableKuntal} Kuntal available`}
-          icon={ShoppingBasket}
-          tone="buyer"
+      {/* 1. Pill Search Bar (Stitch exact layout) */}
+      <form
+        onSubmit={handleSearchSubmit}
+        className="bg-surface border border-border rounded-full shadow-sm px-4 py-1 flex items-center gap-2.5"
+      >
+        <Search size={19} className="text-on-surface-variant flex-shrink-0" aria-hidden="true" />
+        <label htmlFor="buyer-home-search" className="sr-only">
+          Search crops
+        </label>
+        <input
+          id="buyer-home-search"
+          type="search"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          placeholder="Search crops..."
+          className="min-h-10 w-full bg-transparent border-0 p-0 text-[15px] text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none"
+        />
+        <Link
           to="/buyer/marketplace"
-        />
-        <StatTile
-          label="My open orders"
-          value={data.openOrders.length}
-          sublabel="Active requests"
-          icon={ClipboardList}
-          tone={data.openOrders.length > 0 ? "buyer" : "neutral"}
-          to="/buyer/orders"
-        />
-        <StatTile
-          label="Unread messages"
-          value={data.unreadMessagesCount}
-          sublabel="Farmer replies"
-          icon={MessageSquare}
-          tone="neutral"
-          to="/buyer/messages"
-        />
-        <StatTile
-          label="Price records"
-          value={prices.length}
-          sublabel="3 distinct types"
-          icon={TrendingUp}
-          tone="neutral"
-          to="/buyer/market-prices"
-        />
+          aria-label="Filter listings"
+          className="min-h-10 pl-3 border-l border-border text-buyer-primary flex items-center justify-center flex-shrink-0"
+        >
+          <SlidersHorizontal size={19} aria-hidden="true" />
+        </Link>
+      </form>
+
+      {/* 2. Dark Navy Hero Card with Geometric SVG (Stitch exact layout) */}
+      <section
+        aria-label="Bulk produce summary"
+        className="bg-buyer-text-deep text-white rounded-2xl p-4 shadow-md flex items-center justify-between gap-3"
+      >
+        <div className="grid gap-1.5 min-w-0 flex-1">
+          <span className="text-[13px] text-blue-100">
+            Welcome, {firstName} · {data.openOrders.length > 0 ? "Active order value (est.)" : "Available produce value"}
+          </span>
+          <p className="m-0 text-[28px] font-bold leading-9 text-white tabular-nums whitespace-nowrap">
+            {formatETB(data.openOrders.length > 0 ? data.openOrdersValueETB : data.availableMarketValueETB)}
+          </p>
+          <span className="text-[12px] text-blue-100/90 tabular-nums">
+            {data.totalAvailableKuntal} Kuntal available
+          </span>
+          <Link
+            to="/buyer/marketplace"
+            className="inline-flex items-center gap-0.5 text-[14px] font-semibold text-white pt-0.5 hover:underline"
+          >
+            <span>Browse All</span>
+            <ChevronRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+
+        <svg viewBox="0 0 110 110" className="w-20 h-20 flex-shrink-0" aria-hidden="true">
+          <rect x="20" y="18" width="42" height="58" rx="21" transform="rotate(-32 41 47)" fill="#38bdf8" />
+          <circle cx="72" cy="24" r="14" fill="#fbbf24" />
+          <rect x="52" y="48" width="40" height="54" rx="20" transform="rotate(24 72 75)" fill="#ef4444" />
+          <circle cx="34" cy="90" r="10" fill="#818cf8" />
+        </svg>
       </section>
 
-      {/* Featured Bulk Listings */}
-      <section aria-label="Available bulk listings" className="grid gap-3">
+      {/* 3. Market Overview — 3-Tile Pastel Grid (Stitch exact layout) */}
+      <section aria-label="Market overview" className="grid gap-2.5">
+        <h2 className="m-0 text-[18px] font-semibold text-on-surface">
+          Market Overview
+        </h2>
+        <div className="grid grid-cols-3 gap-2.5 items-stretch">
+          <Link to="/buyer/marketplace" className="block h-full">
+            <article className="h-full bg-buyer-container border border-buyer-border rounded-2xl p-3 flex flex-col justify-between gap-3">
+              <span className="w-9 h-9 rounded-full bg-buyer-primary text-white flex items-center justify-center">
+                <ShoppingCart size={18} aria-hidden="true" />
+              </span>
+              <div className="grid gap-0.5">
+                <p className="m-0 text-[18px] font-bold text-buyer-text-deep tabular-nums">
+                  {data.publishedListings.length}
+                </p>
+                <span className="text-[12px] text-on-surface-variant leading-4">
+                  Open Listings
+                </span>
+              </div>
+            </article>
+          </Link>
+
+          <Link to="/buyer/orders" className="block h-full">
+            <article className="h-full bg-error-container border border-border rounded-2xl p-3 flex flex-col justify-between gap-3">
+              <span className="w-9 h-9 rounded-full bg-error text-white flex items-center justify-center">
+                <Package size={18} aria-hidden="true" />
+              </span>
+              <div className="grid gap-0.5">
+                <p className="m-0 text-[18px] font-bold text-on-surface tabular-nums">
+                  {data.openOrders.length}
+                </p>
+                <span className="text-[12px] text-on-surface-variant leading-4">
+                  Active Orders
+                </span>
+              </div>
+            </article>
+          </Link>
+
+          <Link to="/buyer/marketplace" className="block h-full">
+            <article className="h-full bg-farmer-container border border-farmer-border rounded-2xl p-3 flex flex-col justify-between gap-3">
+              <span className="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center">
+                <Users size={18} aria-hidden="true" />
+              </span>
+              <div className="grid gap-0.5">
+                <p className="m-0 text-[18px] font-bold text-farmer-text-deep tabular-nums">
+                  {data.uniqueFarmers}
+                </p>
+                <span className="text-[12px] text-on-surface-variant leading-4">
+                  Farmers
+                </span>
+              </div>
+            </article>
+          </Link>
+        </div>
+      </section>
+
+      {/* 4. Quick Action Card (Stitch exact layout) */}
+      <Link
+        to="/buyer/marketplace"
+        className="bg-surface border border-border rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 hover:border-buyer-primary/40 transition-colors"
+      >
+        <div className="grid gap-0.5 min-w-0">
+          <span className="text-[16px] font-semibold text-on-surface">
+            Browse Bulk Produce
+          </span>
+          <span className="text-[13px] text-on-surface-variant leading-4">
+            Submit quantity-validated order requests directly to approved farmers.
+          </span>
+        </div>
+        <span className="w-11 h-11 rounded-full bg-buyer-primary text-white shadow-sm flex items-center justify-center flex-shrink-0">
+          <Tag size={19} aria-hidden="true" />
+        </span>
+      </Link>
+
+      {/* 5. Available Bulk Listings Preview */}
+      <section aria-label="Available bulk listings" className="grid gap-2.5">
         <SectionHeader
           title="Available bulk listings"
           actionLabel="Browse all"
@@ -173,58 +245,8 @@ export default function BuyerDashboard() {
         )}
       </section>
 
-      {/* Recent Order Requests */}
-      <section aria-label="My recent order requests" className="grid gap-3">
-        <SectionHeader
-          title="My recent orders"
-          actionLabel="View all"
-          actionTo="/buyer/orders"
-        />
-        {data.recentOrders.length === 0 ? (
-          <EmptyState
-            title="No order requests submitted"
-            description="Browse available produce and submit a quantity-validated request."
-          />
-        ) : (
-          <div className="grid gap-2.5">
-            {data.recentOrders.map((order) => (
-              <Link key={order.id} to={`/buyer/orders/${order.id}`} className="block">
-                <Card as="article" interactive className="grid gap-1.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="m-0 text-[15px] font-semibold text-on-surface truncate">
-                        {order.product}
-                      </p>
-                      <p className="m-0 text-[12px] text-on-surface-variant">
-                        {order.id} · {order.farmerName}
-                      </p>
-                    </div>
-                    <StatusBadge status={order.status} />
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] pt-1 border-t border-border/70">
-                    <span className="font-semibold text-on-surface tabular-nums">
-                      {formatQuantity(order.requestedQuantity)}
-                    </span>
-                    <span className="font-semibold text-buyer-text-deep tabular-nums">
-                      {formatPricePerUnit(order.agreedPriceETB ?? order.proposedPriceETB, order.unit)}
-                    </span>
-                  </div>
-                  {order.transport?.destination ? (
-                    <p className="m-0 flex items-center gap-1 text-[12px] text-on-surface-variant">
-                      <span>{order.transport.pickupPoint}</span>
-                      <ArrowRight size={12} aria-hidden="true" />
-                      <span>{order.transport.destination}</span>
-                    </p>
-                  ) : null}
-                </Card>
-              </Link>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Market Price Snapshot */}
-      <section aria-label="Market price snapshot" className="grid gap-3">
+      {/* 6. Market Price Snapshot */}
+      <section aria-label="Market price snapshot" className="grid gap-2.5">
         <SectionHeader
           title="Market price snapshot"
           actionLabel="Compare"
@@ -253,8 +275,7 @@ export default function BuyerDashboard() {
       </section>
 
       <DisclosureBanner title="Demo & MVP boundary">
-        Showing synthetic data stored locally in this browser. Payment is settled directly between
-        buyer and farmer outside OmishGo, and transport is manually coordinated.
+        {DEMO_DISCLOSURES.DIRECT_PAYMENT} {DEMO_DISCLOSURES.MANUAL_TRANSPORT}
       </DisclosureBanner>
     </div>
   );
