@@ -35,7 +35,7 @@ export default function ListingDetails() {
   );
 
   const existingConversationId = useMemo(() => {
-    if (!listing || !session?.userId) return null;
+    if (!listing || !session) return null;
     const match = messageRepository
       .getAll()
       .find(
@@ -45,7 +45,7 @@ export default function ListingDetails() {
           m.buyerId === session.userId
       );
     return match?.conversationId ?? null;
-  }, [listing, session?.userId]);
+  }, [listing, session]);
 
   const platformMin = listing?.platformMinimumQuantity ?? getPlatformMinimum(listing?.product);
   const farmerMin = listing?.farmerMinimumQuantity ?? 1;
