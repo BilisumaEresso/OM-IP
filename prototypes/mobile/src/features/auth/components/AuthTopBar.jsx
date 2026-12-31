@@ -1,29 +1,29 @@
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router";
-import Badge from "../../../components/ui/Badge.jsx";
 
 export default function AuthTopBar({ backTo = null, backLabel = "Go back" }) {
   const navigate = useNavigate();
 
   return (
-    <header className="auth-topbar">
-      <div className="auth-topbar__left">
-        {backTo ? (
-          <button
-            type="button"
-            className="icon-button"
-            aria-label={backLabel}
-            onClick={() => navigate(backTo)}
-          >
-            <ArrowLeft size={18} aria-hidden="true" />
-          </button>
-        ) : null}
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          <img src="/icons/omishgo.svg" alt="" width={36} height={36} />
-          <strong style={{ fontSize: "1.05rem", color: "var(--color-ink)" }}>OmishGo</strong>
-        </div>
+    <header className="flex items-center gap-2.5">
+      {backTo ? (
+        <button
+          type="button"
+          aria-label={backLabel}
+          onClick={() => navigate(backTo)}
+          className="min-h-[44px] min-w-[44px] rounded-full bg-surface-container hover:bg-surface-dim text-on-surface-variant border border-border flex items-center justify-center flex-shrink-0 cursor-pointer"
+        >
+          <ArrowLeft size={20} aria-hidden="true" />
+        </button>
+      ) : null}
+      <div className="flex items-center gap-2.5">
+        <img
+          src="/icons/omishgo.svg"
+          alt=""
+          className="w-9 h-9 object-contain rounded-lg bg-surface p-1 border border-border"
+        />
+        <span className="text-[18px] font-semibold text-farmer-text-deep">OmishGo</span>
       </div>
-      <Badge variant="warning">DEMO</Badge>
     </header>
   );
 }
