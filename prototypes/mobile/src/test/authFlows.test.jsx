@@ -22,6 +22,7 @@ describe("M2 onboarding, authentication, pending approval, and profile flows", (
   beforeEach(() => {
     window.localStorage.clear();
     initializeDemoData();
+    window.localStorage.setItem("omishgo_mobile_onboarding_seen", "true");
   });
 
   it("blocks unauthenticated and pending users from farmer/buyer routes (BR-01, BR-03)", () => {
@@ -100,5 +101,25 @@ describe("M2 onboarding, authentication, pending approval, and profile flows", (
     fireEvent.change(screen.getByLabelText("Demo password"), { target: { value: "secret1234" } });
     fireEvent.click(screen.getByRole("button", { name: "Submit registration" }));
     expect(screen.getByRole("alert")).toHaveTextContent(/already exists/i);
+  });
+
+  it("shows Splash -> 3 Onboarding slides -> Welcome on first launch", () => {
+    window.localStorage.removeItem("omishgo_mobile_onboarding_seen");
+    renderApp(["/"]);
+
+    expect(screen.getByText(/Loading workspace/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByText(/Loading workspace/i));
+
+    expect(screen.getByRole("heading", { name: "Sell Your Harvest Directly" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+
+    expect(screen.getByRole("heading", { name: "Browse Fresh from the Farm" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+
+    expect(screen.getByRole("heading", { name: "Direct Orders, Clear Prices" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Get Started" }));
+
+    expect(screen.getByRole("button", { name: /Enter as Demo Farmer/i })).toBeInTheDocument();
+    expect(window.localStorage.getItem("omishgo_mobile_onboarding_seen")).toBe("true");
   });
 });

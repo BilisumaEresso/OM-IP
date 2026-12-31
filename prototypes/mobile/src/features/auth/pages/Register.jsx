@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import Badge from "../../../components/ui/Badge.jsx";
-import Button from "../../../components/ui/Button.jsx";
 import { useAuth } from "../../../hooks/useAuth.js";
 import { ROLE_LABELS, ROLES } from "../../../lib/constants.js";
 import AuthLayout from "../../../components/layout/AuthLayout.jsx";
@@ -26,28 +24,37 @@ export default function Register() {
     }
   };
 
+  const isBuyer = role === ROLES.BUYER;
+
   return (
     <AuthLayout
       backTo="/role-select"
       backLabel="Back to role selection"
       footer={
-        <Link to="/login">
-          <Button variant="secondary" fullWidth>
-            Already registered? Log in
-          </Button>
-        </Link>
+        <p className="m-0 text-[13px] text-center text-on-surface-variant">
+          Already registered?{" "}
+          <Link to="/login" className={`${isBuyer ? "text-buyer-primary" : "text-primary"} font-semibold hover:underline`}>
+            Log in
+          </Link>
+        </p>
       }
     >
-      <section style={{ marginBottom: "18px" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", flexWrap: "wrap" }}>
-          <h1 style={{ margin: 0, fontSize: "var(--text-xl)", color: "var(--color-ink)" }}>
+      <section className="grid gap-1 mb-4">
+        <div className="flex items-center gap-2 flex-wrap">
+          <h1 className="m-0 text-[26px] font-bold tracking-tight text-on-surface">
             Create account
           </h1>
-          <Badge variant={role === ROLES.BUYER ? "info" : "success"}>
+          <span
+            className={`px-2.5 py-0.5 rounded-full text-[12px] font-semibold border ${
+              isBuyer
+                ? "bg-buyer-container text-buyer-text-deep border-buyer-border"
+                : "bg-farmer-container text-farmer-text-deep border-farmer-border"
+            }`}
+          >
             {ROLE_LABELS[role]}
-          </Badge>
+          </span>
         </div>
-        <p style={{ margin: "6px 0 0", fontSize: "var(--text-sm)", color: "var(--color-muted)", lineHeight: 1.5 }}>
+        <p className="m-0 text-[13px] text-on-surface-variant leading-5">
           Your details are reviewed by an administrator before marketplace access is enabled.
         </p>
       </section>

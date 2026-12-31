@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { AlertCircle, Paperclip } from "lucide-react";
+import { AlertCircle, IdCard, Paperclip } from "lucide-react";
 import Button from "../../../components/ui/Button.jsx";
 import Input from "../../../components/ui/Input.jsx";
 import Select from "../../../components/ui/Select.jsx";
@@ -68,7 +68,7 @@ export default function RegisterForm({ role, onSubmit, errorMessage = "" }) {
 
       <Input
         label="Synthetic demo handle"
-        placeholder="e.g. DEMO-FRM-09 or +251 90 000 0009"
+        placeholder="e.g. DEMO-FRM-09"
         hint="Use a fictional demo ID only — never enter real personal phone numbers."
         value={demoHandle}
         onChange={(e) => setDemoHandle(e.target.value)}
@@ -105,14 +105,21 @@ export default function RegisterForm({ role, onSubmit, errorMessage = "" }) {
         autoComplete="new-password"
       />
 
-      <div className="ui-card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "12px 14px" }}>
-        <div style={{ minWidth: 0 }}>
-          <strong style={{ display: "block", fontSize: "var(--text-sm)", color: "var(--color-ink)" }}>
-            {isBuyer ? "Trade License / Cooperative ID" : "ID or Cooperative Document"}
-          </strong>
-          <span style={{ display: "block", fontSize: "var(--text-xs)", color: "var(--color-muted)" }}>
-            {documentLabel || "Optional for demo review (simulated only)"}
-          </span>
+      <div className="rounded-xl bg-surface border border-border p-3.5 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <IdCard
+            size={22}
+            aria-hidden="true"
+            className={`flex-shrink-0 ${isBuyer ? "text-buyer-primary" : "text-primary"}`}
+          />
+          <div className="min-w-0">
+            <strong className="block text-[14px] font-semibold text-on-surface truncate">
+              {isBuyer ? "Trade License / Cooperative ID" : "ID or Cooperative Document"}
+            </strong>
+            <span className="block text-[12px] text-on-surface-variant truncate">
+              {documentLabel || "Optional for demo review (simulated only)"}
+            </span>
+          </div>
         </div>
         <Button type="button" variant="outline" onClick={handleSimulateAttach}>
           <Paperclip size={15} aria-hidden="true" />

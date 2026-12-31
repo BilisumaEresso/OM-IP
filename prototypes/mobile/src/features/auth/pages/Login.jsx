@@ -42,25 +42,18 @@ export default function Login() {
       backTo="/"
       backLabel="Back to welcome"
       footer={
-        <>
-          <Link to="/help">
-            <Button variant="ghost" fullWidth>
-              Need help signing in?
-            </Button>
-          </Link>
-          <Link to="/role-select">
-            <Button variant="secondary" fullWidth>
-              Create new account
-            </Button>
-          </Link>
-        </>
+        <Link to="/role-select">
+          <Button variant="outline" fullWidth>
+            Create new account
+          </Button>
+        </Link>
       }
     >
-      <section style={{ marginBottom: "18px" }}>
-        <h1 style={{ margin: "0 0 6px", fontSize: "var(--text-xl)", color: "var(--color-ink)" }}>
+      <section className="grid gap-1 mb-4 pt-1">
+        <h1 className="m-0 text-[26px] font-bold tracking-tight text-on-surface">
           Log in to OmishGo
         </h1>
-        <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--color-muted)", lineHeight: 1.5 }}>
+        <p className="m-0 text-[15px] text-on-surface-variant leading-5">
           Enter your synthetic demo handle or select a seeded demo persona below.
         </p>
       </section>
@@ -70,6 +63,12 @@ export default function Login() {
         onSubmit={handleLogin}
         errorMessage={errorMessage}
       />
+
+      <div className="flex justify-end mt-3">
+        <Link to="/help" className="text-[13px] font-semibold text-primary hover:underline">
+          Need help signing in?
+        </Link>
+      </div>
     </AuthLayout>
   );
 }

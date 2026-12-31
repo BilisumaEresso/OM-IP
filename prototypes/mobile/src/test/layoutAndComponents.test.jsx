@@ -38,6 +38,7 @@ describe("Stitch layout shell (header, drawer, bottom tabs, role theming)", () =
   beforeEach(() => {
     window.localStorage.clear();
     initializeDemoData();
+    window.localStorage.setItem("omishgo_mobile_onboarding_seen", "true");
   });
 
   it("renders role-colored Farmer shell, unread notifications count, drawer navigation, offline toggle, and sign out", () => {
@@ -64,7 +65,7 @@ describe("Stitch layout shell (header, drawer, bottom tabs, role theming)", () =
 
     // Sign out clears session back to Welcome screen
     fireEvent.click(screen.getByRole("button", { name: "Sign Out" }));
-    expect(screen.getByRole("heading", { name: /Direct agricultural trade/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "OmishGo" })).toBeInTheDocument();
   });
 
   it("shows back navigation on Buyer subpages and omits out-of-scope Saved tab", () => {
@@ -94,7 +95,7 @@ describe("Stitch layout shell (header, drawer, bottom tabs, role theming)", () =
     fireEvent.click(screen.getByRole("button", { name: "Reset Demo Data" }));
     expect(screen.getByRole("dialog", { name: "Reset synthetic demo data?" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Reset demo data" }));
-    expect(screen.getByRole("heading", { name: /Direct agricultural trade/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "OmishGo" })).toBeInTheDocument();
   });
 });
 

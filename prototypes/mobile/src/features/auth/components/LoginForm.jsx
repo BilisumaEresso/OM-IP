@@ -28,14 +28,17 @@ export default function LoginForm({ seededUsers = [], onSubmit, errorMessage = "
   return (
     <div style={{ display: "grid", gap: "18px" }}>
       {seededUsers.length > 0 ? (
-        <section className="ui-card" style={{ display: "grid", gap: "10px" }} aria-label="Quick-fill demo accounts">
-          <strong style={{ fontSize: "var(--text-sm)", color: "var(--color-ink)" }}>
+        <section
+          className="bg-surface border border-border rounded-xl p-3.5 shadow-sm grid gap-2.5"
+          aria-label="Quick-fill demo accounts"
+        >
+          <strong className="text-[13px] font-semibold text-on-surface">
             Quick-fill seeded demo accounts
           </strong>
-          <p style={{ margin: 0, fontSize: "var(--text-xs)", color: "var(--color-muted)" }}>
+          <p className="m-0 text-[12px] text-on-surface-variant">
             Tap a synthetic persona to test approved, pending, or rejected login flows.
           </p>
-          <div style={{ display: "grid", gap: "8px" }}>
+          <div className="grid gap-2">
             {seededUsers.map((user) => (
               <button
                 key={user.id}
@@ -44,11 +47,11 @@ export default function LoginForm({ seededUsers = [], onSubmit, errorMessage = "
                 style={{ justifyContent: "space-between", width: "100%" }}
                 onClick={() => handleQuickFill(user)}
               >
-                <span style={{ textAlign: "left" }}>
-                  <span style={{ display: "block", fontWeight: 700, color: "var(--color-ink)" }}>
+                <span className="text-left">
+                  <span className="block font-semibold text-on-surface">
                     {user.displayName} ({ROLE_LABELS[user.role]})
                   </span>
-                  <span style={{ display: "block", fontSize: "11px", color: "var(--color-muted)" }}>
+                  <span className="block text-[11px] text-on-surface-variant">
                     Handle: {user.demoHandle}
                   </span>
                 </span>
