@@ -1,7 +1,5 @@
-import { ArrowLeft, Info } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router";
-import Badge from "../../../components/ui/Badge.jsx";
-import { DEMO_DISCLOSURES } from "../../../lib/constants.js";
 
 const FAQ_ITEMS = [
   {
@@ -41,42 +39,41 @@ export default function Help({ embedded = false }) {
 
   return (
     <div className={embedded ? undefined : "mobile-frame-canvas min-h-screen"}>
-      <main
-        className={embedded ? "page-container" : "auth-screen mobile-shell-frame"}
-        style={embedded ? undefined : { justifyContent: "flex-start" }}
-      >
-      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "18px" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-          {!embedded ? (
-            <button type="button" className="icon-button" aria-label="Go back" onClick={() => navigate(-1)}>
-              <ArrowLeft size={18} aria-hidden="true" />
+      <div className={embedded ? "page-container pb-24" : "mobile-shell-frame flex flex-col min-h-screen bg-canvas-warm"}>
+        {!embedded ? (
+          <header className="sticky top-0 z-40 h-16 px-4 bg-primary text-white rounded-b-2xl shadow-md flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Go back"
+              onClick={() => navigate(-1)}
+              className="min-h-[44px] min-w-[44px] -ml-2 rounded-full bg-transparent border-0 text-white flex items-center justify-center cursor-pointer"
+            >
+              <ArrowLeft size={20} aria-hidden="true" />
             </button>
-          ) : null}
-          <h1 style={{ margin: 0, fontSize: "var(--text-xl)", color: "var(--color-ink)" }}>
-            Help &amp; FAQ
-          </h1>
-        </div>
-        <Badge variant="warning">DEMO</Badge>
-      </header>
+            <h1 className="m-0 text-[18px] font-semibold text-white truncate">
+              Help &amp; FAQ
+            </h1>
+          </header>
+        ) : (
+          <h1 className="sr-only">Help &amp; FAQ</h1>
+        )}
 
-      <div className="info-banner" style={{ marginBottom: "16px" }}>
-        <Info size={18} aria-hidden="true" style={{ flexShrink: 0, marginTop: "2px" }} />
-        <span>{DEMO_DISCLOSURES.DEMO_MODE} English-only semester prototype.</span>
+        <main className={embedded ? "grid gap-3" : "flex-1 px-4 py-4 grid gap-3 content-start"}>
+          {FAQ_ITEMS.map((item) => (
+            <article
+              key={item.question}
+              className="bg-surface border border-border rounded-xl p-4 shadow-sm flex flex-col gap-1"
+            >
+              <h2 className="m-0 text-[16px] font-semibold text-on-surface">
+                {item.question}
+              </h2>
+              <p className="m-0 text-[13px] text-on-surface-variant leading-5">
+                {item.answer}
+              </p>
+            </article>
+          ))}
+        </main>
       </div>
-
-      <div style={{ display: "grid", gap: "12px" }}>
-        {FAQ_ITEMS.map((item) => (
-          <article key={item.question} className="ui-card" style={{ display: "grid", gap: "6px" }}>
-            <h2 style={{ margin: 0, fontSize: "var(--text-md)", color: "var(--color-ink)" }}>
-              {item.question}
-            </h2>
-            <p style={{ margin: 0, fontSize: "var(--text-sm)", color: "var(--color-muted)", lineHeight: 1.55 }}>
-              {item.answer}
-            </p>
-          </article>
-        ))}
-      </div>
-      </main>
     </div>
   );
 }

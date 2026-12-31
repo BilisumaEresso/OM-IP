@@ -1,7 +1,7 @@
 import { formatDate } from "../../../lib/formatters.js";
 
 /**
- * Single chat bubble differentiating outgoing vs incoming messages.
+ * Stitch-aligned chat bubble differentiating outgoing vs incoming messages.
  */
 export default function MessageBubble({ message, isOwn = false, role = "buyer" }) {
   const ownColor =
@@ -10,21 +10,18 @@ export default function MessageBubble({ message, isOwn = false, role = "buyer" }
       : "bg-buyer-primary text-white";
 
   return (
-    <div className={`flex flex-col ${isOwn ? "items-end" : "items-start"} gap-1`}>
-      <span className="text-[11px] text-on-surface-variant px-1">
-        {isOwn ? "You" : message.senderName}
-      </span>
+    <div className={`flex flex-col ${isOwn ? "items-end self-end" : "items-start"} gap-1 max-w-[85%]`}>
       <div
-        className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-[14px] leading-5 shadow-xs ${
+        className={`rounded-2xl px-4 py-2.5 text-[15px] leading-[22px] shadow-sm ${
           isOwn
-            ? `${ownColor} rounded-br-sm`
-            : "bg-surface border border-border text-on-surface rounded-bl-sm"
+            ? `${ownColor} rounded-tr-sm`
+            : "bg-surface border border-border text-on-surface rounded-tl-sm"
         }`}
       >
         <p className="m-0 break-words">{message.text}</p>
       </div>
-      <span className="text-[10px] text-on-surface-variant px-1">
-        {formatDate(message.sentAt)}
+      <span className="text-[11px] font-medium text-on-surface-variant px-1">
+        {isOwn ? "You" : message.senderName} • {formatDate(message.sentAt)}
       </span>
     </div>
   );

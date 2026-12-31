@@ -24,9 +24,10 @@ describe("Buyer Home & Marketplace (PROTO-015)", () => {
     );
 
     expect(screen.getByRole("heading", { name: "Find Produce" })).toBeInTheDocument();
-    expect(screen.getByText(/Welcome, Hanna/i)).toBeInTheDocument();
-    // 4 published listings (45+60+60+30 = 195 Kuntal); Maize draft is excluded!
-    expect(screen.getByText("195 Kuntal available")).toBeInTheDocument();
+    expect(screen.getByText(/Total Spending \(Demo · 4 months\)/i)).toBeInTheDocument();
+    // Matches MONTHLY_SPENDING sum: 142K + 198K + 164K + 306K = 810,000 ETB
+    expect(screen.getByText("810,000 ETB")).toBeInTheDocument();
+    expect(screen.getByText("3 active orders")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Maize" })).not.toBeInTheDocument();
     expect(screen.getByText(/Demo & MVP boundary/i)).toBeInTheDocument();
   });
